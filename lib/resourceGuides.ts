@@ -19,7 +19,7 @@ export const resourceGuides: ResourceGuide[] = [
     title: "Building Successful Event Committees",
     subtitle: "A Guide for Event Committees",
     blurb:
-      "Structure, roles, table hosting, sponsorships and accountability for a working event committee.",
+      "Structure, roles, timelines, sponsorships and accountability for a committee that does the work.",
     cta: "Open the Guide",
     sections: [
       {
@@ -36,14 +36,44 @@ export const resourceGuides: ResourceGuide[] = [
         snippet: "Clarity is kind. If your members don't know exactly what's expected of them, you can't expect them to deliver it.",
       },
       {
-        title: "What a Table Host Actually Does",
+        title: "Your First Committee Meeting",
         snippet:
-          "Hosting a table means taking personal responsibility for filling and hosting one table of guests, typically eight to ten seats.",
+          "The kickoff sets the tone for the whole season. Keep it to about 90 minutes, and send the agenda and the job description a few days ahead so members arrive ready to commit.",
       },
       {
         title: "Pre-Event Happy Hours",
         snippet:
           "A pre-event happy hour is more than a party. It thanks the sponsors and donors who have already said yes, builds buzz before the invitations go out, and gives your table hosts an easy, low-pressure way to introduce their guests to the mission.",
+      },
+    ],
+  },
+  {
+    slug: "table-host",
+    title: "The Table Host Guide",
+    subtitle: "A Guide for Table Hosts",
+    blurb:
+      "What makes a great table host, who to invite, how to prepare your guests, what a great table does, and how to thank every guest afterward, including the ones who bid and didn't win.",
+    cta: "Open the Guide",
+    sections: [
+      {
+        title: "Why Table Hosts Matter",
+        snippet:
+          "Hosting a table means taking personal responsibility for filling and hosting one table of guests, typically eight to ten seats. It's different from general ticket sales, and done well, it raises more money.",
+      },
+      {
+        title: "What Makes a Great Table Host",
+        snippet:
+          "A great host isn't the person with the biggest network. It's the person who takes responsibility for every guest at the table, from the first invitation to the thank-you call.",
+      },
+      { title: "Build Your Guest List", snippet: "Who to invite and how to ask, one guest at a time." },
+      {
+        title: "What a Great Table Does",
+        snippet:
+          "Great tables have great participation, even when nobody at them wins. Winning depends on who else wants the same trip. Participation depends on you.",
+      },
+      {
+        title: "After the Event: Steward Your Table",
+        snippet: "The night ends when the lights come up. Your table's story doesn't.",
       },
     ],
   },
