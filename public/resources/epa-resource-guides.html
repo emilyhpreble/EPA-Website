@@ -117,14 +117,6 @@ body {
 }
 
 .shelf { padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 6vw, 5rem) clamp(3rem, 7vw, 5rem); }
-.shelf-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--epa-orange);
-  margin: 0 0 1.5rem;
-}
 /* Column count follows the width instead of being pinned at two: auto-fit
    collapses the empty tracks, so four guides sit in one row on a landscape
    screen and stack down to one on a phone. The max-width only stops the
@@ -153,15 +145,6 @@ a.card-link:hover {
 }
 .card-link.is-soon { opacity: 0.6; background: rgba(255, 255, 255, 0.5); }
 
-.gc-name {
-  display: block;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--epa-green);
-  margin-bottom: 0.5rem;
-}
 .gc-title {
   font-family: var(--serif);
   font-weight: 400;
@@ -214,7 +197,6 @@ a.card-link:hover {
 </header>
 
 <main class="shelf">
-  <p class="shelf-label">The Series</p>
   <div class="guides" id="guides"></div>
 </main>
 
@@ -240,7 +222,6 @@ a.card-link:hover {
   var html = (lib.guides || []).map(function (g) {
     var live = g.status === "available" && g.url;
     var inner =
-      (g.subtitle ? '<span class="gc-name">' + esc(g.subtitle) + "</span>" : "") +
       '<h2 class="gc-title">' + esc(g.title) + "</h2>" +
       '<p class="gc-blurb">' + esc(g.blurb || "") + "</p>" +
       (live
