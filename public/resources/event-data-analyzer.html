@@ -16,6 +16,8 @@
     --bg:var(--epa-cream); --surface:#FFFFFF; --surface-2:#F5F1E6;
     --text:var(--epa-purple); --text-muted:rgba(50,20,38,0.62);
     --accent:var(--epa-orange); --accent-ink:var(--epa-purple);
+    /* Coral text on white is 4.0:1; small coral text uses coral-dark (5.3:1). */
+    --accent-text:#BE422B;
     --good:var(--epa-green); --good-ink:var(--epa-purple);
     --border:rgba(50,20,38,0.14); --border-strong:rgba(50,20,38,0.28);
     --shadow:rgba(50,20,38,0.10); --track:rgba(50,20,38,0.10);
@@ -60,6 +62,7 @@
                         padding:0; color:inherit; cursor:pointer; }
   .app-bar .app-brand em { color:var(--mast-accent); font-style:italic; }
   .app-bar .app-sep { opacity:0.35; }
+  @media (max-width:759px) { .app-bar .app-brand, .app-bar .app-sep { display:none; } }
   .app-bar .app-title { font-family:var(--font-body); font-size:13px; font-weight:600; letter-spacing:0.02em;
                         background:none; border:0; padding:0; color:inherit; cursor:pointer;
                         border-bottom:1px solid transparent; }
@@ -93,7 +96,7 @@
   .toggle-btn { border:1px solid var(--border-strong); background:var(--surface); color:var(--text-muted);
                 font-size:0.78rem; font-weight:600; padding:0.4rem 0.75rem; border-radius:7px; }
   .toggle-btn:hover:not(.is-active) { border-color:var(--accent); color:var(--text); }
-  .toggle-btn.is-active { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .toggle-btn.is-active { background:var(--accent-text); color:#F5F2E7; border-color:var(--accent-text); }
 
   /* ---------- Steps ---------- */
   .steps { padding:2.25rem 1.5rem 4rem; display:flex; flex-direction:column; gap:1.6rem; }
@@ -104,7 +107,7 @@
                gap:1rem; flex-wrap:wrap; }
   .step-head-text { flex:1; min-width:240px; }
   .step-number { display:inline-block; font-weight:600; font-size:0.72rem; letter-spacing:0.1em;
-                 text-transform:uppercase; color:var(--accent); margin-bottom:0.45rem; }
+                 text-transform:uppercase; color:var(--accent-text); margin-bottom:0.45rem; }
   .card h2 { font-size:1.5rem; }
   .step-blurb { margin-top:0.5rem; color:var(--text-muted); max-width:64ch; font-size:0.95rem; }
   .step-blurb strong { color:var(--text); font-weight:600; }
@@ -137,7 +140,7 @@
   .hint code { background:var(--surface-2); border:1px solid var(--border); border-radius:4px;
                padding:0.05rem 0.3rem; font-size:0.85em; }
   details.sample { margin-top:0.7rem; }
-  details.sample summary { font-size:0.82rem; font-weight:600; color:var(--accent); cursor:pointer; }
+  details.sample summary { font-size:0.82rem; font-weight:600; color:var(--accent-text); cursor:pointer; }
   details.sample pre { margin:0.6rem 0 0; background:var(--surface-2); border:1px solid var(--border);
                        border-radius:7px; padding:0.8rem 0.9rem; font-size:0.82rem; overflow-x:auto;
                        line-height:1.5; }
@@ -163,9 +166,9 @@
 
   .btn { border:1px solid var(--border-strong); background:var(--surface); color:var(--text);
          font-size:0.85rem; font-weight:600; padding:0.55rem 1rem; border-radius:7px; }
-  .btn:hover { border-color:var(--accent); color:var(--accent); }
-  .btn.is-primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
-  .btn.is-primary:hover { color:var(--accent-ink); opacity:0.9; }
+  .btn:hover { border-color:var(--accent); color:var(--accent-text); }
+  .btn.is-primary { background:var(--accent-text); border-color:var(--accent-text); color:#F5F2E7; }
+  .btn.is-primary:hover { color:#F5F2E7; background:var(--epa-purple); border-color:var(--epa-purple); }
   .btn-row { display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.2rem; }
   .btn[disabled] { opacity:0.55; cursor:default; }
 
@@ -256,7 +259,7 @@
   .lib-blurb { display:block; font-size:12px; line-height:1.5; opacity:0.8; }
   .lib-here,.lib-open,.lib-soon { display:inline-block; margin-top:0.45rem; font-size:10px; font-weight:600;
                                   letter-spacing:0.08em; text-transform:uppercase; }
-  .lib-open { color:var(--epa-orange); }
+  .lib-open { color:var(--accent-text); }
   .lib-actions { display:flex; justify-content:flex-end; }
   .lib-actions button { font-family:var(--font-body); font-size:12px; font-weight:600;
                         border:1px solid rgba(50,20,38,0.28); background:transparent; color:var(--epa-purple);
@@ -265,10 +268,10 @@
 
   /* Back to the series hub: a filled orange pill at the far left of the bar. */
   a.app-home { font-family:"Albert Sans", system-ui, sans-serif; font-size:10px; font-weight:600;
-               letter-spacing:0.12em; text-transform:uppercase; color:#EAE5D6; background:#DD5037;
+               letter-spacing:0.12em; text-transform:uppercase; color:#F5F2E7; background:#BE422B;
                border-radius:999px; padding:0.32rem 0.8rem; align-self:center; text-decoration:none;
                white-space:nowrap; transition:background 0.15s ease; }
-  a.app-home:hover { background:#c4432c; }
+  a.app-home:hover { background:#EAE5D6; color:#321426; }
   @media print { a.app-home { display:none !important; } }
 </style>
 

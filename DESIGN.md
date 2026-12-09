@@ -6,6 +6,7 @@ colors:
   plum-deep: "#220d19"
   coral: "#dd5037"
   coral-dark: "#be422b"
+  coral-text: "#b7361f"
   olive: "#9a9243"
   olive-text: "#7c7530"
   cream: "#eae5d6"
@@ -47,7 +48,7 @@ An editorial studio: the look of a well-designed magazine about philanthropy. So
 ## Colors
 
 - **Plum `#321426`** is the ink and the brand ground: header, pattern floods, headlines.
-- **Coral `#DD5037`** is the single accent: calls to action, one big number, anything that says "look here." Always solid. Never tinted toward pink or red.
+- **Coral `#DD5037`** is the single accent: calls to action, one big number, anything that says "look here." Always solid. Never tinted toward pink or red. Brand coral on cream or white is too light for small text (3.2:1): small coral words on light grounds use coral-text `#B7361F` (4.7:1 on cream), and small text on a coral button uses coral-dark with cream-light. Coral on plum stays brand coral. Buttons with cream labels at 19px bold pass as large text.
 - **Olive `#9A9243`** means growth and "on track." Use `#7C7530` for small green text.
 - **Cream `#EAE5D6`** is the page.
 - Color carries meaning the same way everywhere and never carries it alone.
