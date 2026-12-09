@@ -50,7 +50,7 @@ export function Header() {
             ))}
             <li>
               <a
-                href={site.calendly}
+                href={site.strategyCall}
                 target="_blank"
                 rel="noopener"
                 className="block py-1 text-coral hover:text-cream"
