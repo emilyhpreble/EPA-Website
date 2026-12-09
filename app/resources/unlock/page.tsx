@@ -37,13 +37,20 @@ function LeadForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showCode, setShowCode] = useState(false);
+  const [success, setSuccess] = useState(false);
   const [code, setCode] = useState("");
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  const complete = form.name && form.organization && form.galaDate && form.email;
+
   async function submitLead(e: React.FormEvent) {
     e.preventDefault();
+    if (!complete) {
+      setError("Please fill in all four fields so I can open your guide.");
+      return;
+    }
     setLoading(true);
     setError("");
     const res = await fetch("/api/lead", {
@@ -52,7 +59,11 @@ function LeadForm() {
       body: JSON.stringify({ ...form, next }),
     }).catch(() => null);
     if (res?.ok) {
-      window.location.href = next;
+      // A beat of confirmation so the jump to the guide doesn't feel like a glitch.
+      setSuccess(true);
+      setTimeout(() => {
+        window.location.href = next;
+      }, 1200);
       return;
     }
     const data = await res?.json().catch(() => null);
@@ -77,8 +88,6 @@ function LeadForm() {
     setLoading(false);
   }
 
-  const complete = form.name && form.organization && form.galaDate && form.email;
-
   return (
     <section className="bg-plum py-24 text-cream">
       <div className="mx-auto max-w-md px-10">
@@ -96,7 +105,14 @@ function LeadForm() {
           </p>
         </div>
 
-        {!showCode ? (
+        {success ? (
+          <div className="mt-12 text-center" role="status" aria-live="polite">
+            <p className="display-headline text-3xl italic text-cream">You&apos;re in!</p>
+            <p className="mt-3 text-base text-cream/85">
+              Opening {guideTitle ? <span className="font-semibold">{guideTitle}</span> : "the library"} now…
+            </p>
+          </div>
+        ) : !showCode ? (
           <form onSubmit={submitLead} className="mt-10 space-y-6">
             <label className="block">
               <span className="sr-only">Your name</span>
@@ -160,7 +176,7 @@ function LeadForm() {
             {error && <p className="text-sm text-coral">{error}</p>}
             <button
               type="submit"
-              disabled={loading || !complete}
+              disabled={loading}
               className="mt-2 w-full rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream hover:bg-cream hover:text-plum disabled:opacity-50"
             >
               {loading ? "Opening…" : "Unlock the Library"}
