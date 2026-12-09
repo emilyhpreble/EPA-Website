@@ -50,6 +50,7 @@
 :root {
   --epa-purple: #321426;
   --epa-orange: #DD5037;
+  --epa-orange-text: #B7361F;  /* coral-text: small coral words on light grounds */
   --epa-green: #9A9243;
   --epa-cream: #F1EDE1;
   --epa-white: #FFFFFF;
@@ -1471,6 +1472,17 @@ button.app-toc:focus-visible { outline: 2px solid var(--epa-orange); outline-off
   white-space: nowrap;
 }
 .link-out-go:hover { filter: brightness(1.08); }
+
+/* ---------- CORAL TEXT ----------
+   Brand coral on cream is 3.2:1, below WCAG AA for text this size. Small
+   coral words on cream or white use coral-text (4.7:1 on cream). Coral on
+   plum (cover, app bar, callout heads) stays brand coral, which passes there.
+   Bands, buttons and rules keep brand coral. */
+.kicker, .pull-quote, h2.subsection-title.tier-orange, .callout li::marker,
+table.epa-table td.accent, .role-name, .card .top-level, .pie-pct,
+.qa-a .arrow, .script-options li::marker, .epa-doc sup a,
+.sources-list .fn-num, .sources-list .fn-back, .lib-open, .toc-head,
+.toc-link:hover, .toc-link:focus-visible { color: var(--epa-orange-text); }
 
 /* ---------- PHONE READING ----------
    Below 760px the letter-size sheet no longer scales down (that left body
