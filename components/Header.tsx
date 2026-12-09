@@ -11,7 +11,7 @@ export function Header() {
     <header className="bg-plum text-cream">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-6">
         <Link
-          href="https://www.emilyprebleauctions.com/"
+          href="/"
           className="font-serif text-2xl tracking-tight text-cream hover:text-cream-light"
           aria-label={`${site.name} home`}
         >

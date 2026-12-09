@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: "Resources",
   description:
     "Free guides for nonprofit fundraising teams: event committees, pre-committed giving, live auction procurement, underbid data, donor stewardship, and a budget calculator.",
-  alternates: { canonical: `${site.guidesUrl}/resources` },
-  openGraph: { url: `${site.guidesUrl}/resources`, title: "Resources" },
+  alternates: { canonical: `${site.url}/resources` },
+  openGraph: { url: `${site.url}/resources`, title: "Resources" },
 };
 
 export default function Resources() {
@@ -17,7 +17,7 @@ export default function Resources() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Resources", item: `${site.guidesUrl}/resources` },
+      { "@type": "ListItem", position: 1, name: "Resources", item: `${site.url}/resources` },
     ],
   };
 

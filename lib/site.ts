@@ -4,37 +4,30 @@ export const site = {
   tagline: "Benefit Auctioneer + Consultant",
   description:
     "Emily Preble Auctions helps nonprofits raise more through charisma, humor, and strategy as a benefit auctioneer and fundraising consultant.",
-  url: "https://emilyprebleauctions.com",
-  // The Resources section is the one part of this codebase actually live
-  // and reachable right now — at its own subdomain, not the main site
-  // (which is still Wix). Its canonical/OG/sitemap URLs must say so, or
-  // Google sees a canonical tag pointing at a domain that isn't serving
-  // the page, which undermines indexing rather than helping it.
-  guidesUrl: "https://guides.emilyprebleauctions.com",
+  // The www host is canonical: it is what Wix served and what Google has
+  // indexed since 2025, so canonicals, Open Graph URLs and JSON-LD keep it.
+  url: "https://www.emilyprebleauctions.com",
   locale: "en_US",
   license: "TX License #: 18523",
   copyrightYear: 2026,
   city: "Austin",
   region: "TX",
   country: "US",
-  serviceArea: ["Austin", "Houston", "Dallas", "San Antonio", "Texas", "United States"],
+  serviceArea: ["Austin", "Houston", "Dallas", "San Antonio", "South Texas", "Texas", "United States"],
   socials: {
     instagram: "https://www.instagram.com/emilyprebleauctions/",
     linkedin: "https://www.linkedin.com/in/emilypreble",
   },
   calendly: "https://calendly.com/emilyprebleauctions",
   email: "hello@emilyprebleauctions.com",
-  // Every nav item except Resources points at the real, live Wix site —
-  // this codebase's own home/about/services/contact pages are a design
-  // preview, not where visitors should actually land. Resources is the one
-  // genuine exception: it's the part of this deployment that's actually
-  // live and meant to be visited directly.
+  // Same order as the Wix menu, so returning visitors find what they know.
   nav: [
-    { href: "https://www.emilyprebleauctions.com/", label: "Home" },
-    { href: "https://www.emilyprebleauctions.com/about", label: "About" },
-    { href: "https://www.emilyprebleauctions.com/services", label: "Services" },
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/services", label: "Services" },
+    { href: "/faq", label: "FAQ" },
     { href: "/resources", label: "Resources" },
-    { href: "https://www.emilyprebleauctions.com/contact", label: "Contact" },
+    { href: "/contact", label: "Contact" },
   ],
 } as const;
 

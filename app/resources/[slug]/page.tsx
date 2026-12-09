@@ -20,8 +20,8 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.blurb,
-    alternates: { canonical: `${site.guidesUrl}/resources/${guide.slug}` },
-    openGraph: { url: `${site.guidesUrl}/resources/${guide.slug}`, title: guide.title },
+    alternates: { canonical: `${site.url}/resources/${guide.slug}` },
+    openGraph: { url: `${site.url}/resources/${guide.slug}`, title: guide.title },
   };
 }
 
@@ -38,8 +38,8 @@ export default async function GuidePreview({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Resources", item: `${site.guidesUrl}/resources` },
-      { "@type": "ListItem", position: 2, name: guide.title, item: `${site.guidesUrl}/resources/${guide.slug}` },
+      { "@type": "ListItem", position: 1, name: "Resources", item: `${site.url}/resources` },
+      { "@type": "ListItem", position: 2, name: guide.title, item: `${site.url}/resources/${guide.slug}` },
     ],
   };
 

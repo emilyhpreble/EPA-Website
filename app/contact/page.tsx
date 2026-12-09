@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Emily Preble Auctions — send a message and Emily will reach out soon. Austin, TX-based benefit auctioneer serving events nationwide.",
+    "Ready to book a Texas benefit auctioneer for your next fundraising gala in Austin, Houston, San Antonio, or South Texas? Send a message and Emily will get back to you soon.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact", title: "Contact" },
 };

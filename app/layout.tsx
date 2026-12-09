@@ -24,13 +24,19 @@ const serif = localFont({
   display: "swap",
 });
 
+// Home page title and description match the Wix site's, which Google has
+// ranked since 2025. Change them deliberately, not by accident.
+const homeTitle = `${site.name} | Texas Benefit Auctioneer (Austin, Houston, San Antonio)`;
+const homeDescription =
+  "Certified Benefit Auctioneer Specialist serving Austin, Houston, San Antonio, and South Texas nonprofits. Live auctions, fund-a-need coaching, and full-cycle gala strategy that raises more.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: homeTitle,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description: homeDescription,
   applicationName: site.name,
   authors: [{ name: "Emily Preble" }],
   creator: "Emily Preble",
@@ -42,13 +48,20 @@ export const metadata: Metadata = {
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
-    description: site.description,
+    title: homeTitle,
+    description: homeDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
-    description: site.description,
+    title: homeTitle,
+    description: homeDescription,
+  },
+  // Carried over from the Wix site's <head>. Search Console and Bing
+  // Webmaster Tools verify ownership with these tags; dropping them at
+  // cutover would un-verify both properties.
+  verification: {
+    google: "QU6qUX7CimN_YirZQ6496iHwy11VisCR4GmuOX6lBwo",
+    other: { "msvalidate.01": "87C224113D0D7670BE945C19A81BCEB6" },
   },
   robots: {
     index: true,

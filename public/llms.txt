@@ -16,13 +16,13 @@ Emily Preble is a Certified Benefit Auctioneer Specialist (BAS) and licensed auc
 
 ## Service area
 
-Based in Austin, Texas. Serves benefit and fundraising events nationwide, with frequent work across Texas (Austin, Houston, Dallas, San Antonio).
+Based in Austin, Texas. Serves benefit and fundraising events nationwide, with frequent work across Texas (Austin, Houston, Dallas, San Antonio, and South Texas). TX Auctioneer License #18523.
 
 ## Contact
 
-- Website: https://emilyprebleauctions.com
+- Website: https://www.emilyprebleauctions.com
 - Book a strategy call: https://calendly.com/emilyprebleauctions
-- Contact form: https://emilyprebleauctions.com/contact
+- Contact form: https://www.emilyprebleauctions.com/contact
 - Instagram: https://www.instagram.com/emilyprebleauctions/
 - LinkedIn: https://www.linkedin.com/in/emilypreble
 
@@ -32,8 +32,11 @@ Based in Austin, Texas. Serves benefit and fundraising events nationwide, with f
 
 ## Pages
 
-- [Home](https://emilyprebleauctions.com/): Mission, values, process, featured testimonial.
-- [About](https://emilyprebleauctions.com/about): Emily's background and story.
-- [Services](https://emilyprebleauctions.com/services): Detailed service offerings.
-- [Contact](https://emilyprebleauctions.com/contact): Contact form, Calendly link, social.
-- [Accessibility](https://emilyprebleauctions.com/accessibility): WCAG 2.1 AA statement.
+- [Home](https://www.emilyprebleauctions.com/): Mission, values, process, featured testimonial.
+- [About](https://www.emilyprebleauctions.com/about): Emily's background and story.
+- [Services](https://www.emilyprebleauctions.com/services): Detailed service offerings.
+- [Contact](https://www.emilyprebleauctions.com/contact): Contact form, Calendly link, social.
+- [FAQ](https://www.emilyprebleauctions.com/faq): Cost, the BAS credential, fund-a-need, licensing, event technology, booking.
+- [Texas Service Areas](https://www.emilyprebleauctions.com/texas-service-areas): Austin, Houston, San Antonio, Dallas, South Texas.
+- [Resources](https://www.emilyprebleauctions.com/resources): Free guides and planning tools for nonprofit fundraising teams.
+- [Accessibility](https://www.emilyprebleauctions.com/accessibility): Accessibility statement.

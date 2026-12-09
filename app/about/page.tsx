@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Emily Preble is a Certified Benefit Auctioneer Specialist (BAS) in Austin, Texas. Former D-I softball captain, journalist, and brand strategist helping nonprofits raise more.",
+    "Meet Emily Preble, a Certified Benefit Auctioneer Specialist (BAS) based in Austin, TX, serving nonprofits across Austin, Houston, San Antonio, and South Texas.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title: "About" },
 };

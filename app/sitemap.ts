@@ -2,29 +2,37 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { resourceGuides } from "@/lib/resourceGuides";
 
-// This sitemap is served from guides.emilyprebleauctions.com. It must only
-// list pages actually reachable at THAT domain — the main site (home,
-// about, services, contact) still lives on Wix, not here, so claiming
-// those URLs in this sitemap would be false and could hurt indexing
-// rather than help it. Only the public Resources pages belong here; the
-// gated full guides are intentionally excluded (they're not indexable —
-// that's the whole point of gating them).
+// One sitemap for www.emilyprebleauctions.com: every public page plus the
+// Resource Library previews. The gated full guides and the access-code page
+// stay out on purpose; they are not meant to be indexed.
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const resourcesIndex: MetadataRoute.Sitemap[number] = {
-    url: `${site.guidesUrl}/resources`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  };
+  const pages: { path: string; priority: number; changeFrequency: "monthly" | "yearly" }[] = [
+    { path: "", priority: 1, changeFrequency: "monthly" },
+    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/about", priority: 0.8, changeFrequency: "yearly" },
+    { path: "/texas-service-areas", priority: 0.8, changeFrequency: "yearly" },
+    { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
+    { path: "/resources", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/accessibility", priority: 0.2, changeFrequency: "yearly" },
+  ];
 
   const guidePages: MetadataRoute.Sitemap = resourceGuides.map((g) => ({
-    url: `${site.guidesUrl}/resources/${g.slug}`,
+    url: `${site.url}/resources/${g.slug}`,
     lastModified: now,
     changeFrequency: "yearly",
     priority: 0.6,
   }));
 
-  return [resourcesIndex, ...guidePages];
+  return [
+    ...pages.map((p) => ({
+      url: `${site.url}${p.path}`,
+      lastModified: now,
+      changeFrequency: p.changeFrequency,
+      priority: p.priority,
+    })),
+    ...guidePages,
+  ];
 }

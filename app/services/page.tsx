@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
+import { HoneybookForm } from "@/components/HoneybookForm";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { services, testimonials as staticTestimonials, site } from "@/lib/site";
@@ -9,7 +9,7 @@ import { getGoogleReviews } from "@/lib/googleReviews";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Live auctioneering, fund-a-need coaching, pre-event strategy, scriptwriting, emceeing, and branded materials for nonprofit fundraisers. Based in Austin, TX — serving events nationwide.",
+    "Live auctioneering, fund-a-need coaching, and pre-event strategy for nonprofit galas across Austin, Houston, San Antonio, and South Texas. Austin, TX-based, serving events nationwide.",
   alternates: { canonical: "/services" },
   openGraph: { url: "/services", title: "Services" },
 };
@@ -92,8 +92,11 @@ export default async function Services() {
               Email me &amp; start telling your story.
             </h2>
 
-            <div className="mt-10">
-              <ContactForm onDark />
+            {/* Same HoneyBook inquiry form as the Contact page, so every
+                inquiry lands in HoneyBook. Sits on a cream panel because
+                the widget is styled in HoneyBook for a light background. */}
+            <div className="mt-10 bg-cream p-6 md:p-8">
+              <HoneybookForm />
             </div>
 
             <ul className="mt-10 flex gap-8 text-sm text-coral">
