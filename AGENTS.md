@@ -6,4 +6,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Design context
 
-Before any design or UI work, read `.impeccable.md` for EPA users, brand personality, colors, type, and the list of things never to do.
+Before any design or UI work, read `PRODUCT.md` (users, purpose, voice) and `DESIGN.md` (colors, type, and what never to do).
