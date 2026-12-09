@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
 
+  // 75 is the default; 85 keeps the large hero and stage photos crisp.
+  images: {
+    qualities: [75, 85],
+  },
+
   // Old Wix URLs and old hosts, sent permanently (308) to their new home so
   // bookmarks, printed links and Google results never land on a 404.
   // Redirects run before proxy.ts, so these win over the access-code gate.

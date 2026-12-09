@@ -52,7 +52,11 @@ export default async function Home() {
               alt="Emily Preble, Certified Benefit Auctioneer Specialist"
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={85}
+              // The frame is taller than it is wide, so this landscape photo
+              // is scaled by height and shows wider than half the screen.
+              // A 50vw hint made the browser fetch too small a file: blurry.
+              sizes="(max-width: 768px) 100vw, 90vw"
               className="object-cover"
             />
           </div>
@@ -79,11 +83,12 @@ export default async function Home() {
         <div className="grid md:grid-cols-2">
           <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[1000px] bg-forest">
             <Image
-              src="/images/emily-mic.jpg"
-              alt="Emily Preble accepting an award at a nonprofit gala"
+              src="/images/emily-microphone.jpg"
+              alt="Emily Preble speaking into a microphone at a nonprofit gala"
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              quality={85}
+              sizes="(max-width: 768px) 100vw, 80vw"
+              className="object-cover object-[22%_center]"
             />
           </div>
 

@@ -46,7 +46,7 @@ h1, h2, h3, h4 {
   font-family: var(--font-serif), "LouizeDisplay", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   line-height: 1.28;
   /* Headlines get "balance" rather than paragraphs' "pretty" — balance
      evens out every line's length, which is what you want for a few
@@ -59,7 +59,7 @@ h1, h2, h3, h4 {
   font-family: var(--font-serif), "LouizeDisplay", Georgia, serif;
   font-style: italic;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   line-height: 1.28;
   text-wrap: balance;
 }
@@ -75,10 +75,11 @@ h1, h2, h3, h4 {
   background-repeat: no-repeat;
 }
 
-/* Largest hero size only — Wix tightens leading as display type gets bigger */
+/* Largest hero size only: tighter leading as display type gets bigger,
+   with a touch of open tracking so the big letters never touch. */
 .hero-headline {
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.01em;
 }
 
 /* Louize Regular (not italic) — Tailwind's not-italic utility loses the
