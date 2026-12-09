@@ -6,6 +6,21 @@ If anything feels unclear, just ask Claude Code in your terminal and it will wal
 
 ---
 
+## 0. Turn on Resource Library lead emails (10 min)
+
+The access-code page is now a quick form (name, organization, gala date, email). The guide opens the moment someone submits, and the lead is emailed to you.
+
+1. Create a free account at [resend.com](https://resend.com) using the inbox where you want leads.
+2. **API Keys** → **Create API Key**. Copy it (starts with `re_`).
+3. In Vercel → this project → **Settings** → **Environment Variables**, add:
+   - `RESEND_API_KEY` = your key
+   - `LEAD_TO_EMAIL` = the same inbox you signed up to Resend with
+4. Redeploy. Each lead arrives as "Library lead: Organization (Gala month)". Hit reply to write back to them directly.
+
+Until you verify emilyprebleauctions.com in Resend (step 3 below), leads can only be delivered to the email on your Resend account. Every lead is also saved in Vercel's function logs as a backup, so none are lost before this is set up.
+
+---
+
 ## 1. Turn on the contact form (15 min)
 
 **Right now**, when someone fills out the contact form on your site, nothing is delivered to your inbox. The form looks live but is a placeholder. To turn it on:
