@@ -2,6 +2,17 @@
 
 The full plan, with the reasoning behind each step, is the **EPA Website: Wix to Vercel Migration Plan** doc in the project. This is the short version.
 
+## Anytime: turn on Resource Library lead emails (10 min)
+
+The library's access-code page is now a quick form (name, organization, gala date, email). The guide opens the moment someone submits, and the lead is emailed to you.
+
+1. Create a free account at [resend.com](https://resend.com) using the inbox where you want leads.
+2. **API Keys** > **Create API Key**. Copy it (starts with `re_`).
+3. In Vercel > this project > **Settings** > **Environment Variables**, add `RESEND_API_KEY` (your key) and `LEAD_TO_EMAIL` (the same inbox).
+4. Redeploy. Each lead arrives as "Library lead: Organization (Gala month)".
+
+Until emilyprebleauctions.com is verified in Resend (Resend > Domains, then add the records it shows in Wix DNS), leads can only go to the email on your Resend account. Every lead is also saved in Vercel's function logs, so none are lost.
+
 ## Before cutover
 
 - [ ] Review every page on the pull request's preview link, on phone and desktop.

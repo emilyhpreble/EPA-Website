@@ -19,6 +19,13 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/emilypreble",
   },
   calendly: "https://calendly.com/emilyprebleauctions",
+  // The free strategy call prospects book from the site: the 15-minute
+  // "Quick Connect" event on Emily's Calendly, which syncs into HoneyBook.
+  // The bare calendly link above lists every event type (including client-
+  // only ones like the Mission Moment Interview), so public CTAs use this.
+  // public/resources/strategy-call.js hardcodes the same URL for the
+  // standalone guide files; change both together.
+  strategyCall: "https://calendly.com/emilyprebleauctions/quick-connect",
   email: "hello@emilyprebleauctions.com",
   // Same order as the Wix menu, so returning visitors find what they know.
   nav: [
@@ -30,6 +37,18 @@ export const site = {
     { href: "/contact", label: "Contact" },
   ],
 } as const;
+
+// Strategy call link tagged so Calendly (and HoneyBook) show which page and
+// which button a booking came from.
+export function strategyCallUrl(campaign: string, content: string) {
+  const params = new URLSearchParams({
+    utm_source: "resource-library",
+    utm_medium: "website",
+    utm_campaign: campaign,
+    utm_content: content,
+  });
+  return `${site.strategyCall}?${params}`;
+}
 
 export const pillars = [
   {

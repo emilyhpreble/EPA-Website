@@ -17,7 +17,7 @@ export function Footer() {
           <div>
             <ul className="space-y-3 text-sm uppercase tracking-normal text-plum">
               <li>
-                <a href={site.calendly} target="_blank" rel="noopener" className="hover:text-coral">
+                <a href={site.strategyCall} target="_blank" rel="noopener" className="hover:text-coral">
                   Book a Free<br />Strategy Call
                 </a>
               </li>

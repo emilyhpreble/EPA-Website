@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { StrategyCallCta } from "@/components/StrategyCallCta";
 import { resourceGuides } from "@/lib/resourceGuides";
 import { site } from "@/lib/site";
 
@@ -63,6 +64,8 @@ export default function Resources() {
           </div>
         </div>
       </section>
+
+      <StrategyCallCta kind="library" campaign="library" content="library-page" />
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { StrategyCallCta } from "@/components/StrategyCallCta";
 import { getResourceGuide, resourceGuides } from "@/lib/resourceGuides";
 import { site } from "@/lib/site";
 
@@ -93,6 +94,12 @@ export default async function GuidePreview({
           </div>
         </div>
       </section>
+
+      <StrategyCallCta
+        kind={guide.cta === "Open the Tool" ? "tool" : "guide"}
+        campaign={guide.slug}
+        content="preview-page"
+      />
     </>
   );
 }

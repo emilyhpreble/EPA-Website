@@ -1,67 +1,220 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { getResourceGuide } from "@/lib/resourceGuides";
 
-function UnlockForm() {
-  const router = useRouter();
+// Only ever send people back into the library, never to an outside URL.
+function safeNext(raw: string | null): string {
+  return raw && /^\/resources(\/[a-z0-9-]+(\.html)?)?$/.test(raw) ? raw : "/resources";
+}
+
+// Next 24 months as "Month YYYY", plus a "not set yet" option. A plain select
+// works the same in every browser (Safari has no month picker).
+function galaDateOptions(): string[] {
+  const now = new Date();
+  const out: string[] = [];
+  for (let i = 0; i < 24; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    out.push(d.toLocaleString("en-US", { month: "long", year: "numeric" }));
+  }
+  return out;
+}
+
+const NOT_SET = "Date not set yet";
+
+const inputClass =
+  "w-full border-b border-cream/40 bg-transparent px-2 py-3 text-base text-cream placeholder:text-cream/50 focus:border-coral focus:outline-none";
+
+function LeadForm() {
   const params = useSearchParams();
-  const next = params.get("next") || "/resources";
-  const [code, setCode] = useState("");
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const next = safeNext(params.get("next"));
+  const slug = next.match(/^\/resources\/([a-z0-9-]+)\.html$/)?.[1];
+  const guideTitle = slug ? getResourceGuide(slug)?.title : undefined;
+  const dates = useMemo(() => galaDateOptions(), []);
 
-  async function submit(e: React.FormEvent) {
+  const [form, setForm] = useState({ name: "", organization: "", galaDate: "", email: "", website: "" });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [showCode, setShowCode] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [code, setCode] = useState("");
+
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const complete = form.name && form.organization && form.galaDate && form.email;
+
+  async function submitLead(e: React.FormEvent) {
+    e.preventDefault();
+    if (!complete) {
+      setError("Please fill in all four fields so I can open your guide.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    const res = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...form, next }),
+    }).catch(() => null);
+    if (res?.ok) {
+      // A beat of confirmation so the jump to the guide doesn't feel like a glitch.
+      setSuccess(true);
+      setTimeout(() => {
+        window.location.href = next;
+      }, 1200);
+      return;
+    }
+    const data = await res?.json().catch(() => null);
+    setError(data?.error || "Something went sideways. Try once more?");
+    setLoading(false);
+  }
+
+  async function submitCode(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    setError(false);
+    setError("");
     const res = await fetch("/api/unlock", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code }),
-    });
-    setLoading(false);
-    if (res.ok) {
+    }).catch(() => null);
+    if (res?.ok) {
       window.location.href = next;
-    } else {
-      setError(true);
+      return;
     }
+    setError("That code didn't work. Check it and try again.");
+    setLoading(false);
   }
 
   return (
     <section className="bg-plum py-24 text-cream">
-      <div className="mx-auto max-w-md px-10 text-center">
-        <h1 className="display-headline text-4xl italic">Enter Your Access Code</h1>
-        <p className="mt-4 text-sm text-cream/80">
-          Don&apos;t have a code?{" "}
-          <a
-            href="mailto:emily@emilyprebleauctions.com?subject=EPA%20Resource%20Guide%20code"
-            className="underline hover:text-coral"
-          >
-            Send me an email
-          </a>{" "}
-          to request access.
-        </p>
-        <form onSubmit={submit} className="mt-10">
-          <input
-            type="text"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="Access code"
-            autoFocus
-            className="w-full border-b border-cream/40 bg-transparent px-2 py-3 text-center text-lg text-cream placeholder:text-cream/40 focus:border-coral focus:outline-none"
-          />
-          {error && (
-            <p className="mt-3 text-sm text-coral">That code didn&apos;t work. Check it and try again.</p>
-          )}
-          <button
-            type="submit"
-            disabled={loading || !code}
-            className="mt-8 w-full rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream hover:bg-cream hover:text-plum disabled:opacity-50"
-          >
-            {loading ? "Checking…" : "Unlock"}
-          </button>
-        </form>
+      <div className="mx-auto max-w-md px-10">
+        <div className="text-center">
+          <h1 className="display-headline text-4xl italic">Unlock the Full Library</h1>
+          <p className="mt-4 text-base leading-relaxed text-cream/85">
+            {guideTitle ? (
+              <>
+                Tell me a little about your gala and <span className="font-semibold">{guideTitle}</span> opens
+                right away, along with every other guide and tool in the library.
+              </>
+            ) : (
+              <>Tell me a little about your gala and every guide and tool in the library opens right away.</>
+            )}
+          </p>
+        </div>
+
+        {success ? (
+          <div className="mt-12 text-center" role="status" aria-live="polite">
+            <p className="display-headline text-3xl italic text-cream">You&apos;re in!</p>
+            <p className="mt-3 text-base text-cream/85">
+              Opening {guideTitle ? <span className="font-semibold">{guideTitle}</span> : "the library"} now…
+            </p>
+          </div>
+        ) : !showCode ? (
+          <form onSubmit={submitLead} className="mt-10 space-y-6">
+            <label className="block">
+              <span className="sr-only">Your name</span>
+              <input required autoComplete="name" placeholder="Your name" value={form.name} onChange={set("name")} className={inputClass} />
+            </label>
+            <label className="block">
+              <span className="sr-only">Organization</span>
+              <input
+                required
+                autoComplete="organization"
+                placeholder="Organization"
+                value={form.organization}
+                onChange={set("organization")}
+                className={inputClass}
+              />
+            </label>
+            <label className="block">
+              <span className="sr-only">Gala date</span>
+              <select
+                required
+                value={form.galaDate}
+                onChange={set("galaDate")}
+                className={`${inputClass} ${form.galaDate ? "" : "text-cream/50"}`}
+              >
+                <option value="" disabled className="text-plum">
+                  When is your gala?
+                </option>
+                {dates.map((d) => (
+                  <option key={d} value={d} className="text-plum">
+                    {d}
+                  </option>
+                ))}
+                <option value={NOT_SET} className="text-plum">
+                  {NOT_SET}
+                </option>
+              </select>
+            </label>
+            <label className="block">
+              <span className="sr-only">Email</span>
+              <input
+                required
+                type="email"
+                autoComplete="email"
+                placeholder="Email"
+                value={form.email}
+                onChange={set("email")}
+                className={inputClass}
+              />
+            </label>
+            {/* Honeypot: hidden from people, irresistible to bots. */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={form.website}
+              onChange={set("website")}
+              className="absolute -left-[9999px] h-px w-px opacity-0"
+            />
+            {error && <p className="text-sm text-coral">{error}</p>}
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-2 w-full rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream hover:bg-cream hover:text-plum disabled:opacity-50"
+            >
+              {loading ? "Opening…" : "Unlock the Library"}
+            </button>
+            <p className="text-center text-xs italic leading-relaxed text-cream/60">
+              Your details remain confidential.
+            </p>
+            <p className="text-center text-xs text-cream/60">
+              <button type="button" onClick={() => { setShowCode(true); setError(""); }} className="underline hover:text-coral">
+                Have an access code?
+              </button>
+            </p>
+          </form>
+        ) : (
+          <form onSubmit={submitCode} className="mt-10 text-center">
+            <input
+              type="text"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              placeholder="Access code"
+              autoFocus
+              className={`${inputClass} text-center text-lg`}
+            />
+            {error && <p className="mt-3 text-sm text-coral">{error}</p>}
+            <button
+              type="submit"
+              disabled={loading || !code}
+              className="mt-8 w-full rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream hover:bg-cream hover:text-plum disabled:opacity-50"
+            >
+              {loading ? "Checking…" : "Unlock"}
+            </button>
+            <p className="mt-6 text-xs text-cream/60">
+              <button type="button" onClick={() => { setShowCode(false); setError(""); }} className="underline hover:text-coral">
+                Back to the quick form
+              </button>
+            </p>
+          </form>
+        )}
       </div>
     </section>
   );
@@ -70,7 +223,7 @@ function UnlockForm() {
 export default function UnlockPage() {
   return (
     <Suspense fallback={null}>
-      <UnlockForm />
+      <LeadForm />
     </Suspense>
   );
 }
