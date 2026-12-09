@@ -18,7 +18,7 @@
 
   var COPY = {
     guide: {
-      headline: "Your playbook is ready. Let’s call the game.",
+      headline: "Your playbook is ready. Let’s walk through it.",
       body: "A guide can show you the way. A partner helps you get there. In fifteen minutes, we’ll talk through your event, your goal, and the moments where your room is ready to give more."
     },
     tool: {
@@ -26,7 +26,7 @@
       body: "This tool gives you the math. A strategy call turns it into a plan. In fifteen minutes, we’ll talk through your goal and the moments that move a room from good to unforgettable."
     },
     library: {
-      headline: "Not sure where to start? Start with me.",
+      headline: "Not sure where to start? Let\u2019s chat.",
       body: "Every event has its own story and its own room. Book fifteen minutes and we’ll find the guide, the strategy, and the next step that fits yours."
     }
   };
