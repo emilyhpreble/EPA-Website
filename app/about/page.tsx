@@ -23,6 +23,53 @@ export default function About() {
     address: { "@type": "PostalAddress", addressLocality: "Austin", addressRegion: "TX", addressCountry: "US" },
     sameAs: [site.socials.instagram, site.socials.linkedin],
     image: `${site.url}/images/emily-about.jpg`,
+    url: `${site.url}/about`,
+    description:
+      "Emily Preble is a Certified Benefit Auctioneer Specialist (BAS) and Texas-licensed auctioneer based in Austin, TX. A former Division I softball captain and catcher, journalist, and brand strategist, she helps nonprofits raise more at galas and fundraising events.",
+    birthPlace: { "@type": "Place", name: "Portland, Oregon" },
+    knowsLanguage: "English",
+    // Machine-readable credentials: what search engines and AI assistants
+    // check when someone asks "is she certified?" or "is she licensed?"
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Benefit Auctioneer Specialist (BAS)",
+        credentialCategory: "Professional certification",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "National Auctioneers Association",
+          url: "https://www.auctioneers.org",
+        },
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Texas Auctioneer License",
+        credentialCategory: "License",
+        identifier: "18523",
+        recognizedBy: {
+          "@type": "GovernmentOrganization",
+          name: "Texas Department of Licensing and Regulation",
+          url: "https://www.tdlr.texas.gov",
+        },
+      },
+    ],
+    memberOf: { "@type": "Organization", name: "National Auctioneers Association", url: "https://www.auctioneers.org" },
+    knowsAbout: [
+      "Benefit auctions",
+      "Charity auctioneering",
+      "Fund-a-need and paddle raise strategy",
+      "Nonprofit gala fundraising",
+      "Live auction procurement",
+      "Donor psychology",
+      "Pre-committed giving",
+      "Underbid analysis",
+      "Donor stewardship",
+      "Event emceeing",
+      "Run-of-show development",
+      "Fundraising scriptwriting",
+      "Mobile bidding platforms",
+    ],
+    areaServed: ["Austin, TX", "Houston, TX", "San Antonio, TX", "Dallas, TX", "South Texas", "United States"],
   };
 
   const breadcrumb = {

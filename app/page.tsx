@@ -3,6 +3,7 @@ import Script from "next/script";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
+import { YouTubeLite } from "@/components/YouTubeLite";
 import { pillars, testimonials as staticTestimonials, site } from "@/lib/site";
 import { getGoogleReviews } from "@/lib/googleReviews";
 
@@ -67,13 +68,7 @@ export default async function Home() {
       <section className="bg-cream py-20 md:py-28">
         <div className="mx-auto max-w-4xl px-10">
           <div className="aspect-video overflow-hidden rounded-lg">
-            <iframe
-              src="https://www.youtube.com/embed/Rg4m4AawJKQ"
-              title="Emily Preble Auctions"
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            <YouTubeLite id="Rg4m4AawJKQ" title="Emily Preble Auctions" />
           </div>
         </div>
       </section>

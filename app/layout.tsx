@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site, services } from "@/lib/site";
 import "./globals.css";
 
@@ -120,6 +122,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <JsonLd data={[orgSchema, websiteSchema]} />
+        {/* Visitors, pages, referrers (including ChatGPT, Perplexity and
+            other AI tools), and real-world page speed. No cookies. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
