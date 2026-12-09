@@ -24,7 +24,7 @@ function galaDateOptions(): string[] {
 const NOT_SET = "Date not set yet";
 
 const inputClass =
-  "w-full border-b border-cream/40 bg-transparent px-2 py-3 text-base text-cream placeholder:text-cream/50 focus:border-coral focus:outline-none";
+  "w-full border-b border-cream/40 bg-transparent px-2 py-3 text-base text-cream placeholder:text-cream/70 focus:border-coral focus:outline-none";
 
 function LeadForm() {
   const params = useSearchParams();
@@ -119,7 +119,7 @@ function LeadForm() {
                 required
                 value={form.galaDate}
                 onChange={set("galaDate")}
-                className={`${inputClass} ${form.galaDate ? "" : "text-cream/50"}`}
+                className={`${inputClass} ${form.galaDate ? "" : "text-cream/70"}`}
               >
                 <option value="" disabled className="text-plum">
                   When is your gala?
@@ -157,18 +157,18 @@ function LeadForm() {
               onChange={set("website")}
               className="absolute -left-[9999px] h-px w-px opacity-0"
             />
-            {error && <p className="text-sm text-coral">{error}</p>}
+            {error && <p role="alert" className="text-base font-semibold text-cream">{error}</p>}
             <button
               type="submit"
               disabled={loading || !complete}
-              className="mt-2 w-full rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream hover:bg-cream hover:text-plum disabled:opacity-50"
+              className="btn-primary mt-2 w-full"
             >
-              {loading ? "Opening…" : "Unlock the Library"}
+              {loading ? "Opening…" : "Unlock the library"}
             </button>
-            <p className="text-center text-xs italic leading-relaxed text-cream/60">
+            <p className="text-center text-xs italic leading-relaxed text-cream/75">
               Your details remain confidential.
             </p>
-            <p className="text-center text-xs text-cream/60">
+            <p className="text-center text-xs text-cream/75">
               <button type="button" onClick={() => { setShowCode(true); setError(""); }} className="underline hover:text-coral">
                 Have an access code?
               </button>
@@ -181,18 +181,19 @@ function LeadForm() {
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="Access code"
+              aria-label="Access code"
               autoFocus
               className={`${inputClass} text-center text-lg`}
             />
-            {error && <p className="mt-3 text-sm text-coral">{error}</p>}
+            {error && <p role="alert" className="mt-3 text-base font-semibold text-cream">{error}</p>}
             <button
               type="submit"
               disabled={loading || !code}
-              className="mt-8 w-full rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream hover:bg-cream hover:text-plum disabled:opacity-50"
+              className="btn-primary mt-8 w-full"
             >
               {loading ? "Checking…" : "Unlock"}
             </button>
-            <p className="mt-6 text-xs text-cream/60">
+            <p className="mt-6 text-xs text-cream/75">
               <button type="button" onClick={() => { setShowCode(false); setError(""); }} className="underline hover:text-coral">
                 Back to the quick form
               </button>

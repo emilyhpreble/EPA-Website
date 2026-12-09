@@ -51,12 +51,12 @@ export default function Resources() {
                 href={`/resources/${g.slug}`}
                 className="block border border-plum/15 bg-white p-8 transition hover:border-coral"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-coral">
+                <p className="text-xs font-semibold uppercase tracking-wide text-coral-dark">
                   {g.subtitle}
                 </p>
                 <h2 className="display-headline mt-2 text-2xl text-plum italic">{g.title}</h2>
                 <p className="mt-4 text-sm leading-relaxed text-plum/80">{g.blurb}</p>
-                <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-coral">
+                <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-coral-dark">
                   {g.cta} →
                 </p>
               </Link>
