@@ -165,8 +165,8 @@ function LeadForm() {
             >
               {loading ? "Opening…" : "Unlock the Library"}
             </button>
-            <p className="text-center text-xs leading-relaxed text-cream/60">
-              Your details stay with me. I may reach out with an idea or two for your event, and that&apos;s it.
+            <p className="text-center text-xs italic leading-relaxed text-cream/60">
+              Your details remain confidential and your information will be used only for resource guide access.
             </p>
             <p className="text-center text-xs text-cream/60">
               <button type="button" onClick={() => { setShowCode(true); setError(""); }} className="underline hover:text-coral">
