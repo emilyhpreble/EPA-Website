@@ -72,24 +72,26 @@ export default async function Home() {
       </section>
 
       {/* RESULTS: the lifetime-raised tracker and the first-year multiple.
-          Both figures come from site.results in lib/site.ts. */}
-      <section className="bg-cream-light py-20 md:py-28" aria-labelledby="results-heading">
+          Both figures come from site.results in lib/site.ts. On EPA Green the big
+          type is white (3.3:1, passes for large text only) and the sentences are
+          plum (5.1:1). Coral fails on this green, and white fails at body size. */}
+      <section className="bg-olive py-20 md:py-28" aria-labelledby="results-heading">
         <div className="mx-auto max-w-4xl px-10">
-          <h2 id="results-heading" className="display-headline text-4xl text-plum md:text-5xl">
+          <h2 id="results-heading" className="display-headline text-4xl text-white md:text-5xl">
             <span className="not-italic">Partners who </span>
             <em className="italic">raise more.</em>
           </h2>
           <div className="mt-14">
-            <div className="grid items-baseline gap-x-12 gap-y-3 border-t border-rule py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-              <p className="display-headline display-headline-upright text-6xl text-coral md:text-7xl">
+            <div className="grid items-baseline gap-x-12 gap-y-3 border-t border-plum/30 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+              <p className="display-headline display-headline-upright text-6xl text-white md:text-7xl">
                 {lifetimeRaisedLabel()}
               </p>
               <p className="max-w-md text-lg text-plum">
                 raised alongside nonprofit partners across the United States and abroad, and counting.
               </p>
             </div>
-            <div className="grid items-baseline gap-x-12 gap-y-3 border-t border-rule py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-              <p className="display-headline display-headline-upright text-6xl text-plum md:text-7xl">
+            <div className="grid items-baseline gap-x-12 gap-y-3 border-t border-plum/30 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+              <p className="display-headline display-headline-upright text-6xl text-white md:text-7xl">
                 {site.results.firstYearMultiple}
               </p>
               <p className="max-w-md text-lg text-plum">
