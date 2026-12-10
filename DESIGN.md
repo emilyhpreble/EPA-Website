@@ -73,7 +73,7 @@ Square and flat. Pill buttons are the one rounded form.
 
 - **Pattern flood** (`.pattern-flood`): solid plum with `/images/pattern-purple.png` as one cover-sized placement.
 - **Wordmark:** "Emily Preble" upright, "*Auctions*" italic, in Louize.
-- **Primary button:** solid coral-dark `#BE422B` pill, cream-light text, ALL CAPS, 14px. At 14px, brand coral with cream text fails contrast (3.2:1), so filled buttons use coral-dark (4.7:1). Hover darkens slightly. A second button beside it is a plum outline pill.
+- **Primary button:** solid coral-button `#D74025` pill, white text, ALL CAPS, 14px (4.5:1). Brand coral with cream text fails at 14px (3.2:1); `#D74025` is the brightest orange that passes with white. Hover darkens slightly. A second button beside it is a plum outline pill.
 
 ## Do's and Don'ts
 

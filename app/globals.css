@@ -8,6 +8,7 @@
   --color-coral: #dd5037;
   --color-coral-dark: #be422b;
   --color-coral-text: #b7361f;
+  --color-coral-button: #d74025;
   --color-olive: #9a9243;
   --color-olive-text: #7c7530;
   --color-rule: #dcd5c3;
@@ -73,8 +74,8 @@ h1, h2, h3, h4 {
 .btn-primary {
   display: inline-block;
   border-radius: 9999px;
-  background-color: var(--color-coral-dark);
-  color: var(--color-cream-light);
+  background-color: var(--color-coral-button);
+  color: #ffffff;
   padding: 16px 40px;
   font-size: 14px;
   font-weight: 600;

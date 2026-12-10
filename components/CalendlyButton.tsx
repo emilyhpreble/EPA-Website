@@ -19,7 +19,7 @@ export function CalendlyButton({
       : variant === "plum"
       ? "bg-plum text-cream hover:bg-plum-deep"
       : variant === "coral"
-      ? "bg-coral-dark text-cream-light hover:brightness-90"
+      ? "bg-coral-button text-white hover:brightness-90"
       : variant === "outline-cream"
       ? "border border-cream text-cream hover:bg-cream hover:text-plum"
       : "border border-plum text-plum hover:bg-plum hover:text-cream";
