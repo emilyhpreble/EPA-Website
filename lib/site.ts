@@ -9,6 +9,12 @@ export const site = {
   url: "https://www.emilyprebleauctions.com",
   locale: "en_US",
   license: "TX License #: 18523",
+  // Every state auctioneer license, shown in the footer and in structured data.
+  licenses: [
+    { label: "TX License #: 18523", state: "Texas", number: "18523", issuer: "Texas Department of Licensing and Regulation", issuerUrl: "https://www.tdlr.texas.gov" },
+    { label: "FL License #: AU5716", state: "Florida", number: "AU5716", issuer: "Florida Board of Auctioneers", issuerUrl: "https://www.myfloridalicense.com" },
+    { label: "LA License #: LA-2294", state: "Louisiana", number: "LA-2294", issuer: "Louisiana Auctioneers Licensing Board", issuerUrl: "https://www.lalb.org" },
+  ],
   copyrightYear: 2026,
   city: "Austin",
   region: "TX",

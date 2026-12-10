@@ -71,7 +71,7 @@ export const faqs: Faq[] = [
   {
     question: "Are you licensed for auctions outside of Texas?",
     answer: [
-      "Yes again! While I'm based in Austin, I hold licenses across the country and am available for travel nationwide. I even have some international partners.",
+      "Yes again! While I'm based in Austin, I'm also a licensed auctioneer in Florida (License #AU5716) and Louisiana (License #LA-2294), and I'm available for travel nationwide. I even have some international partners.",
     ],
   },
   {

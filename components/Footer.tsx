@@ -52,7 +52,9 @@ export function Footer() {
               <li>
                 <Link href="/accessibility" className="hover:text-coral">Accessibility Statement</Link>
               </li>
-              <li>{site.license}</li>
+              {site.licenses.map((l) => (
+                <li key={l.number}>{l.label}</li>
+              ))}
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">

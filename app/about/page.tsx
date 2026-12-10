@@ -41,17 +41,13 @@ export default function About() {
           url: "https://www.auctioneers.org",
         },
       },
-      {
+      ...site.licenses.map((l) => ({
         "@type": "EducationalOccupationalCredential",
-        name: "Texas Auctioneer License",
+        name: `${l.state} Auctioneer License`,
         credentialCategory: "License",
-        identifier: "18523",
-        recognizedBy: {
-          "@type": "GovernmentOrganization",
-          name: "Texas Department of Licensing and Regulation",
-          url: "https://www.tdlr.texas.gov",
-        },
-      },
+        identifier: l.number,
+        recognizedBy: { "@type": "GovernmentOrganization", name: l.issuer, url: l.issuerUrl },
+      })),
     ],
     memberOf: { "@type": "Organization", name: "National Auctioneers Association", url: "https://www.auctioneers.org" },
     knowsAbout: [

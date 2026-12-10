@@ -96,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       addressCountry: site.country,
     },
     areaServed: site.serviceArea.map((s) => ({ "@type": "Place", name: s })),
-    identifier: site.license,
+    identifier: site.licenses.map((l) => l.label),
     sameAs: [site.socials.instagram, site.socials.linkedin],
     makesOffer: services.map((s) => ({
       "@type": "Offer",
