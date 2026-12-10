@@ -67,9 +67,9 @@ export const servicePages: ServicePage[] = [
     ],
     guides: ["live-auction-101", "underbid-recording"],
     testimonial: {
-      author: "Dan Siefken",
+      author: "Michelle Luu-George",
       excerpt:
-        "Her live auction was fun and full of energy, and she kept the bidding going without ever making guests feel pressured.",
+        "She had an incredible ability to read the room; when bidding started to feel too fast, she instinctively slowed things down and made the experience fun and accessible for everyone.",
     },
     faqs: [
       {
@@ -138,9 +138,9 @@ export const servicePages: ServicePage[] = [
     ],
     guides: ["leading-the-charge", "gratitude-plan"],
     testimonial: {
-      author: "Michelle Luu-George",
+      author: "Dan Siefken",
       excerpt:
-        "Her work during the paddle raise was especially meaningful. She had taken the initiative to connect with teachers and parents ahead of time, weaving their stories into the moment.",
+        "When she asked the room to give, people already felt comfortable with her and trusted her. … She led our Paddles Up appeal with real heart, linking each ask back to the families and kids we serve in Roatán, Honduras.",
     },
     faqs: [
       {

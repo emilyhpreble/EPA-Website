@@ -29,15 +29,14 @@ export function HoneybookForm() {
     return () => io.disconnect();
   }, []);
 
-  // HoneyBook's script fills every empty placement once, when it runs. After
-  // a click from another page the script is already there and never runs
-  // again, so the form stayed blank. Re-add it on every mount to re-scan.
+  // HoneyBook's script fills every empty placement once, then marks itself
+  // done on window._HB_. After a click from another page the form stayed
+  // blank, so on every mount wipe that state and HoneyBook's scripts, then
+  // load the script fresh so it scans this page's placement.
   useEffect(() => {
-    const w = window as unknown as { _HB_?: { pid?: string } };
-    w._HB_ = w._HB_ || {};
-    w._HB_.pid = HONEYBOOK_PID;
+    document.querySelectorAll('script[src*="widget.honeybook.com"]').forEach((s) => s.remove());
+    (window as unknown as { _HB_?: { pid?: string } })._HB_ = { pid: HONEYBOOK_PID };
 
-    document.getElementById(HONEYBOOK_SCRIPT_ID)?.remove();
     const script = document.createElement("script");
     script.id = HONEYBOOK_SCRIPT_ID;
     script.type = "text/javascript";
@@ -47,13 +46,23 @@ export function HoneybookForm() {
   }, []);
 
   // If the form never appears (blocked script, slow network), say so and
-  // give a way to reach Emily instead of an empty box.
+  // give a way to reach Emily instead of an empty box. Hide the note again
+  // if the form shows up late.
   const [failed, setFailed] = useState(false);
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mo = new MutationObserver(() => {
+      if (el.childElementCount > 0) setFailed(false);
+    });
+    mo.observe(el, { childList: true });
     const t = setTimeout(() => {
-      if (ref.current && ref.current.childElementCount === 0) setFailed(true);
-    }, 6000);
-    return () => clearTimeout(t);
+      if (el.childElementCount === 0) setFailed(true);
+    }, 10000);
+    return () => {
+      clearTimeout(t);
+      mo.disconnect();
+    };
   }, []);
 
   return (

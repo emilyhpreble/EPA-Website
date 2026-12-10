@@ -112,11 +112,20 @@ Dan Siefken, Executive Director, Abundant Life Foundation`,
   },
 ];
 
-/** A verbatim excerpt from one review. Throws if the words aren't in it. */
+/**
+ * A verbatim excerpt from one review. Parts may be joined with " … " to skip
+ * words, but each part must appear word for word, in the review's order.
+ * Throws (and fails the build) otherwise.
+ */
 export function reviewExcerpt(author: string, excerpt: string) {
   const review = reviews.find((r) => r.author === author);
   if (!review) throw new Error(`No review from ${author}`);
-  if (!review.text.includes(excerpt))
-    throw new Error(`Excerpt is not word for word from ${author}'s review`);
+  let from = 0;
+  for (const part of excerpt.split(" … ")) {
+    const at = review.text.indexOf(part, from);
+    if (at === -1)
+      throw new Error(`Excerpt is not word for word from ${author}'s review: ${part}`);
+    from = at + part.length;
+  }
   return { author: review.author, org: review.org, quote: excerpt };
 }
