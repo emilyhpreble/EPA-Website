@@ -105,6 +105,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <p className="mt-2 text-muted">
             {rep.days[0]} to {rep.days[rep.days.length - 1]} · Central time
           </p>
+          <p className="mt-1 text-sm text-muted">Your own visits from this browser are not counted.</p>
         </div>
         <nav className="flex gap-2" aria-label="Date range">
           {RANGES.map((n) => (

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { classifySource, deviceOf, isAnyBot } from "@/lib/analytics/classify";
 import { bump, isUntracked, K, visitorId } from "@/lib/analytics/record";
+import { DASH_COOKIE, isOwner } from "@/lib/analytics/auth";
 
 // Receives page views and clicks from components/SiteTracker.tsx.
 // Always answers 204 so tracking can never break a page.
@@ -11,6 +12,7 @@ export async function POST(req: NextRequest) {
   const done = new NextResponse(null, { status: 204 });
   const ua = req.headers.get("user-agent") ?? "";
   if (isAnyBot(ua)) return done;
+  if (isOwner(req.cookies.get(DASH_COOKIE)?.value)) return done; // Emily browsing her own site
 
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return done;
