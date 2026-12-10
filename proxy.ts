@@ -1,6 +1,7 @@
 import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { classifyBot } from "@/lib/analytics/classify";
 import { bump, K } from "@/lib/analytics/record";
+import { DASH_COOKIE, isOwner } from "@/lib/analytics/auth";
 
 // Next.js 16 renamed the `middleware` file convention to `proxy`.
 //
@@ -50,7 +51,7 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
   const unlocked = req.cookies.get(COOKIE_NAME)?.value === "1";
   if (unlocked) {
     // Only count real page loads, not prefetches.
-    if (!bot && req.headers.get("sec-fetch-dest") !== "empty") {
+    if (!bot && !isOwner(req.cookies.get(DASH_COOKIE)?.value) && req.headers.get("sec-fetch-dest") !== "empty") {
       const slug = pathname.replace("/resources/", "").replace(".html", "");
       event.waitUntil(bump({ [`guide:${slug}`]: 1 }));
     }

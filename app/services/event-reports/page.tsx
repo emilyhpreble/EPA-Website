@@ -76,7 +76,7 @@ export default function EventReports() {
       <section className="mx-auto max-w-5xl px-6 pt-16 pb-14 md:px-12 md:pt-24 md:pb-20">
         <h1 style={UPRIGHT} className="display-headline text-5xl md:text-7xl">
           Every paddle counts. <br className="hidden md:block" />
-          So we count every paddle.
+          So we <em style={{ fontStyle: "italic" }}>count every paddle</em>.
         </h1>
         <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-pretty md:text-xl">
           While I call the room, my clerk and ringmen record every bid, every underbid, and every table. Within two
@@ -123,7 +123,7 @@ export default function EventReports() {
       <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1fr_0.9fr] md:items-start md:gap-16 md:px-12 md:py-24">
         <div>
           <h2 style={UPRIGHT} className="display-headline text-4xl md:text-5xl">
-            Event night raises the money. The report shows you how to raise more.
+            Event night raises the money. The report shows you how to <em style={{ fontStyle: "italic" }}>raise more</em>.
           </h2>
           <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-pretty">
             Within two weeks, you&rsquo;ll have a clear picture of your room, built from every bid, every gift, and
