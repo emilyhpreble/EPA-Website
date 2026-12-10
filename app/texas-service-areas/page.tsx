@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Texas Benefit Auctioneer | Austin, Houston, Dallas, San Antonio" },
   description:
-    "Certified Benefit Auctioneer Specialist (BAS), TX License #18523, serving nonprofit galas across Austin, Houston, Dallas, San Antonio, and South Texas. Full-cycle fundraising strategy that raises more.",
+    "Benefit Auctioneer Specialist (BAS), TX License #18523, serving nonprofit galas across Austin, Houston, Dallas, San Antonio, and South Texas. Full-cycle fundraising strategy that raises more.",
   alternates: { canonical: "/texas-service-areas" },
   openGraph: {
     url: "/texas-service-areas",
@@ -43,7 +43,7 @@ const regions: { name: string; body: string[]; quote?: { text: string; org: stri
   {
     name: "Dallas",
     body: [
-      "Dallas hosts some of the most dynamic benefit galas in Texas, setting a high bar for event fundraising and donor engagement. I partner with North Texas nonprofits throughout the planning cycle to build live auctions and fund-a-need appeals that turn room energy into real results. Beyond calling bids on stage, I help your committee structure gift tiers, refine your run-of-show, and inspire guests to invest deeply in your mission.",
+      "Dallas hosts some of the most dynamic benefit galas in Texas, setting a high bar for event fundraising and donor engagement. I partner with North Texas nonprofits throughout the planning cycle to build live auctions and fund-a-need appeals that turn the energy in the room into dollars for your mission. Beyond calling bids on stage, I help your committee structure gift tiers, refine your run-of-show, and inspire guests to invest deeply in your mission.",
     ],
   },
   {
@@ -93,9 +93,9 @@ export default function TexasServiceAreas() {
             <em className="italic">Across Texas</em>
           </h1>
           <p className="mt-8 text-base leading-relaxed text-cream/90">
-            I&apos;m a Certified Benefit Auctioneer Specialist (BAS), a National Auctioneers Association
-            credential held by fewer than 3% of auctioneers nationwide. Fully licensed by the State of
-            Texas (License #18523), I call benefit auctions statewide. Based in Austin, I work with
+            I&apos;m a Benefit Auctioneer Specialist (BAS), an advanced National Auctioneers Association
+            designation for charity auctions. Fully licensed by the State of Texas (License #18523), I
+            call benefit auctions statewide. Based in Austin, I work with
             nonprofits across Texas, delivering full-cycle consulting for every client: fund-a-need
             strategy, procurement guidance, run-of-show development, and post-event analysis.
           </p>
@@ -113,10 +113,12 @@ export default function TexasServiceAreas() {
                 ))}
               </div>
               {r.quote && (
-                <blockquote className="mt-6 border-l-4 border-coral pl-6 text-plum">
-                  <p className="italic">&ldquo;{r.quote.text}&rdquo;</p>
-                  <footer className="mt-2 text-sm uppercase tracking-normal text-plum/70">{r.quote.org}</footer>
-                </blockquote>
+                <figure className="mt-8 text-plum">
+                  <blockquote className="display-headline display-headline-upright text-2xl leading-snug">
+                    &ldquo;{r.quote.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-3 text-base font-semibold">{r.quote.org}</figcaption>
+                </figure>
               )}
             </article>
           ))}

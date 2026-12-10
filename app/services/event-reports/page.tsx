@@ -34,7 +34,7 @@ const STATS = [
 ];
 
 const BULLETS = [
-  "Which bidders lost a live lot but still raised a paddle (and how to celebrate them)",
+  "Which bidders lost a live auction item but still raised a paddle (and how to celebrate them)",
   "Which bidders lost and went home without giving (and how to bring them closer)",
   "Which items drew a few bidders and which ones your whole room loved (and how to build next year’s winning lineup)",
   "Who to thank first (and how to make that thank-you unforgettable)",
@@ -82,6 +82,7 @@ export default function EventReports() {
           While I call the room, my clerk and ringmen record every bid, every underbid, and every table. Within two
           weeks of your event, that night becomes a report you can act on.
         </p>
+        <figure className="mt-12">
         <Image
           src="/images/event-report/heatmap-where-the-giving-sat.webp"
           alt="Sample floor plan heat map from a fictional gala. Each table is shaded green by what it gave from the stage, so the strongest tables stand out at a glance."
@@ -89,16 +90,18 @@ export default function EventReports() {
           height={1825}
           loading="lazy"
           sizes="(max-width: 1024px) 100vw, 976px"
-          className="mt-12 h-auto w-full"
+          className="h-auto w-full"
         />
+        <figcaption className="mt-3 text-sm text-muted">Sample from a fictional gala. Every name and number is made up.</figcaption>
+        </figure>
       </section>
 
       {/* 2. Numbers band, live HTML */}
       <section className="bg-olive" aria-labelledby="sample-results">
-        <h2 id="sample-results" className="sr-only">
-          Sample results from a fictional event.
+        <h2 id="sample-results" style={{ ...UPRIGHT, fontFamily: "var(--font-sans)" }} className="px-6 pt-10 text-center text-sm font-semibold text-plum md:pt-12">
+          Sample results from a fictional gala
         </h2>
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-12 px-6 py-14 md:grid-cols-4 md:gap-y-0 md:px-12 md:py-16">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-12 px-6 pt-8 pb-14 md:grid-cols-4 md:gap-y-0 md:px-12 md:pb-16">
           {STATS.map((s, i) => (
             <div
               key={s.value}
@@ -141,6 +144,8 @@ export default function EventReports() {
             long.
           </p>
         </div>
+        <figure>
+        <a href="/images/event-report/live-auction-item-page.webp" target="_blank" rel="noopener" aria-label="Open the sample live auction item page full size">
         <Image
           src="/images/event-report/live-auction-item-page.webp"
           alt="Sample live auction item page from a fictional gala. A seating chart shows where five bidders sat, and a table puts each bidder's highest bid next to their paddle raise gift. Three gave more than they bid."
@@ -150,6 +155,9 @@ export default function EventReports() {
           sizes="(max-width: 768px) 100vw, 45vw"
           className="h-auto w-full"
         />
+        </a>
+        <figcaption className="mt-3 text-sm text-muted">Sample from a fictional gala. Tap to open full size.</figcaption>
+        </figure>
       </section>
 
       {/* Client words: a verbatim Google review excerpt */}
@@ -175,7 +183,7 @@ export default function EventReports() {
           data-track="event-report-call"
           className="mt-4 inline-flex items-center justify-center rounded-full text-center bg-coral-button px-7 py-4 sm:px-10 text-sm font-semibold uppercase tracking-wider text-white transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
         >
-          Book a discovery call
+          Book a free strategy call
         </a>
       </section>
     </div>

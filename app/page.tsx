@@ -36,7 +36,7 @@ export default async function Home() {
                 <span className="not-italic">Your Impact.</span>
               </span>
             </h1>
-            <p className="mt-10 max-w-md text-lg text-plum">
+            <p className="mt-10 max-w-md text-lg text-plum-deep">
               Helping nonprofits <strong className="font-semibold">raise more</strong> through charisma, strategy, and heart.
             </p>
             <div className="mt-10">
@@ -47,7 +47,7 @@ export default async function Home() {
           <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[700px] bg-forest">
             <Image
               src="/images/emily-headshot.jpg"
-              alt="Emily Preble, Certified Benefit Auctioneer Specialist"
+              alt="Emily Preble smiling, seated in a wooden chair"
               fill
               priority
               quality={85}
@@ -110,7 +110,7 @@ export default async function Home() {
             <h2 id="testimonials-heading" className="display-headline display-headline-upright text-5xl text-plum md:text-6xl">
               Testimonials
             </h2>
-            <p className="mt-8 max-w-md text-lg text-plum/85">
+            <p className="mt-8 max-w-md text-lg text-plum">
               Great partnerships start with shared purpose; when your auctioneer cares as much about your cause as you do, good things are bound to happen!
             </p>
           </div>

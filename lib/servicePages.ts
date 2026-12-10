@@ -54,7 +54,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "After the gavel",
-        body: "You receive a record of who bid, who won, and who came [almost] won. Those underbidders are some of our warmest stewardship prospects, and together we'll learn how to turn their near miss into next year's big win.",
+        body: "You receive a record of who bid, who won, and who [almost] won. Those underbidders are some of our warmest stewardship prospects, and together we'll learn how to turn their near miss into next year's big win.",
       },
     ],
     included: [
