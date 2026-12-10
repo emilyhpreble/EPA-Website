@@ -30,36 +30,36 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "Licensed Texas benefit auctioneer (BAS) for nonprofit galas and school auctions in Austin, Houston, San Antonio, and South Texas. Clear, warm, funny, and built to raise more.",
     serviceType: "Benefit auctioneering",
-    tagline: "Bidding that feels like the best part of the night.",
-    lead: "Your live auction lasts a few short minutes, and it can make or break the night. I run it with clarity, humor, and a steady read on the room, so guests stay with you, bid with confidence, and leave proud of what they gave. You won't hear a rapid-fire chant. You'll hear a conversation your whole room can follow and enjoy.",
+    tagline: "Bidding that feels like the [best part of the night].",
+    lead: "Your live auction lasts a few short minutes, and it can make or break the night. When done right, the live auction is a fantastic way to build trust and camaraderie with our audience. I prioritize connection, charisma, and the joy of generosity so that guests feel like part of a team and remember how good it feels to give!",
     image: {
       src: "/images/emily-stage.jpg",
       alt: "Emily Preble on stage leading a live auction at a nonprofit gala",
       position: "object-center",
     },
     promise: {
-      headline: "The room is ready to give. My job is to keep it there.",
-      body: "Energy is the currency of a gala. I watch for the paddle that hesitates, the table that leans in, and the friendly rivalry that needs one more nudge. Every live auction item is called with purpose, every bidder hears their name, and every dollar points back to your mission.",
+      headline: "Our guests already want to give. My job is to encourage them to give [just a little more].",
+      body: "Energy and connection are the currency of a gala. I watch for the paddle that hesitates, the table that's smiling, and the friendly rivalry that needs one more nudge. What's more, having met donors during the happy hour, shaken hands, and started building connection with our crowd, our room already feels like old friends. Every live auction item is called with purpose, every bidder feels celebrated, and every dollar points back to your mission.",
     },
     stepsTitle: "How a live auction comes together",
     steps: [
       {
         title: "Before the night",
-        body: "We review your live auction items together, set opening bids, and choose the order. Your strongest items land where the room has the most energy, and every item gets a story worth bidding on.",
+        body: "We review past data and donor preferences, procure your live auction items together, and choose the most strategic order. Your strongest items land where the room has the most energy.",
       },
       {
         title: "On stage",
-        body: "I call each item clearly and conversationally, work hand in hand with my ringmen to catch every paddle, and keep the pace brisk without ever rushing a bidder.",
+        body: "I call each item clearly and conversationally, working hand in hand with my ringmen to catch every paddle, to keep the pace fast and fun without ever rushing or pressuring a bidder.",
       },
       {
         title: "After the gavel",
-        body: "You receive a record of who bid, who won, and who came close. Those underbidders are some of your warmest prospects, and I'll show you how to turn their near miss into next year's gift.",
+        body: "You receive a record of who bid, who won, and who came [almost] won. Those underbidders are some of our warmest stewardship prospects, and together we'll learn how to turn their near miss into next year's big win.",
       },
     ],
     included: [
+      "Live auction item procurement strategy",
       "Live auction item review and ordering",
-      "Opening bids and bid increments",
-      "Stage-ready item descriptions that sell the why",
+      "Stage-ready item descriptions that sell the “why”",
       "Coordination with your ringmen, clerk, and AV team",
       "Your live auction and paddle raise, led from the stage",
       "Underbidder report with follow-up ideas",
@@ -70,13 +70,13 @@ export const servicePages: ServicePage[] = [
       {
         question: "Do you talk fast like a traditional auctioneer?",
         answer: [
-          "No. Benefit auctioneers leave the rapid-fire chant to livestock and commercial sales. My style is clear, warm, and conversational, so every guest understands each bid and stays connected to your mission.",
+          "No. Benefit auctioneers leave the rapid-fire chant to livestock and commercial sales. My style is crowd-work forward, meaning each number is clear and conversational. When guests can hear, guests can bid confidently and stay connected to what's happening.",
         ],
       },
       {
         question: "Can you run our paddle raise too?",
         answer: [
-          "Yes, and I recommend it. The live auction builds the energy and the paddle raise puts it to work for your mission. Leading both lets me carry that momentum straight from one to the other.",
+          "Yes, and I recommend it. The live auction builds the energy and the paddle raise puts that energy to work for your mission. Leading both lets me carry that momentum straight from one to the other.",
         ],
       },
       {
@@ -94,39 +94,38 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "Fund-a-need and paddle raise coaching from a Texas benefit auctioneer (BAS): the story, the giving levels, pre-committed gifts, and an appeal that moves your room to give.",
     serviceType: "Fund-a-need and paddle raise coaching",
-    tagline: "The moment your mission takes the stage.",
-    lead: "The paddle raise is often the biggest moment of the night. Guests give straight to your mission, with nothing to carry home but the knowledge that they changed something. I partner with your team to plan it, write it, and lead it, so that moment lands with the weight it deserves.",
+    tagline: "The moment your mission [takes the stage].",
+    lead: "The paddle raise is the biggest moment of the night. Guests give straight to our mission, with nothing to carry home but the knowledge that they made a difference. I partner with your team to plan it, write it, and lead it, so that our shining moment lands with the weight it deserves.",
     image: {
       src: "/images/emily-microphone.jpg",
       alt: "Emily Preble speaking into a microphone at a nonprofit gala",
       position: "object-[22%_center]",
     },
     promise: {
-      headline: "People give to people, and to stories they can see.",
-      body: "Before I write a word, I listen. I talk with the people closest to your work, find the story that makes a ballroom go quiet, and build the appeal around it. Then we pair that story with a giving plan that starts strong and keeps paddles rising until the final level.",
+      headline: "People give to [people]. A well-told story [introduces] those people.",
+      body: "Before I say a word, I listen. I talk with the people closest to your work, find the story that makes an audience tune in, and build the appeal around it. Then we pair that story with a giving plan that starts strong and keeps paddles rising until the final level.",
     },
     stepsTitle: "How we build your paddle raise",
     steps: [
       {
         title: "Find the story",
-        body: "We start with a mission moment interview. I ask the questions that surface the one story your guests will still be talking about on the drive home.",
+        body: "We start with mission moment interviews. I ask the questions that surface the stories your guests will still be talking about on the drive home. These stories aren't boilerplate website copy, they're real, current, and human.",
       },
       {
         title: "Build the giving plan",
-        body: "Together we set giving levels that fit your goal and your guests, from the top gift down to a level everyone can join. We line up pre-committed gifts so the first paddles rise the second the appeal begins.",
+        body: "Together we set giving levels that fit your goal and your guests, from the top gift down to a level everyone can join. We line up pre-committed gifts to anchor momentum.",
       },
       {
         title: "Lead the moment",
-        body: "On the night, I deliver the appeal with warmth and urgency, call each level with clarity, and thank donors by name as the total climbs.",
+        body: "On the night, I deliver the appeal with warmth and intensity, introduce each level with clarity, and thank donors by name as the total climbs.",
       },
       {
         title: "Say thank you well",
-        body: "Gratitude is where next year's gift begins. You leave with a plan to thank every donor quickly and personally.",
+        body: "Gratitude is where next year's gift is born. After the event, your team leaves with a plan to thank every donor efficiently and personally.",
       },
     ],
     included: [
       "Mission moment interview and story development",
-      "Paddle raise script written in your voice",
       "Giving levels built around your goal and your guests",
       "Pre-committed giving strategy and tracker",
       "The appeal, led from the stage",
@@ -144,13 +143,13 @@ export const servicePages: ServicePage[] = [
       {
         question: "Why secure gifts before the event?",
         answer: [
-          "Pre-committed gifts set the tone. When the first paddles rise the instant the appeal begins, the rest of the room feels that momentum and joins in. Nobody wants to be the first hand up, so we make sure they never have to be.",
+          "Pre-committed gifts set the tone. When the first paddle goes up, the crowd can relax and the rest of the room feels that momentum and joins in. Our first gift grants the rest of the room permission to give with abundance.",
         ],
       },
       {
-        question: "How early should we start?",
+        question: "How early should we start planning the appeal?",
         answer: [
-          "As early as you can. The story and the pre-committed gifts both take time to gather, and both are worth every week you give them.",
+          "As early as you can! The story and the pre-committed gifts both take time to gather, and both are worth every minute of time you give them.",
         ],
       },
     ],
@@ -162,16 +161,16 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "Pre-event fundraising strategy for nonprofit galas and school auctions: revenue goals, run of show, live auction curation, committees, and table hosts, from a Texas benefit auctioneer (BAS).",
     serviceType: "Nonprofit event fundraising consulting",
-    tagline: "The best nights are won before the doors open.",
-    lead: "Most of what happens on stage is decided weeks earlier: the goal, the order of the program, the items you choose, and the people you ask to fill each table. I partner with your team on all of it, so your gala feels effortless to guests and raises what your mission needs.",
+    tagline: "The best nights are won [before the doors open.]",
+    lead: "Most of what happens on stage is decided weeks earlier: the goal, the run-of-show, the live auction items you procure, and the people you ask to fill each table. I partner with your team every step of the way, so your gala feels effortless to guests and raises what your mission needs.",
     image: {
       src: "/images/emily-about.jpg",
       alt: "Portrait of Emily Preble, benefit auctioneer and fundraising consultant",
       position: "object-top",
     },
     promise: {
-      headline: "Every minute of your program should earn its place.",
-      body: "Each decision either adds revenue or adds minutes. We look at your event the way your guests will feel it, trim what drags, and give every giving moment the time and energy it needs to land.",
+      headline: "Every minute of your program should [earn its place.]",
+      body: "Each decision either adds revenue or takes away from our bottom line. We look at your event the way your guests will feel it, trim what drags, and give every giving moment the time and energy it needs to land.",
     },
     stepsTitle: "How we plan your event",
     steps: [
@@ -181,7 +180,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Shape the night",
-        body: "We build a run of show that protects the energy in the room, places the live auction and paddle raise where guests are most ready, and keeps the program moving.",
+        body: "We build a run of show that protects the energy in the room, places the live auction and paddle raise where guests are most ready, and keeps the program building toward our strategic pillars.",
       },
       {
         title: "Build the team",
@@ -201,7 +200,7 @@ export const servicePages: ServicePage[] = [
       "Post-event results and next-year recommendations",
     ],
     guides: ["event-goal-builder", "build-the-team", "table-host"],
-    testimonial: { author: "Sabina Corrigan", paragraph: 0 },
+    testimonial: { author: "Brenda Hull", paragraph: 0 },
     faqs: [
       {
         question: "When should we bring you in?",
@@ -210,7 +209,7 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        question: "Our event is only a few weeks away. Can you still help?",
+        question: "Our event is only a few weeks away. Can you still help?!",
         answer: [
           "Yes. Even a short runway leaves room to tighten the run of show, strengthen the paddle raise, and get more from your live auction.",
         ],

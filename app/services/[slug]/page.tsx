@@ -44,6 +44,31 @@ function Accent({ text }: { text: string }) {
   );
 }
 
+// Emily marks italics in copy with [square brackets]. Bracketed words are
+// italic; everything else stays upright, even inside italic display type.
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\[[^\]]+\])/).map((part, i) =>
+        part.startsWith("[") && part.endsWith("]") ? (
+          <em key={i} className="italic">
+            {part.slice(1, -1)}
+          </em>
+        ) : (
+          <span key={i} className="not-italic">
+            {part}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
+// Headlines: Emily's brackets when she set them, else the site pattern.
+const Headline = ({ text }: { text: string }) => (text.includes("[") ? <Rich text={text} /> : <Accent text={text} />);
+
+const plain = (text: string) => text.replace(/\[([^\]]+)\]/g, "$1");
+
 const CITIES = ["Austin", "Houston", "Dallas", "San Antonio", "South Texas"];
 
 export default async function ServicePage({ params }: Props) {
@@ -63,7 +88,7 @@ export default async function ServicePage({ params }: Props) {
       "@id": `${url}#service`,
       name: page.title,
       serviceType: page.serviceType,
-      description: page.lead,
+      description: plain(page.lead),
       url,
       provider: { "@id": `${site.url}/#business` },
       areaServed: [
@@ -85,7 +110,7 @@ export default async function ServicePage({ params }: Props) {
       mainEntity: page.faqs.map((f) => ({
         "@type": "Question",
         name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer.join(" ") },
+        acceptedAnswer: { "@type": "Answer", text: plain(f.answer.join(" ")) },
       })),
     },
     {
@@ -110,8 +135,12 @@ export default async function ServicePage({ params }: Props) {
             <h1 className="display-headline text-5xl text-plum md:text-7xl">
               <Accent text={page.title} />
             </h1>
-            <p className="display-headline mt-5 text-2xl text-coral-dark md:text-3xl">{page.tagline}</p>
-            <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-plum text-pretty">{page.lead}</p>
+            <p className="display-headline mt-5 text-2xl text-coral-dark md:text-3xl">
+              <Rich text={page.tagline} />
+            </p>
+            <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-plum text-pretty">
+              <Rich text={page.lead} />
+            </p>
             <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
               <a
                 href={site.strategyCall}
@@ -144,10 +173,10 @@ export default async function ServicePage({ params }: Props) {
       <section className="pattern-flood text-cream">
         <div className="mx-auto max-w-4xl px-6 py-24 text-center md:px-12 md:py-32">
           <h2 className="display-headline text-4xl md:text-6xl">
-            <Accent text={page.promise.headline} />
+            <Headline text={page.promise.headline} />
           </h2>
           <p className="mx-auto mt-8 max-w-[62ch] text-lg leading-relaxed text-cream/90 text-pretty">
-            {page.promise.body}
+            <Rich text={page.promise.body} />
           </p>
         </div>
       </section>
@@ -166,7 +195,9 @@ export default async function ServicePage({ params }: Props) {
                 </span>
                 <div>
                   <h3 style={SANS} className="text-xl font-semibold text-plum">{s.title}</h3>
-                  <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-plum text-pretty">{s.body}</p>
+                  <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-plum text-pretty">
+                    <Rich text={s.body} />
+                  </p>
                 </div>
               </li>
             ))}
@@ -197,7 +228,7 @@ export default async function ServicePage({ params }: Props) {
               <Accent text="Start with a free guide" />
             </h2>
             <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-plum">
-              Planning on your own for now? These come straight from my playbook, and they&apos;re yours to keep.
+              Planning on your own for now? Check out these guides to get you started.
             </p>
             <ul className="mt-8 space-y-6">
               {guides.map((g) => (
@@ -246,7 +277,9 @@ export default async function ServicePage({ params }: Props) {
                 </summary>
                 <div className="mt-4 space-y-3 text-base leading-relaxed text-plum">
                   {f.answer.map((p) => (
-                    <p key={p}>{p}</p>
+                    <p key={p}>
+                      <Rich text={p} />
+                    </p>
                   ))}
                 </div>
               </details>
@@ -278,7 +311,7 @@ export default async function ServicePage({ params }: Props) {
               <Accent text="Tell me about your event." />
             </h2>
             <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-cream/85">
-              Share your date, your goal, and what you&apos;d love the night to feel like. I&apos;ll reach out to find a time to talk.
+              Share your date, your goal, and what you&apos;d like the night to feel like. I&apos;ll reach out to find a time to talk.
             </p>
           </div>
           <div className="bg-cream p-6 md:p-8">
