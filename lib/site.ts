@@ -33,6 +33,16 @@ export const site = {
     naa: "https://www.auctioneers.org/agents/emily-preble/",
     theBash: "https://www.thebash.com/auctioneer/emily-preble-auctions",
   },
+  // LIFETIME RAISED TRACKER. The whole-event total (every revenue line, not
+  // only the stage) of every event Emily has partnered on. After each event
+  // closes, add its full total to lifetimeRaised. The home page shows this
+  // figure; public/llms.txt is a plain file, so update the number there by
+  // hand at the same time.
+  // Never add a founding year or "first year in business" wording beside it.
+  results: {
+    lifetimeRaised: 3_000_000,
+    firstYearMultiple: "2X",
+  },
   calendly: "https://calendly.com/emilyprebleauctions",
   // The free strategy call prospects book from the site: the 15-minute
   // "Quick Connect" event on Emily's Calendly, which syncs into HoneyBook.
@@ -52,6 +62,19 @@ export const site = {
     { href: "/contact", label: "Contact" },
   ],
 } as const;
+
+// "$3 million+", "$3.4 million+": rounds down to the nearest $100,000 so the
+// site never claims more than the tracker holds.
+export function lifetimeRaisedLabel(amount: number = site.results.lifetimeRaised) {
+  const millions = Math.floor(amount / 100_000) / 10;
+  return `$${Number.isInteger(millions) ? millions.toFixed(0) : millions.toFixed(1)} million+`;
+}
+
+// The two headline claims, worded once so every page says the same thing.
+export const resultsClaims = {
+  lifetime: `Emily Preble has helped raise more than ${lifetimeRaisedLabel().replace("+", "")} for nonprofits across the United States and abroad.`,
+  firstYear: `On average, Emily's first-year clients raise ${site.results.firstYearMultiple} more than the previous year in live auction and/or paddle raise revenue.`,
+};
 
 // Strategy call link tagged so Calendly (and HoneyBook) show which page and
 // which button a booking came from.

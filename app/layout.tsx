@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteTracker } from "@/components/SiteTracker";
-import { site, services } from "@/lib/site";
+import { resultsClaims, site, services } from "@/lib/site";
 import { reviews } from "@/lib/reviews";
 import "./globals.css";
 
@@ -80,7 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@type": "ProfessionalService",
     "@id": `${site.url}/#business`,
     name: site.name,
-    description: site.description,
+    description: site.description + " " + resultsClaims.lifetime + " " + resultsClaims.firstYear,
     url: site.url,
     image: `${site.url}/images/emily-headshot.jpg`,
     founder: {
