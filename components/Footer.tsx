@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -57,22 +56,6 @@ export function Footer() {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Image
-                src="/images/naa-logo.png"
-                alt="National Auctioneers Association"
-                width={120}
-                height={48}
-                className="h-12 w-auto"
-              />
-              <Image
-                src="/images/bas-logo.png"
-                alt="Benefit Auction Specialist"
-                width={120}
-                height={48}
-                className="h-12 w-auto"
-              />
-            </div>
           </div>
         </div>
       </div>
