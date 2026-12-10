@@ -24,7 +24,7 @@ export function Header() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="primary-menu"
-          className="text-base font-semibold text-cream hover:text-coral"
+          className="text-base font-semibold uppercase tracking-wider text-cream hover:text-coral"
         >
           {open ? "Close" : "Menu"}
         </button>

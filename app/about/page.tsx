@@ -148,7 +148,7 @@ export default function About() {
               <CalendlyButton variant="coral">Book a Free Strategy Call</CalendlyButton>
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center justify-center rounded-full bg-coral px-10 py-4 text-sm font-semibold uppercase tracking-normal text-cream hover:bg-coral-dark"
+                className="inline-flex items-center justify-center rounded-full bg-coral px-10 py-4 text-sm font-semibold uppercase tracking-wider text-cream hover:bg-coral-dark"
               >
                 Connect with Me via Email
               </a>
