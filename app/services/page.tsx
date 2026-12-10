@@ -89,11 +89,12 @@ export default async function Services() {
         <div className="grid md:grid-cols-2">
           <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[720px] bg-forest">
             <Image
-              src="/images/emily-stage.jpg"
-              alt="Emily Preble speaking at a nonprofit fundraising event"
+              src="/images/events/orchestra-stage.jpg"
+              alt="Emily Preble at a clear podium on a concert hall stage, seen from behind, speaking to gala guests seated below the balconies"
               fill
+              quality={85}
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-[center_65%]"
             />
           </div>
 

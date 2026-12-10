@@ -133,6 +133,39 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* CLOSING CALL TO ACTION: the room at full glow, one clear next step */}
+      <section className="relative isolate overflow-hidden bg-plum" aria-labelledby="closing-heading">
+        {/* Phones: photo on top, words below, so no text sits on a face.
+            Wider screens: full-bleed photo with the words over the dark left side. */}
+        <div className="relative aspect-square md:absolute md:inset-0 md:-z-10 md:aspect-auto">
+          <Image
+            src="/images/events/luminarium-tent-stage.jpg"
+            alt="Emily Preble in a cowboy hat calling the live auction from the stage of a glowing gala tent full of guests"
+            fill
+            quality={85}
+            sizes="100vw"
+            className="object-cover object-[58%_center]"
+          />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-plum to-plum/0 md:hidden" />
+          <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-plum)_0%,color-mix(in_srgb,var(--color-plum)_80%,transparent)_30%,transparent_58%)] md:block" />
+        </div>
+        <div className="mx-auto flex max-w-7xl px-10 pt-6 pb-20 md:min-h-[720px] md:items-center md:px-20 md:py-28">
+          <div className="max-w-xl text-cream">
+            <h2 id="closing-heading" className="display-headline text-5xl md:text-6xl">
+              <span className="not-italic">Ready for your </span>
+              <em className="italic">best night</em>
+              <span className="not-italic"> yet?</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/90">
+              Bring me your goal and your mission. I&apos;ll bring the strategy, the energy, and a room full of raised paddles.
+            </p>
+            <div className="mt-10">
+              <CalendlyButton variant="coral">Book a Free Strategy Call</CalendlyButton>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
