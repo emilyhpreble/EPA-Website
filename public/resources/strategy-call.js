@@ -43,8 +43,8 @@
 
   var css =
     ".epa-sc-pill{margin-left:12px;flex:none;display:inline-block;padding:5px 13px;border-radius:999px;" +
-      "background:#BE422B;color:#F5F2E7;font:600 10px/1.3 'Albert Sans',Helvetica,Arial,sans-serif;" +
-      "letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}" +
+      "background:#BE422B;color:#F5F2E7;font:600 13px/1.3 'Albert Sans',Helvetica,Arial,sans-serif;" +
+      "text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}" +
     ".epa-sc-pill:hover,.epa-sc-pill:focus-visible{background:#EAE5D6;color:#321426}" +
     "@media (max-width:760px){.epa-sc-pill{display:none}}" +
     ".epa-sc-card{box-sizing:border-box;max-width:816px;margin:56px auto 24px;padding:56px 48px;background:#321426;" +
