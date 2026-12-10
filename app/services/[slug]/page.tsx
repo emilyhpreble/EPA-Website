@@ -132,7 +132,7 @@ export default async function ServicePage({ params }: Props) {
                 href={site.strategyCall}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center justify-center rounded-full bg-coral px-10 py-4 text-base font-semibold uppercase tracking-wider text-cream transition-colors hover:bg-coral-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
+                className="inline-flex items-center justify-center rounded-full text-center bg-coral-dark px-7 py-4 sm:px-10 text-sm font-semibold uppercase tracking-wider text-cream-light transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
               >
                 Book a free strategy call
               </a>

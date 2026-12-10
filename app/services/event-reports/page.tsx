@@ -173,7 +173,7 @@ export default function EventReports() {
           target="_blank"
           rel="noopener"
           data-track="event-report-call"
-          className="mt-4 inline-flex items-center justify-center rounded-full bg-coral px-10 py-4 text-lg font-semibold uppercase tracking-wider text-cream transition-colors hover:bg-coral-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
+          className="mt-4 inline-flex items-center justify-center rounded-full text-center bg-coral-dark px-7 py-4 sm:px-10 text-sm font-semibold uppercase tracking-wider text-cream-light transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
         >
           Book a discovery call
         </a>

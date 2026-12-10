@@ -66,7 +66,7 @@ export default function Faq() {
             <CalendlyButton variant="coral" />
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-plum px-10 py-4 text-sm font-semibold uppercase tracking-wider text-plum transition-colors hover:bg-plum hover:text-cream"
+              className="inline-flex items-center justify-center rounded-full text-center border border-plum px-7 py-4 sm:px-10 text-sm font-semibold uppercase tracking-wider text-plum transition-colors hover:bg-plum hover:text-cream"
             >
               Contact Me
             </Link>

@@ -43,7 +43,7 @@
 
   var css =
     ".epa-sc-pill{margin-left:12px;flex:none;display:inline-block;padding:5px 13px;border-radius:999px;" +
-      "background:#BE422B;color:#F5F2E7;font:600 13px/1.3 'Albert Sans',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;" +
+      "background:#BE422B;color:#F5F2E7;font:600 14px/1.3 'Albert Sans',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;" +
       "text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}" +
     ".epa-sc-pill:hover,.epa-sc-pill:focus-visible{background:#EAE5D6;color:#321426}" +
     "@media (max-width:760px){.epa-sc-pill{display:none}}" +
@@ -52,11 +52,11 @@
     ".epa-sc-card h2{margin:0;font-family:'Louize Display',Georgia,serif;font-style:italic;font-weight:400;" +
       "font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.02em;color:#EAE5D6;text-wrap:balance}" +
     ".epa-sc-card p{margin:20px auto 0;max-width:560px;font-size:17px;line-height:1.6;color:rgba(234,229,214,.85);text-wrap:pretty}" +
-    ".epa-sc-card .epa-sc-btn{display:inline-block;margin-top:32px;padding:15px 36px;border-radius:999px;background:#DD5037;" +
-      "color:#EAE5D6;font-weight:700;font-size:19px;line-height:1.3;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;transition:background .2s}" +
-    ".epa-sc-card .epa-sc-btn:hover,.epa-sc-card .epa-sc-btn:focus-visible{background:#BE422B}" +
+    ".epa-sc-card .epa-sc-btn{display:inline-block;margin-top:32px;padding:16px 40px;border-radius:999px;background:#BE422B;" +
+      "color:#F5F2E7;font-weight:600;font-size:14px;line-height:1.3;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;transition:filter .2s}" +
+    ".epa-sc-card .epa-sc-btn:hover,.epa-sc-card .epa-sc-btn:focus-visible{filter:brightness(.88)}" +
     ".epa-sc-card .epa-sc-note{margin-top:14px;font-size:13px;color:rgba(234,229,214,.65)}" +
-    "@media (max-width:640px){.epa-sc-card{margin:40px 16px 16px;padding:40px 24px}.epa-sc-card p{font-size:16px}}" +
+    ".epa-sc-card .epa-sc-btn{text-align:center}@media (max-width:640px){.epa-sc-card .epa-sc-btn{padding:16px 28px}.epa-sc-card{margin:40px 16px 16px;padding:40px 24px}.epa-sc-card p{font-size:16px}}" +
     "@media print{.epa-sc-pill,.epa-sc-card{display:none!important}}";
 
   function addStyle() {

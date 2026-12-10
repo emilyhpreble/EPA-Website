@@ -80,7 +80,7 @@ export default async function GuidePreview({
             ))}
           </div>
 
-          <div className="mt-16 bg-white p-10 text-center">
+          <div className="mt-16 bg-white px-6 py-10 text-center sm:p-10">
             <p className="text-lg text-plum">
               Want access to the full guide, complete with worked examples, templates, and the interactive
               tools? Let me know below!

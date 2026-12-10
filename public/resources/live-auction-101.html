@@ -1535,14 +1535,18 @@ table.epa-table td.accent, .role-name, .card .top-level, .pie-pct,
 }
 
 
-/* ---------- BUTTONS: ALL CAPS ----------
-   Every button on the site is set in capitals with light tracking, so the
-   library matches the main site. Labels, table heads and eyebrows stay in
-   sentence case. */
+/* ---------- BUTTONS: ALL CAPS, ONE SIZE ----------
+   Every button on the site is 14px, semibold, in capitals with light
+   tracking, so the library matches the main site. Buttons printed inside
+   the guide pages use 10.5pt, which is 14px on screen. Labels, table heads
+   and eyebrows stay in sentence case. */
 .email-copy, .link-out-go, .lib-return, button.app-toc, .to-top {
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  font-weight: 600;
 }
+.lib-return, .lib-return-wrap .lib-return, button.app-toc, .to-top { font-size: 14px; }
+.email-copy, .link-out-go { font-size: 10.5pt; }
 </style>
 
 
