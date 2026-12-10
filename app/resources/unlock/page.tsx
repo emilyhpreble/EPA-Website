@@ -33,7 +33,7 @@ function LeadForm() {
   const guideTitle = slug ? getResourceGuide(slug)?.title : undefined;
   const dates = useMemo(() => galaDateOptions(), []);
 
-  const [form, setForm] = useState({ name: "", organization: "", galaDate: "", email: "", website: "" });
+  const [form, setForm] = useState({ name: "", organization: "", galaDate: "", email: "", hpExtra: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showCode, setShowCode] = useState(false);
@@ -165,12 +165,14 @@ function LeadForm() {
             {/* Honeypot: hidden from people, irresistible to bots. */}
             <input
               type="text"
-              name="website"
+              name="hp_extra_field"
               tabIndex={-1}
-              autoComplete="off"
+              autoComplete="one-time-code"
+              data-1p-ignore
+              data-lpignore="true"
               aria-hidden="true"
-              value={form.website}
-              onChange={set("website")}
+              value={form.hpExtra}
+              onChange={set("hpExtra")}
               className="absolute -left-[9999px] h-px w-px opacity-0"
             />
             {error && <p role="alert" className="text-base font-semibold text-cream">{error}</p>}
