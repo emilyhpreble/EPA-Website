@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.8, changeFrequency: "yearly" },
     { path: "/texas-service-areas", priority: 0.8, changeFrequency: "yearly" },
     { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/reviews", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
     { path: "/resources", priority: 0.8, changeFrequency: "monthly" },
     { path: "/accessibility", priority: 0.2, changeFrequency: "yearly" },

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Script from "next/script";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
@@ -131,6 +132,11 @@ export default async function Home() {
             <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" async />
             <div className="elfsight-app-d15151f0-15d4-4ad5-9b7f-7d58d479e278" data-elfsight-app-lazy></div>
           </div>
+          <p className="mt-8">
+            <Link href="/reviews" className="font-semibold text-coral-text underline underline-offset-4">
+              Read every review in full
+            </Link>
+          </p>
         </div>
       </section>
     </>

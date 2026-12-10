@@ -16,12 +16,13 @@ export default function About() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${site.url}/#emily`,
     name: "Emily Preble",
     jobTitle: "Benefit Auctioneer & Fundraising Consultant",
     award: "Certified Benefit Auctioneer Specialist (BAS)",
     worksFor: { "@id": `${site.url}/#business` },
     address: { "@type": "PostalAddress", addressLocality: "Austin", addressRegion: "TX", addressCountry: "US" },
-    sameAs: [site.socials.instagram, site.socials.linkedin],
+    sameAs: [site.socials.instagram, site.socials.linkedin, site.profiles.naa],
     image: `${site.url}/images/emily-about.jpg`,
     url: `${site.url}/about`,
     description:

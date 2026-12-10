@@ -25,6 +25,14 @@ export const site = {
     instagram: "https://www.instagram.com/emilyprebleauctions/",
     linkedin: "https://www.linkedin.com/in/emilypreble",
   },
+  // Third-party profiles that describe the same business. They go in the
+  // structured data's sameAs so search engines and AI assistants can tie
+  // the reviews and listings there back to this site and to Emily.
+  profiles: {
+    googleBusiness: "https://maps.google.com/?cid=1800719892612438989",
+    naa: "https://www.auctioneers.org/agents/emily-preble/",
+    theBash: "https://www.thebash.com/auctioneer/emily-preble-auctions",
+  },
   calendly: "https://calendly.com/emilyprebleauctions",
   // The free strategy call prospects book from the site: the 15-minute
   // "Quick Connect" event on Emily's Calendly, which syncs into HoneyBook.

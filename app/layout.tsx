@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteTracker } from "@/components/SiteTracker";
 import { site, services } from "@/lib/site";
+import { reviews } from "@/lib/reviews";
 import "./globals.css";
 
 const sans = Albert_Sans({
@@ -84,10 +85,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     image: `${site.url}/images/emily-headshot.jpg`,
     founder: {
       "@type": "Person",
+      "@id": `${site.url}/#emily`,
       name: "Emily Preble",
       jobTitle: "Certified Benefit Auctioneer Specialist (BAS)",
       award: "Certified Benefit Auctioneer Specialist (BAS)",
-      sameAs: [site.socials.instagram, site.socials.linkedin],
+      sameAs: [site.socials.instagram, site.socials.linkedin, site.profiles.naa],
     },
     address: {
       "@type": "PostalAddress",
@@ -97,7 +99,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     },
     areaServed: site.serviceArea.map((s) => ({ "@type": "Place", name: s })),
     identifier: site.licenses.map((l) => l.label),
-    sameAs: [site.socials.instagram, site.socials.linkedin],
+    // The Google Business Profile, NAA directory and The Bash are where
+    // AI assistants find reviews and listings; sameAs ties them to this site.
+    sameAs: [
+      site.socials.instagram,
+      site.socials.linkedin,
+      site.profiles.googleBusiness,
+      site.profiles.naa,
+      site.profiles.theBash,
+    ],
+    hasMap: site.profiles.googleBusiness,
+    // Every Google review is 5 stars and lives word for word in lib/reviews,
+    // so this count stays honest as long as new reviews get added there.
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: 5,
+      bestRating: 5,
+      reviewCount: reviews.length,
+    },
     makesOffer: services.map((s) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: s.title, description: s.blurb },
