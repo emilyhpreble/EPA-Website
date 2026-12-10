@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Emily Preble Auctions — Benefit Auctioneer + Consultant";
+export const alt = "Emily Preble Auctions: benefit auctioneer and fundraising consultant";
 
 export default async function OG() {
   const fontsDir = join(process.cwd(), "public/fonts");

@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet Emily Preble, a Certified Benefit Auctioneer Specialist (BAS) based in Austin, TX, serving nonprofits across Austin, Houston, San Antonio, and South Texas.",
+    "Meet Emily Preble, a Benefit Auctioneer Specialist (BAS) based in Austin, TX, serving nonprofits across Austin, Houston, San Antonio, and South Texas.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title: "About" },
 };
@@ -18,14 +18,14 @@ export default function About() {
     "@type": "Person",
     name: "Emily Preble",
     jobTitle: "Benefit Auctioneer & Fundraising Consultant",
-    award: "Certified Benefit Auctioneer Specialist (BAS)",
+    award: "Benefit Auctioneer Specialist (BAS)",
     worksFor: { "@id": `${site.url}/#business` },
     address: { "@type": "PostalAddress", addressLocality: "Austin", addressRegion: "TX", addressCountry: "US" },
     sameAs: [site.socials.instagram, site.socials.linkedin],
     image: `${site.url}/images/emily-about.jpg`,
     url: `${site.url}/about`,
     description:
-      "Emily Preble is a Certified Benefit Auctioneer Specialist (BAS) and Texas-licensed auctioneer based in Austin, TX. A former Division I softball captain and catcher, journalist, and brand strategist, she helps nonprofits raise more at galas and fundraising events.",
+      "Emily Preble is a Benefit Auctioneer Specialist (BAS) and Texas-licensed auctioneer based in Austin, TX. A former Division I softball captain and catcher, journalist, and brand strategist, she helps nonprofits raise more at galas and fundraising events.",
     birthPlace: { "@type": "Place", name: "Portland, Oregon" },
     knowsLanguage: "English",
     // Machine-readable credentials: what search engines and AI assistants
@@ -120,7 +120,7 @@ export default function About() {
 
             <div className="mt-10 space-y-6 text-base leading-relaxed text-plum">
               <p>
-                For as long as I can remember, I&rsquo;ve believed in the magic of a well-told story. Everything is more compelling with a beginning, a middle, and an appropriately dramatic ending, right? My passion for storytelling began with humble roots (just ask my family; 10-year-old Emily could spin <em className="italic">quite</em> the yarn at the dinner table about my day&rsquo;s adventures). Over time, that passion became a practiced skill I now wield on behalf of missions that inspire me.
+                For as long as I can remember, I&rsquo;ve believed in the magic of a well-told story. Everything is more compelling with a beginning, a middle, and an appropriately dramatic ending, right? My passion for storytelling began with humble roots (just ask my family; 10-year-old Emily could spin <em className="italic">quite</em>{" "}the yarn at the dinner table about my day&rsquo;s adventures). Over time, that passion became a practiced skill I now wield on behalf of missions that inspire me.
               </p>
               <p>
                 As a Division I softball captain (and a catcher, to boot!) I learned to command the field and motivate a team with energy and presence. My training as a professional journalist sharpened my ability to ask the right questions and craft narratives that inform, inspire, and entertain. Now, as a brand strategist, designer, and fundraising consultant, I bring leadership, curiosity, charisma, and creativity together to uncover the through-line that <em className="italic">connects audiences to purpose</em>. I believe heart and humor are the foundations of every great story; laughter unites us, invites empathy, and persuades us to care and connect.
@@ -160,7 +160,7 @@ export default function About() {
 
         {/* CONNECT CARD */}
         <section className="mx-auto max-w-6xl px-6 pb-20">
-          <div className="grid bg-cream gap-10 px-10 py-16 md:grid-cols-2 md:items-center md:px-20 md:py-20">
+          <div className="grid bg-cream gap-10 px-6 py-16 sm:px-10 md:grid-cols-2 md:items-center md:px-20 md:py-20">
             <div>
               <h2 className="display-headline text-4xl text-plum md:text-5xl">
                 <span className="not-italic">Let&apos;s </span>
@@ -174,7 +174,7 @@ export default function About() {
               <CalendlyButton variant="coral">Book a Free Strategy Call</CalendlyButton>
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center justify-center rounded-full bg-coral px-10 py-4 text-sm font-semibold uppercase tracking-normal text-cream hover:bg-coral-dark"
+                className="inline-flex items-center justify-center rounded-full border border-plum px-7 py-4 sm:px-10 text-center text-sm font-semibold uppercase tracking-wider text-plum transition-colors hover:bg-plum hover:text-cream"
               >
                 Connect with Me via Email
               </a>

@@ -25,13 +25,13 @@ export function TestimonialSlider({
             type="button"
             onClick={prev}
             aria-label="Previous testimonial"
-            className="text-cream text-4xl leading-none hover:text-plum"
+            className="flex h-11 w-11 shrink-0 items-center justify-center text-4xl leading-none text-plum hover:text-cream"
           >
             ‹
           </button>
 
           <blockquote className="max-w-2xl">
-            <p className="display-headline display-headline-upright whitespace-pre-line text-2xl leading-snug text-cream md:text-3xl">
+            <p className="display-headline display-headline-upright whitespace-pre-line text-2xl leading-snug text-plum md:text-3xl">
               {t.quote}
             </p>
             <figcaption className="mt-8 text-sm text-plum">
@@ -43,7 +43,7 @@ export function TestimonialSlider({
             type="button"
             onClick={next}
             aria-label="Next testimonial"
-            className="text-cream text-4xl leading-none hover:text-plum"
+            className="flex h-11 w-11 shrink-0 items-center justify-center text-4xl leading-none text-plum hover:text-cream"
           >
             ›
           </button>
@@ -68,29 +68,29 @@ export function TestimonialSlider({
 
       <blockquote className="mt-4">
         <p className="display-headline display-headline-upright whitespace-pre-line text-2xl leading-snug text-plum md:text-3xl">{t.quote}</p>
-        <figcaption className="mt-8 text-sm text-coral">
+        <figcaption className="mt-8 text-sm text-coral-text">
           {t.author}, {t.org}
         </figcaption>
       </blockquote>
 
       {items.length > 1 && (
-        <div className="mt-12 flex items-center gap-6">
+        <div className="mt-10 -ml-3 flex items-center gap-2">
           <button
             type="button"
             onClick={prev}
             aria-label="Previous testimonial"
-            className="text-coral text-2xl hover:text-plum"
+            className="flex h-11 w-11 items-center justify-center text-2xl text-coral-text hover:text-plum"
           >
             ‹
           </button>
-          <span className="text-xs uppercase tracking-normal text-plum/60">
+          <span className="text-sm text-plum">
             {i + 1} / {items.length}
           </span>
           <button
             type="button"
             onClick={next}
             aria-label="Next testimonial"
-            className="text-coral text-2xl hover:text-plum"
+            className="flex h-11 w-11 items-center justify-center text-2xl text-coral-text hover:text-plum"
           >
             ›
           </button>
