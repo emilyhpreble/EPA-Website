@@ -109,15 +109,15 @@ export default async function Services() {
               <HoneybookForm />
             </div>
 
-            <ul className="mt-10 flex gap-8 text-sm text-coral">
+            <ul className="mt-10 flex gap-8 text-base text-cream">
               <li>
-                <a href={site.socials.instagram} target="_blank" rel="noopener" className="hover:text-cream">
+                <a href={site.socials.instagram} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-coral">
                   Instagram
                 </a>
               </li>
               <li>
-                <a href={site.socials.linkedin} target="_blank" rel="noopener" className="hover:text-cream">
-                  Linkedin
+                <a href={site.socials.linkedin} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-coral">
+                  LinkedIn
                 </a>
               </li>
             </ul>

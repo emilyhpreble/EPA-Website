@@ -66,17 +66,17 @@ export const pillars = [
   {
     tag: "Values",
     title: "Inspired by the joy of giving.",
-    body: "People give when they feel connected. I lead with authenticity, warmth, and relentless enthusiasm —because generosity grows when your audience feels emotionally invested and inspired. Your mission is the priority; I’m here to elevate it with intention and heart.",
+    body: "People give when they feel connected. I lead with authenticity, warmth, and relentless enthusiasm, because generosity grows when your audience feels emotionally invested and inspired. Your mission is the priority; I’m here to elevate it with intention and heart.",
   },
   {
     tag: "Process",
     title: "Your message, made unforgettable.",
-    body: "What makes an audience care deeply enough to give—and keep giving? Together, we'll uncover the most important idea that anchors every touchpoint of your event. From pre-event planning to on-stage delivery, we’ll shape each moment with strategy, creativity, and care so that your story resonates, your message lands, and your fundraising efforts drive real results.",
+    body: "What makes an audience care deeply enough to give, and to keep giving? Together, we'll uncover the most important idea that anchors every touchpoint of your event. From pre-event planning to on-stage delivery, we’ll shape each moment with strategy, creativity, and care so that your story resonates, your message lands, and your room gives more than it planned to.",
   },
   {
     tag: "Impact",
     title: "Turning moments into momentum.",
-    body: "Your cause deserves more than a script and a stage – it deserves a partner who can bring it to life. With humor, heart, and strategy, I guide the room through your story so that generosity flows from a place of real connection. Intentional energy turns a mission into a movement.",
+    body: "Your cause deserves more than a script and a stage. It deserves a partner who can bring it to life. With humor, heart, and strategy, I guide the room through your story so that generosity flows from connection, not obligation. Intentional energy turns a mission into a movement.",
   },
 ] as const;
 
@@ -115,7 +115,7 @@ export const services = [
     slug: "emceeing",
     title: "Emceeing & On-Site Leadership",
     blurb:
-      "Providing warmth, structure, and presence throughout your program—from welcome to closing remarks.",
+      "Providing warmth, structure, and presence throughout your program, from the welcome to the closing remarks.",
   },
   {
     slug: "branded-materials",
@@ -127,7 +127,7 @@ export const services = [
     slug: "guides-takeaways",
     title: "Guides & Strategic Takeaways",
     blurb:
-      "Providing your team with tools that go the distance — donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more — to streamline event success year after year.",
+      "Providing your team with tools that go the distance: donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more. Each one makes next year's event easier than the last.",
   },
 ] as const;
 
