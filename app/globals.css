@@ -149,3 +149,53 @@ h1, h2, h3, h4 {
   height: 1.1em;
   text-align: center;
 }
+
+/* The results band (components/ResultsBand.tsx). Stacked on a phone. From
+   tablet up the halves sit side by side and the one under the pointer
+   slides open to 80% while its figure grows. */
+.results-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5rem 2.5rem;
+  overflow: hidden;
+}
+.results-figure {
+  transform-origin: left bottom;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .results-band {
+    display: flex;
+    height: 36rem;
+  }
+  .results-panel {
+    flex: 1 1 0%;
+    min-width: 0;
+    padding: 5rem 3.5rem;
+    transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Fixed-width content so the sentences never re-wrap while a panel moves. */
+  .results-inner {
+    width: min(34rem, 42vw);
+  }
+  .results-figure {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .results-fade {
+    transition: opacity 0.35s ease;
+  }
+  .results-panel[data-state="open"] { flex-grow: 4; }
+  .results-panel[data-state="open"] .results-figure { transform: scale(1.4); }
+  .results-panel[data-state="shut"] .results-figure { transform: scale(0.45); }
+  .results-panel[data-state="shut"] .results-fade { opacity: 0; }
+}
+@media (min-width: 1280px) {
+  .results-panel { padding: 6rem 5rem; }
+  .results-panel[data-state="shut"] .results-figure { transform: scale(0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .results-panel,
+  .results-figure,
+  .results-fade { transition: none; }
+}

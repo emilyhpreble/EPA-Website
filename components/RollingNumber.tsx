@@ -1,58 +1,73 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-// A gas-pump style number: when it scrolls into view, every digit spins
-// through 0 to 9 and lands on its place, right-hand digits last.
+// A gas-pump style number: every digit spins through 0 to 9 and lands on its
+// place, right-hand digits last. It plays each time the number scrolls into
+// view, and again whenever `replay` changes (the results band bumps it when
+// a visitor opens the panel).
 //
 // The server sends the finished number as plain text, so search engines, AI
-// crawlers and visitors without JavaScript all read the real figure. In the
-// browser the digits are swapped for spinning reels only if the number is
-// still below the screen. Visitors who ask their device for reduced motion
-// never see it move.
+// crawlers and visitors without JavaScript all read the real figure.
+// Visitors who ask their device for reduced motion never see it move.
 export function RollingNumber({
   value,
   prefix = "",
   suffix = "",
+  replay = 0,
   className = "",
 }: {
   value: number;
   prefix?: string;
   suffix?: string;
+  replay?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  // "static": plain text. "ready": reels parked on zero, waiting to be
-  // scrolled to. "rolling": reels spinning to the value.
+  const frames = useRef<number[]>([]);
+  // "static": plain text. "ready": reels parked on zero. "rolling": reels
+  // spinning to the value.
   const [phase, setPhase] = useState<"static" | "ready" | "rolling">("static");
+
+  const roll = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    frames.current.forEach(cancelAnimationFrame);
+    // Park on zero for a beat, then let go.
+    frames.current = [
+      requestAnimationFrame(() => {
+        setPhase("ready");
+        frames.current.push(
+          requestAnimationFrame(() => {
+            frames.current.push(requestAnimationFrame(() => setPhase("rolling")));
+          }),
+        );
+      }),
+    ];
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-    // Already on screen when the page loads: leave the finished number alone
-    // so nothing jumps in front of the reader.
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-
+    if (!el || !("IntersectionObserver" in window)) return;
+    let wasVisible = false;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setPhase("rolling");
-          observer.disconnect();
-        }
+        const visible = entries.some((e) => e.isIntersecting);
+        if (visible && !wasVisible) roll();
+        wasVisible = visible;
       },
-      { threshold: 0.6 },
+      { threshold: 0.5 },
     );
-    const frame = requestAnimationFrame(() => {
-      setPhase("ready");
-      observer.observe(el);
-    });
+    observer.observe(el);
     return () => {
-      cancelAnimationFrame(frame);
       observer.disconnect();
+      frames.current.forEach(cancelAnimationFrame);
     };
-  }, []);
+  }, [roll]);
+
+  const firstReplay = useRef(replay);
+  useEffect(() => {
+    if (replay !== firstReplay.current) roll();
+  }, [replay, roll]);
 
   const text = value.toLocaleString("en-US");
   const full = `${prefix}${text}${suffix}`;
@@ -92,10 +107,14 @@ export function RollingNumber({
           <span key={i} aria-hidden="true" className="rolling-digit">
             <span
               className="rolling-strip"
-              style={{
-                transform: phase === "rolling" ? `translateY(-${travel}%)` : "translateY(0)",
-                transition: `transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1)`,
-              }}
+              style={
+                phase === "rolling"
+                  ? {
+                      transform: `translateY(-${travel}%)`,
+                      transition: `transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1)`,
+                    }
+                  : { transform: "translateY(0)", transition: "none" }
+              }
             >
               {cells.map((n, j) => (
                 <span key={j} className="rolling-cell">

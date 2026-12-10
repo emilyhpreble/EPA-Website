@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { lifetimeRaisedFloor, pillars, testimonials, site } from "@/lib/site";
-import { RollingNumber } from "@/components/RollingNumber";
+import { ResultsBand } from "@/components/ResultsBand";
 
 export default async function Home() {
 
@@ -73,32 +73,8 @@ export default async function Home() {
       </section>
 
       {/* RESULTS: the lifetime-raised tracker and the first-year multiple.
-          Both figures come from site.results in lib/site.ts. A split band:
-          the plum brand pattern holds the tracker in coral (the one coral
-          moment), EPA Green holds the 2X in white. On green, white passes for
-          large type only, so the sentence there is plum (5.1:1). */}
-      <section className="grid md:grid-cols-2" aria-labelledby="results-heading">
-        <div className="pattern-flood flex flex-col justify-end px-10 py-20 md:px-14 md:py-28 lg:px-20">
-          <h2 id="results-heading" className="display-headline text-3xl text-cream md:text-4xl">
-            <span className="not-italic">Partners who </span>
-            <em className="italic">raise more.</em>
-          </h2>
-          <p className="display-headline display-headline-upright mt-10 text-[2.6rem] text-coral sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl">
-            <RollingNumber value={lifetimeRaisedFloor()} prefix="$" suffix="+" />
-          </p>
-          <p className="mt-4 max-w-md text-lg text-cream">
-            raised alongside nonprofit partners across the United States and abroad, and counting.
-          </p>
-        </div>
-        <div className="flex flex-col justify-end bg-olive px-10 py-20 md:px-14 md:py-28 lg:px-20">
-          <p className="display-headline display-headline-upright text-7xl leading-none text-white md:text-8xl xl:text-9xl">
-            {site.results.firstYearMultiple}
-          </p>
-          <p className="mt-4 max-w-md text-lg text-plum">
-            what first-year clients raise, on average, compared with the previous year in live auction and/or paddle raise revenue.
-          </p>
-        </div>
-      </section>
+          Both figures come from site.results in lib/site.ts. */}
+      <ResultsBand raised={lifetimeRaisedFloor()} multiple={site.results.firstYearMultiple} />
 
       {/* STORYTELLING — mic photo left + headline & 4 pillars right, on plum bg */}
       <section className="bg-plum text-cream" aria-labelledby="story-heading">
