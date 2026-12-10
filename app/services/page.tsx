@@ -4,8 +4,7 @@ import type { Metadata } from "next";
 import { HoneybookForm } from "@/components/HoneybookForm";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { JsonLd } from "@/components/JsonLd";
-import { services, testimonials as staticTestimonials, site } from "@/lib/site";
-import { getGoogleReviews } from "@/lib/googleReviews";
+import { services, testimonials, site } from "@/lib/site";
 import { servicePages } from "@/lib/servicePages";
 
 const FLAGSHIP = new Set<string>([...servicePages.map((p) => p.slug), "event-reports"]);
@@ -19,8 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Services() {
-  const liveReviews = await getGoogleReviews();
-  const testimonials = liveReviews ?? staticTestimonials;
 
   const servicesSchema = services.map((s) => ({
     "@context": "https://schema.org",

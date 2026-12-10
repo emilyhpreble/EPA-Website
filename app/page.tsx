@@ -4,12 +4,9 @@ import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { YouTubeLite } from "@/components/YouTubeLite";
-import { pillars, testimonials as staticTestimonials, site } from "@/lib/site";
-import { getGoogleReviews } from "@/lib/googleReviews";
+import { pillars, testimonials, site } from "@/lib/site";
 
 export default async function Home() {
-  const liveReviews = await getGoogleReviews();
-  const testimonials = liveReviews ?? staticTestimonials;
 
   const reviewSchemas = testimonials.map((t) => ({
     "@context": "https://schema.org",

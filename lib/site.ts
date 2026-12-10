@@ -1,3 +1,4 @@
+import { reviewExcerpt } from "./reviews";
 export const site = {
   name: "Emily Preble Auctions",
   legalName: "Emily Preble Auctions",
@@ -130,19 +131,29 @@ export const services = [
   },
 ] as const;
 
+// Homepage and Services sliders: short, verbatim lines from Emily's biggest
+// clients' Google reviews. reviewExcerpt() fails the build on any reworded line.
 export const testimonials = [
-  {
-    quote:
-      "Working with Emily Preble as an event emcee and auctioneer for a gala was a dream! Our fundraising event was a huge success and Emily was instrumental in helping us surpass our fundraising goal. From the start, Emily invested herself in the mission of our organization and made personal connections to help her tell our story, connect to our gala guests, and lead a successful live auction and paddle raise. She was not only a true professional, but brought humor and heart to our event. Our guests loved her! From an event planning perspective, she checked in every step of the way and offered helpful suggestions and planning tips to help the event run smoothly. I'd gladly work with Emily again and again!",
-    author: "Sabina Corrigan",
-    org: "Family Houston",
-  },
-  {
-    quote:
-      "We had the absolute BEST experience working with Emily Preble! From our very first meeting, she made the entire process feel easy, exciting, and completely manageable. She took the time to truly listen to our story and understand who we are and why we were hosting our event. That care and attention made all the difference.\n\nDuring the event, Emily was the perfect balance of energetic and professional. She brought incredible enthusiasm without ever feeling pushy or over-the-top. She read the room beautifully, connected with our guests, and communicated our mission in a way that genuinely resonated with everyone there.\n\nNot only was she a joy to work with, but she also helped us raise more money than we ever thought possible. Our guests truly enjoyed her, and we are so grateful for the impact she made on our event's success.\n\nIf you're considering working with Emily—do it! She is outstanding at what she does.",
-    author: "Brenda Hull",
-    org: "Santa Cruz",
-  },
-] as const;
+  reviewExcerpt(
+    "Laura Queen",
+    "Emily is one of those rare finds who brings more to the experience than you ever knew was possible. She didn’t just exceed our expectations; she changed our perspective on what an auctioneer can bring to a nonprofit and its mission.",
+  ),
+  reviewExcerpt(
+    "Dan Siefken",
+    "We couldn't have asked for a better partner. … With Emily's help, this was the most money we have ever raised at our gala.",
+  ),
+  reviewExcerpt(
+    "Edith Rodriguez",
+    "This was only our third annual gala, and with her guidance and incredible talent as our auctioneer, we raised the most we have ever raised!",
+  ),
+  reviewExcerpt(
+    "Sabina Corrigan",
+    "She was not only a true professional, but brought humor and heart to our event. Our guests loved her!",
+  ),
+  reviewExcerpt(
+    "Brenda Hull",
+    "Not only was she a joy to work with, but she also helped us raise more money than we ever thought possible.",
+  ),
+].map((t) => ({ quote: t.quote, author: t.author, org: t.org ?? "Google review" }));
 
 export const testimonial = testimonials[1];
