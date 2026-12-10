@@ -1,10 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { HoneybookForm } from "@/components/HoneybookForm";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { services, testimonials as staticTestimonials, site } from "@/lib/site";
 import { getGoogleReviews } from "@/lib/googleReviews";
+import { servicePages } from "@/lib/servicePages";
+
+const FLAGSHIP = new Set<string>(servicePages.map((p) => p.slug));
 
 export const metadata: Metadata = {
   title: "Services",
@@ -23,6 +27,7 @@ export default async function Services() {
     "@type": "Service",
     name: s.title,
     description: s.blurb,
+    ...(FLAGSHIP.has(s.slug) ? { url: `${site.url}/services/${s.slug}` } : {}),
     provider: { "@id": `${site.url}/#business` },
     serviceType: "Fundraising / Benefit Auctioneering",
     areaServed: { "@type": "Country", name: "United States" },
@@ -59,7 +64,15 @@ export default async function Services() {
           <ul className="space-y-10">
             {services.map((s) => (
               <li key={s.slug}>
-                <h2 className="display-headline text-2xl text-coral italic md:text-3xl">{s.title}</h2>
+                <h2 className="display-headline text-2xl text-coral italic md:text-3xl">
+                  {FLAGSHIP.has(s.slug) ? (
+                    <Link href={`/services/${s.slug}`} className="underline decoration-coral/30 underline-offset-[6px] hover:decoration-coral">
+                      {s.title}
+                    </Link>
+                  ) : (
+                    s.title
+                  )}
+                </h2>
                 <p className="mt-3 text-base leading-relaxed text-plum">{s.blurb}</p>
               </li>
             ))}
