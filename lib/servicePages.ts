@@ -34,9 +34,9 @@ export const servicePages: ServicePage[] = [
     tagline: "Bidding that feels like the [best part of the night].",
     lead: "Your live auction lasts a few short minutes, and it can make or break the night. When done right, the live auction is a fantastic way to build trust and camaraderie with our audience. I prioritize connection, charisma, and the joy of generosity so that guests feel like part of a team and remember how good it feels to give!",
     image: {
-      src: "/images/emily-stage.jpg",
-      alt: "Emily Preble on stage leading a live auction at a nonprofit gala",
-      position: "object-center",
+      src: "/images/events/live-auction-paddle-38.jpg",
+      alt: "A gala guest cheers and holds paddle 38 high as her table celebrates a winning live auction bid under a glowing tent",
+      position: "object-[28%_center]",
     },
     promise: {
       headline: "Our guests already want to give. My job is to encourage them to give [just a little more].",
@@ -54,7 +54,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "After the gavel",
-        body: "You receive a record of who bid, who won, and who came [almost] won. Those underbidders are some of our warmest stewardship prospects, and together we'll learn how to turn their near miss into next year's big win.",
+        body: "You receive a record of who bid, who won, and who [almost] won. Those underbidders are some of our warmest stewardship prospects, and together we'll learn how to turn their near miss into next year's big win.",
       },
     ],
     included: [
@@ -102,9 +102,9 @@ export const servicePages: ServicePage[] = [
     tagline: "The moment your mission [takes the stage].",
     lead: "The paddle raise is the biggest moment of the night. Guests give straight to our mission, with nothing to carry home but the knowledge that they made a difference. I partner with your team to plan it, write it, and lead it, so that our shining moment lands with the weight it deserves.",
     image: {
-      src: "/images/emily-microphone.jpg",
-      alt: "Emily Preble speaking into a microphone at a nonprofit gala",
-      position: "object-[22%_center]",
+      src: "/images/events/fund-a-need-paddle-520.jpg",
+      alt: "A gala guest raises paddle 520 overhead during a Fund-a-Need giving moment while the guest beside her cheers",
+      position: "object-center",
     },
     promise: {
       headline: "People give to [people]. A well-told story [introduces] those people.",
@@ -173,9 +173,9 @@ export const servicePages: ServicePage[] = [
     tagline: "The best nights are won [before the doors open.]",
     lead: "Most of what happens on stage is decided weeks earlier: the goal, the run-of-show, the live auction items you procure, and the people you ask to fill each table. I partner with your team every step of the way, so your gala feels effortless to guests and raises what your mission needs.",
     image: {
-      src: "/images/emily-about.jpg",
-      alt: "Portrait of Emily Preble, benefit auctioneer and fundraising consultant",
-      position: "object-top",
+      src: "/images/emily-microphone.jpg",
+      alt: "Emily Preble smiling at a clear podium with a microphone, wearing a black dress",
+      position: "object-[22%_center]",
     },
     promise: {
       headline: "Every minute of your program should [earn its place.]",

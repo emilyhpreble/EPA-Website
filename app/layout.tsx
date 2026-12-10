@@ -32,7 +32,7 @@ const serif = localFont({
 // ranked since 2025. Change them deliberately, not by accident.
 const homeTitle = `${site.name} | Texas Benefit Auctioneer (Austin, Houston, San Antonio)`;
 const homeDescription =
-  "Certified Benefit Auctioneer Specialist serving Austin, Houston, San Antonio, and South Texas nonprofits. Live auctions, fund-a-need coaching, and full-cycle gala strategy that raises more.";
+  "Benefit Auctioneer Specialist (BAS) serving Austin, Houston, San Antonio, and South Texas nonprofits. Live auctions, fund-a-need coaching, and full-cycle gala strategy that raises more.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -87,8 +87,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       "@type": "Person",
       "@id": `${site.url}/#emily`,
       name: "Emily Preble",
-      jobTitle: "Certified Benefit Auctioneer Specialist (BAS)",
-      award: "Certified Benefit Auctioneer Specialist (BAS)",
+      jobTitle: "Benefit Auctioneer Specialist (BAS)",
+      award: "Benefit Auctioneer Specialist (BAS)",
       sameAs: [site.socials.instagram, site.socials.linkedin, site.profiles.naa],
     },
     address: {

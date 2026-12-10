@@ -13,6 +13,7 @@
   /* ---------- Tokens: same set the calculator, the analyzer and the guides use ---------- */
   :root {
     --epa-purple:#321426; --epa-orange:#DD5037; --epa-green:#9A9243; --epa-cream:#EAE5D6;
+    --epa-olive-text:#6B652B;
     --bg:var(--epa-cream); --surface:#FFFFFF; --surface-2:#F5F1E6;
     --text:var(--epa-purple); --text-muted:rgba(50,20,38,0.62);
     --accent:var(--epa-orange); --accent-ink:var(--epa-purple);
@@ -108,14 +109,14 @@
   .status-inner { max-width:920px; margin:0 auto; padding:0.55rem 1.5rem; display:flex; gap:0.5rem 1.2rem;
                   align-items:center; flex-wrap:wrap; }
   .status-goal { display:flex; align-items:baseline; gap:0.4rem; font-variant-numeric:tabular-nums; }
-  .status-goal span { font-size:0.68rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); }
+  .status-goal span { font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); }
   .status-goal b { font-size:1rem; font-weight:600; }
   .status-goal.is-dream b { color:var(--accent-text); }
   .status-jump { margin-left:auto; }
 
   /* ---------- Steps ---------- */
   .steps { padding:2.25rem 1.5rem 4rem; display:flex; flex-direction:column; gap:1.6rem; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:0;
           padding:1.7rem 1.7rem 1.9rem; box-shadow:0 10px 30px -22px var(--shadow); }
   .step-head { margin-bottom:0.4rem; }
   .step-number { display:inline-block; font-weight:600; font-size:0.72rem; letter-spacing:0.1em;
@@ -130,7 +131,7 @@
   .field { min-width:0; display:flex; flex-direction:column; }
   .field label, .field .label { font-size:0.8rem; font-weight:600; margin-bottom:0.35rem; color:var(--text); }
   .field-input { display:flex; align-items:center; min-width:0; border:1px solid var(--border-strong);
-                 border-radius:7px; background:var(--surface-2); overflow:hidden; }
+                 border-radius:0; background:var(--surface-2); overflow:hidden; }
   .field-input .prefix, .field-input .suffix { padding:0 0.55rem; color:var(--text-muted); font-size:0.9rem; font-weight:600; white-space:nowrap; }
   .field-input input { flex:1; min-width:0; width:100%; border:none; background:transparent; padding:0.6rem 0.65rem;
                        font-size:1rem; font-weight:600; }
@@ -144,16 +145,16 @@
   /* Segmented choices (appeal name, kind of room, live auction yes or no) */
   .seg { display:flex; flex-wrap:wrap; gap:0.4rem; }
   .seg button { border:1px solid var(--border-strong); background:var(--surface); color:var(--text);
-                font-size:0.85rem; font-weight:600; padding:0.5rem 0.85rem; border-radius:7px; min-height:2.5rem; }
+                font-size:0.85rem; font-weight:600; padding:0.5rem 0.85rem; border-radius:0; min-height:2.5rem; }
   .seg button:hover:not(.is-on) { border-color:var(--accent); }
   .seg button.is-on { background:var(--accent-text); border-color:var(--accent-text); color:#F5F2E7; }
   .derived { margin-top:1.1rem; display:flex; flex-wrap:wrap; gap:0.6rem; }
-  .derived div { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:0.6rem 0.85rem; min-width:9rem; }
-  .derived span { display:block; font-size:0.68rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); }
+  .derived div { background:var(--surface-2); border:1px solid var(--border); border-radius:0; padding:0.6rem 0.85rem; min-width:9rem; }
+  .derived span { display:block; font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); }
   .derived b { font-size:1.15rem; font-weight:600; font-variant-numeric:tabular-nums; }
 
   .btn { border:1px solid var(--border-strong); background:var(--surface); color:var(--text);
-         font-size:0.85rem; font-weight:600; padding:0.6rem 1rem; border-radius:7px; min-height:2.5rem; }
+         font-size:0.85rem; font-weight:600; padding:0.6rem 1rem; border-radius:0; min-height:2.5rem; }
   .btn:hover { border-color:var(--accent); color:var(--accent-text); }
   .btn.is-primary { background:var(--accent-text); border-color:var(--accent-text); color:#F5F2E7; }
   .btn.is-primary:hover { color:#F5F2E7; background:var(--epa-purple); border-color:var(--epa-purple); }
@@ -172,14 +173,14 @@
   .report li { margin:0.4rem 0; max-width:66ch; }
   .report li::marker { color:var(--accent-text); }
   .report ul.checks { list-style:none; padding-left:0; }
-  .report ul.checks li { padding:0.6rem 0.8rem; border-radius:7px; background:var(--warn-soft); border-left:3px solid var(--accent); }
+  .report ul.checks li { padding:0.6rem 0.8rem; border-radius:0; background:var(--warn-soft); border:1px solid var(--accent); }
   .report ul.checks li.is-ok { background:var(--good-soft); border-left-color:var(--good); }
   .report .est, .report .src { color:var(--text-muted); font-size:0.82rem; }
   .report .src { font-style:italic; }
 
   .report table { width:100%; border-collapse:collapse; margin:0.9rem 0 1rem; font-size:0.92rem; line-height:1.4; }
-  .report th { text-align:left; font-size:0.68rem; letter-spacing:0.07em; text-transform:uppercase;
-               color:var(--epa-green); font-weight:600; padding:0 0.7rem 0.45rem 0;
+  .report th { text-align:left; font-size:0.8rem; letter-spacing:0.07em; text-transform:uppercase;
+               color:var(--epa-olive-text); font-weight:600; padding:0 0.7rem 0.45rem 0;
                border-bottom:1px solid var(--border-strong); vertical-align:bottom; }
   .report td { padding:0.5rem 0.7rem 0.5rem 0; border-bottom:1px solid var(--border);
                font-variant-numeric:tabular-nums; vertical-align:top; }
@@ -196,15 +197,15 @@
   .pill.quiet { background:var(--track); color:var(--text-muted); }
 
   .goal-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:0.8rem; margin-top:1rem; }
-  .goal-card { border:1px solid var(--border); border-radius:9px; padding:0.95rem 1rem; background:var(--surface-2); }
+  .goal-card { border:1px solid var(--border); border-radius:0; padding:0.95rem 1rem; background:var(--surface-2); }
   .goal-card.is-dream { border-color:var(--accent); border-width:2px; }
-  .goal-card h4 { font-family:var(--font-body); font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--epa-green); }
+  .goal-card h4 { font-family:var(--font-body); font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--epa-olive-text); }
   .goal-card .big { display:block; font-size:1.65rem; font-weight:600; margin-top:0.2rem; font-variant-numeric:tabular-nums; }
   .goal-card .net { display:block; font-size:0.85rem; color:var(--text-muted); }
   .goal-card p { font-size:0.84rem; margin-top:0.45rem; color:var(--text-muted); }
 
   .toast { position:fixed; left:50%; bottom:1.6rem; transform:translateX(-50%); z-index:200;
-           background:var(--epa-purple); color:var(--epa-cream); border-left:3px solid var(--epa-orange);
+           background:var(--epa-purple); color:var(--epa-cream); border:1px solid var(--epa-orange);
            padding:0.7rem 1.1rem; font-size:0.87rem; box-shadow:0 10px 30px rgba(50,20,38,0.35); max-width:90vw; }
 
   /* ---------- Series / contents panel (same as every other tool) ---------- */
@@ -217,13 +218,13 @@
   .lib-panel > p { font-size:12.5px; line-height:1.5; opacity:0.75; margin:0 0 1rem; }
   .lib-rows { display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1rem; }
   .lib-row { display:block; text-decoration:none; color:inherit; background:#FFFFFF;
-             border:1px solid rgba(50,20,38,0.14); border-left:3px solid var(--epa-green); padding:0.7rem 0.85rem; }
+             border:1px solid rgba(50,20,38,0.14); border:1px solid var(--epa-green); padding:0.7rem 0.85rem; }
   .lib-row.is-open:hover { border-left-color:var(--epa-orange); }
   .lib-row.is-here { border-left-color:var(--epa-orange); background:rgba(221,80,55,0.06); }
   .lib-row.is-soon { opacity:0.55; }
   .lib-title { display:block; font-family:var(--font-display); font-style:italic; font-size:18px; line-height:1.2; }
   .lib-sub { display:block; font-size:10px; font-weight:600; letter-spacing:0.09em; text-transform:uppercase;
-             color:var(--epa-green); margin:0.18rem 0 0.3rem; }
+             color:var(--epa-olive-text); margin:0.18rem 0 0.3rem; }
   .lib-blurb { display:block; font-size:12px; line-height:1.5; opacity:0.8; }
   .lib-here,.lib-open,.lib-soon { display:inline-block; margin-top:0.45rem; font-size:10px; font-weight:600;
                                   letter-spacing:0.08em; text-transform:uppercase; }
@@ -231,7 +232,7 @@
   .lib-actions { display:flex; justify-content:flex-end; }
   .lib-actions button { font-family:var(--font-body); font-size:12px; font-weight:600;
                         border:1px solid rgba(50,20,38,0.28); background:transparent; color:var(--epa-purple);
-                        border-radius:7px; padding:0.45rem 0.9rem; }
+                        border-radius:0; padding:0.45rem 0.9rem; }
   .lib-actions button:hover { border-color:var(--epa-orange); color:var(--epa-orange); }
 
   /* ---------- The money mix ---------- */
@@ -293,6 +294,41 @@
     .report ul.checks li { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
   .print-meta { display:none; margin-top:0.4rem; font-size:0.9rem; color:rgba(234,229,214,0.85); }
+
+  /* ---------- EPA brand pass (DESIGN.md) ----------
+     Sentence case with no letterspaced capitals; square, flat panels (pill
+     buttons are the one rounded form); no coloured rule down one side;
+     warnings untinted. Later rules here override the ones above. */
+  .status-goal span, .step-number, .derived span, .report th, .goal-card h4,
+  .lib-sub, .lib-here, .lib-open, .lib-soon, a.app-home, button.app-toc,
+  .app-bar .app-stage, .stat-label, .kpi-label, .section-label, .eyebrow {
+    text-transform:none; letter-spacing:0;
+  }
+  .status-goal span, .derived span, .report th, .goal-card h4, .lib-sub,
+  .lib-here, .lib-open, .lib-soon { font-size:0.8rem; }
+  a.app-home, button.app-toc, .app-bar .app-stage { font-size:13px; }
+  .step-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 0.6rem; }
+  .step-number { margin:0; font-size:1rem; }
+  .card, .field-input, .seg button, .derived div, .goal-card, .lib-actions button,
+  .report ul.checks li, .panel, .tile, .stat, .kpi { border-radius:0; box-shadow:none; }
+  .btn { border-radius:999px; }
+  .pill, .mix-badge { background:none !important; padding:0; border-radius:0; font-weight:600; }
+  .pill.warn, .mix-badge.is-off { color:var(--accent-text); }
+  .report ul.checks li { background:var(--surface-2); border:1px solid var(--border-strong); }
+  .report ul.checks li.is-ok { background:var(--good-soft); border-color:var(--good); }
+  .toast { border-left:0; }
+  .lib-row, .lib-row.is-open:hover, .lib-row.is-here { border-left:1px solid rgba(50,20,38,0.14); }
+  .lib-row.is-here { background:#FFFFFF; border-color:var(--epa-purple); }
+  .how-it-works li::before { background:var(--accent-text); color:#F5F2E7; }
+  .derived div { background:none; border:0; border-top:1px solid var(--border-strong); padding:0.55rem 1.4rem 0 0; }
+
+  /* BUTTONS: ALL CAPS. Every button on the site is 14px, semibold, in capitals
+     with light tracking, so the tools match the main site. Labels stay in sentence case. */
+  .btn, .toggle-btn, button.app-toc { text-transform:uppercase; letter-spacing:0.05em; font-size:14px; font-weight:600; }
+  .btn { padding:0.7rem 1.2rem; }
+  .toggle-btn { padding:0.55rem 0.9rem; }
+  .btn.is-primary, .toggle-btn.is-active { background:#D74025; border-color:#D74025; color:#FFFFFF; }
+  .btn.is-primary:hover { background:#D74025; border-color:#D74025; color:#FFFFFF; filter:brightness(0.88); }
 </style>
 
 <div class="app-bar">
@@ -300,8 +336,8 @@
   <button class="app-brand" id="libBtn" type="button" title="See everything in this series">Emily Preble <em>Auctions</em></button>
   <span class="app-sep">/</span>
   <button class="app-title" id="libBtn2" type="button" title="See everything in this series">Event Budget Calculator</button>
-  <span class="app-stage">A Planning Tool</span>
-  <button class="app-toc" id="tocBtn" type="button" title="Jump to a step">Tool Contents</button>
+  <span class="app-stage">A planning tool</span>
+  <button class="app-toc" id="tocBtn" type="button" title="Jump to a step">Tool contents</button>
 </div>
 
 <header class="masthead">
@@ -382,7 +418,7 @@
 </main>
 </div>
 
-<script type="application/json" id="library-data" data-epa>{"seriesTitle":"EPA Resource Guides","seriesNote":"Practical guides for nonprofit teams running benefit auctions and fundraising events.","guides":[{"slug":"build-the-team","title":"Building Successful Event Committees","subtitle":"Build the Team","blurb":"Structure, roles, timelines, sponsorships and accountability for a committee that does the work.","status":"available","url":"/resources/build-the-team.html"},{"slug":"table-host","title":"The Table Host Guide","subtitle":"Fill the Table","blurb":"What makes a great table host, who to invite, how to prepare your guests, what a great table does, and how to thank every guest afterward, including the ones who bid and didn't win.","status":"available","url":"/resources/table-host.html"},{"slug":"leading-the-charge","title":"Pre-Committed Giving","subtitle":"Ensuring Paddle Raise Success","blurb":"How to secure leadership gifts before the paddle raise begins, so the room follows their lead: benchmarks, timelines, call scripts, objection handling and templates.","status":"available","url":"/resources/leading-the-charge.html"},{"slug":"live-auction-101","title":"Live Auction 101","subtitle":"Procurement & Best Practices","blurb":"Know your audience, build the dream item list, choose a procurement method, make the ask, and learn from the results.","status":"available","url":"/resources/live-auction-101.html"},{"slug":"online-auction-playbook","title":"The Online Auction Playbook","subtitle":"Raise More, Reach Further","blurb":"How to replace the silent auction table with an online auction that reaches every supporter, plus a full promotion plan and ready-to-send templates.","status":"available","url":"/resources/online-auction-playbook.html"},{"slug":"underbid-recording","title":"Auction Data & Underbid Recording","subtitle":"Learning from Non-Winning Bids","blurb":"How to capture every bid placed in your live auction, read what the numbers say about your lots and your donors, and turn losing bidders into your best cultivation list.","status":"available","url":"/resources/underbid-recording.html"},{"slug":"gratitude-plan","title":"Donor Gratitude and Stewardship","subtitle":"The Gratitude Plan","blurb":"A stewardship framework built on Thank, Show, Invite, with a donor timeline, ten donor tracks, receipt guidance, and plug-and-play email, letter and phone templates.","status":"available","url":"/resources/gratitude-plan.html"},{"slug":"event-budget-calculator","title":"Event Budget Calculator","subtitle":"A Planning Tool","blurb":"Type your goal and your guest count. Get a one-page plan for sponsors, tickets, auctions, the paddle raise and games, with a PDF for your planning call.","status":"available","url":"/resources/event-budget-calculator.html","cta":"Open the tool"},{"slug":"event-goal-builder","title":"Revenue Goal Tool","subtitle":"Base, Stretch and Dream","blurb":"Enter your tickets, sponsors and giving units, pick the average gift you expect, and get your Base, Stretch and Dream goals with the math shown and a PDF for your planning call.","status":"available","url":"/resources/event-goal-builder.html","cta":"Open the tool"},{"slug":"event-data-analyzer","title":"Event Data Analyzer","subtitle":"Reading Your Results","blurb":"Put in what happened at your event (revenue, guest roster, clerking sheets and the underbid record) and get back a detailed report on what the data means, ready to download and share with your team.","status":"available","url":"/resources/event-data-analyzer.html","cta":"Open the tool"},{"slug":"placeholder-1","title":"More guides coming","subtitle":"","blurb":"Additional guides in this series are being written and will appear here.","status":"soon","url":""}],"seriesUrl":"/resources/epa-resource-guides.html","current":"event-budget-calculator"}</script>
+<script type="application/json" id="library-data" data-epa>{"seriesTitle":"EPA Resource Guides","seriesNote":"Practical guides for nonprofit teams running benefit auctions and fundraising events.","guides":[{"slug":"build-the-team","title":"Building Successful Event Committees","subtitle":"Build the Team","blurb":"Structure, roles, timelines, sponsorships and accountability for a committee that does the work.","status":"available","url":"/resources/build-the-team.html"},{"slug":"table-host","title":"The Table Host Guide","subtitle":"Fill the Table","blurb":"What makes a great table host, who to invite, how to prepare your guests, what a great table does, and how to thank every guest afterward, including the ones who bid and didn't win.","status":"available","url":"/resources/table-host.html"},{"slug":"leading-the-charge","title":"Pre-Committed Giving","subtitle":"Ensuring Paddle Raise Success","blurb":"How to secure leadership gifts before the paddle raise begins, so the room follows their lead: benchmarks, timelines, call scripts, objection handling and templates.","status":"available","url":"/resources/leading-the-charge.html"},{"slug":"live-auction-101","title":"Live Auction 101","subtitle":"Procurement & Best Practices","blurb":"Know your audience, build the dream item list, choose a procurement method, make the ask, and learn from the results.","status":"available","url":"/resources/live-auction-101.html"},{"slug":"online-auction-playbook","title":"The Online Auction Playbook","subtitle":"Raise More, Reach Further","blurb":"How to replace the silent auction table with an online auction that reaches every supporter, plus a full promotion plan and ready-to-send templates.","status":"available","url":"/resources/online-auction-playbook.html"},{"slug":"underbid-recording","title":"Auction Data & Underbid Recording","subtitle":"Learning from Non-Winning Bids","blurb":"How to capture every bid placed in your live auction, read what the numbers say about your lots and your donors, and turn losing bidders into your best cultivation list.","status":"available","url":"/resources/underbid-recording.html"},{"slug":"gratitude-plan","title":"Donor Gratitude and Stewardship","subtitle":"The Gratitude Plan","blurb":"A stewardship framework built on Thank, Show, Invite, with a donor timeline, ten donor tracks, receipt guidance, and plug-and-play email, letter and phone templates.","status":"available","url":"/resources/gratitude-plan.html"},{"slug":"event-budget-calculator","title":"Event Budget Calculator","subtitle":"A planning tool","blurb":"Type your goal and your guest count. Get a one-page plan for sponsors, tickets, auctions, the paddle raise and games, with a PDF for your planning call.","status":"available","url":"/resources/event-budget-calculator.html","cta":"Open the tool"},{"slug":"event-goal-builder","title":"Revenue Goal Tool","subtitle":"Base, Stretch and Dream","blurb":"Enter your tickets, sponsors and giving units, pick the average gift you expect, and get your Base, Stretch and Dream goals with the math shown and a PDF for your planning call.","status":"available","url":"/resources/event-goal-builder.html","cta":"Open the tool"},{"slug":"event-data-analyzer","title":"Event Data Analyzer","subtitle":"Reading Your Results","blurb":"Put in what happened at your event (revenue, guest roster, clerking sheets and the underbid record) and get back a detailed report on what the data means, ready to download and share with your team.","status":"available","url":"/resources/event-data-analyzer.html","cta":"Open the tool"},{"slug":"placeholder-1","title":"More guides coming","subtitle":"","blurb":"Additional guides in this series are being written and will appear here.","status":"soon","url":""}],"seriesUrl":"/resources/epa-resource-guides.html","current":"event-budget-calculator"}</script>
 <script>
 /* =========================================================================
    EVENT BUDGET CALCULATOR: ALL THE MATH LIVES HERE

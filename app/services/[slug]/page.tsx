@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -132,7 +133,7 @@ export default async function ServicePage({ params }: Props) {
                 href={site.strategyCall}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center justify-center rounded-full bg-coral px-10 py-4 text-base font-semibold text-cream transition-colors hover:bg-coral-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
+                className="inline-flex items-center justify-center rounded-full text-center bg-coral-button px-7 py-4 sm:px-10 text-sm font-semibold uppercase tracking-wider text-white transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
               >
                 Book a free strategy call
               </a>
@@ -144,13 +145,16 @@ export default async function ServicePage({ params }: Props) {
               </a>
             </div>
           </div>
-          {/* Placeholder until Emily sends the new photo for this page. */}
-          <div
-            role="img"
-            aria-label={page.image.alt}
-            className="flex aspect-[4/5] items-center justify-center border border-plum/20 bg-cream-light"
-          >
-            <p className="text-base text-muted">New photo coming soon</p>
+          <div className="relative aspect-[4/5] overflow-hidden bg-plum">
+            <Image
+              src={page.image.src}
+              alt={page.image.alt}
+              fill
+              priority
+              quality={85}
+              sizes="(max-width: 768px) 100vw, 45vw"
+              className={`object-cover ${page.image.position}`}
+            />
           </div>
         </div>
       </section>
