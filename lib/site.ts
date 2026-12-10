@@ -65,6 +65,12 @@ export const site = {
 
 // "$3 million+", "$3.4 million+": rounds down to the nearest $100,000 so the
 // site never claims more than the tracker holds.
+// The tracker figure shown on the home page: rounded down to the nearest
+// $100,000 so the site never claims more than the tally.
+export function lifetimeRaisedFloor(amount: number = site.results.lifetimeRaised) {
+  return Math.floor(amount / 100_000) * 100_000;
+}
+
 export function lifetimeRaisedLabel(amount: number = site.results.lifetimeRaised) {
   const millions = Math.floor(amount / 100_000) / 10;
   return `$${Number.isInteger(millions) ? millions.toFixed(0) : millions.toFixed(1)} million+`;

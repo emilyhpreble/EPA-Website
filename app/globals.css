@@ -124,3 +124,28 @@ h1, h2, h3, h4 {
   background: #dd5037;
   color: #eae5d6;
 }
+
+/* The gas-pump number (components/RollingNumber.tsx). Each digit is a
+   window one line tall; the reel of digits behind it slides up. */
+.rolling-number {
+  display: inline-block;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.rolling-digit {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.rolling-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.rolling-cell {
+  display: block;
+  height: 1.1em;
+  text-align: center;
+}
