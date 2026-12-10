@@ -59,10 +59,10 @@ export default async function GuidePreview({
 
       <section className="pattern-flood py-24 text-cream">
         <div className="mx-auto max-w-3xl px-10 md:px-12">
-          <Link href="/resources" className="text-xs font-semibold uppercase tracking-wide text-coral">
+          <Link href="/resources" className="text-xs font-semibold uppercase tracking-wide text-cream/85 hover:text-cream">
             ← All Resources
           </Link>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-coral">{guide.subtitle}</p>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-cream/85">{guide.subtitle}</p>
           <h1 className="display-headline mt-2 text-5xl italic md:text-6xl">{guide.title}</h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/85">{guide.blurb}</p>
         </div>
@@ -87,9 +87,9 @@ export default async function GuidePreview({
             </p>
             <Link
               href={`/resources/unlock?next=/resources/${guide.slug}.html`}
-              className="mt-6 inline-block rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream hover:bg-plum"
+              className="btn-primary mt-6"
             >
-              {guide.cta === "Open the Tool" ? "Get Access to the Tool" : "Get Access to the Full Guide"}
+              {guide.cta === "Open the Tool" ? "Get access to the tool" : "Get access to the full guide"}
             </Link>
           </div>
         </div>

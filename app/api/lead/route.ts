@@ -56,6 +56,7 @@ type Lead = {
   email: string;
   guide: string;
   submittedAt: string;
+  maybeBot?: boolean;
 };
 
 async function sendLeadEmail(lead: Lead) {
@@ -93,7 +94,7 @@ async function sendLeadEmail(lead: Lead) {
       from,
       to: [to],
       reply_to: lead.email,
-      subject: `Library lead: ${lead.organization} (${lead.galaDate})`,
+      subject: `${lead.maybeBot ? "[Possible spam] " : ""}Library lead: ${lead.organization} (${lead.galaDate})`,
       html,
       text,
     }),
@@ -106,8 +107,11 @@ async function sendLeadEmail(lead: Lead) {
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
 
-  // Honeypot: a hidden field real people never see. Pretend success.
-  if (clean(body.website)) return NextResponse.json({ ok: true });
+  // Honeypot: a hidden field people never see. Browser autofill can still
+  // fill a hidden field (Safari filled the old "website" one and silently
+  // dropped a real lead), so a filled honeypot never blocks anyone. The lead
+  // still unlocks and still emails, just flagged for a second look.
+  const maybeBot = Boolean(clean(body.hpExtra));
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip)) {
@@ -121,6 +125,7 @@ export async function POST(req: NextRequest) {
     email: clean(body.email, 200).toLowerCase(),
     guide: guideTitleFor(clean(body.next, 200)),
     submittedAt: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) + " CT",
+    maybeBot,
   };
 
   if (!lead.name || !lead.organization || !lead.galaDate || !EMAIL_RE.test(lead.email)) {

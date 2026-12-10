@@ -53,7 +53,7 @@ export function Header() {
                 href={site.strategyCall}
                 target="_blank"
                 rel="noopener"
-                className="block py-1 text-coral hover:text-cream"
+                className="block py-1 text-cream underline decoration-coral decoration-2 underline-offset-4 hover:text-coral"
               >
                 Book a Strategy Call →
               </a>

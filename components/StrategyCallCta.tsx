@@ -37,9 +37,9 @@ export function StrategyCallCta({
           href={strategyCallUrl(campaign, content)}
           target="_blank"
           rel="noopener"
-          className="mt-10 inline-block rounded-full bg-coral px-10 py-4 text-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-plum"
+          className="btn-primary mt-10"
         >
-          Book a Strategy Call
+          Book a strategy call
         </a>
         <p className="mt-4 text-sm text-cream/70">A free, 15-minute call with Emily.</p>
       </div>
