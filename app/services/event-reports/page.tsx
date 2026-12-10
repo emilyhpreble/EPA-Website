@@ -2,6 +2,12 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { reviewExcerpt } from "@/lib/reviews";
+
+const QUOTE = reviewExcerpt(
+  "Laura Queen",
+  "From her thoughtful guidance leading up to our event to the unexpected and incredibly valuable post-event analytics, she gave us so much more than we ever anticipated.",
+);
 
 // Event Report teaser. Emily's approved copy, word for word. The full sample
 // report is her proprietary method: this page shows only these two images and
@@ -145,6 +151,16 @@ export default function EventReports() {
           className="h-auto w-full"
         />
       </section>
+
+      {/* Client words: a verbatim Google review excerpt */}
+      <figure className="mx-auto max-w-4xl border-t border-rule px-6 pt-16 pb-16 text-center md:px-12 md:pt-20 md:pb-20">
+        <blockquote className="display-headline display-headline-upright text-2xl leading-snug text-plum md:text-4xl">
+          &ldquo;{QUOTE.quote}&rdquo;
+        </blockquote>
+        <figcaption className="mt-8 text-base font-semibold text-plum">
+          {QUOTE.author}, {QUOTE.org}
+        </figcaption>
+      </figure>
 
       {/* 4. Sample note and the one call to action */}
       <section className="mx-auto max-w-3xl px-6 pb-20 text-center md:px-12 md:pb-28">
