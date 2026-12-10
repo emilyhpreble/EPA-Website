@@ -67,9 +67,9 @@ export const servicePages: ServicePage[] = [
     ],
     guides: ["live-auction-101", "underbid-recording"],
     testimonial: {
-      author: "Michelle Luu-George",
+      author: "Laura Queen",
       excerpt:
-        "She had an incredible ability to read the room; when bidding started to feel too fast, she instinctively slowed things down and made the experience fun and accessible for everyone.",
+        "Onstage, Emily was captivating and engaging, with just the right amount of humor and a natural ability to connect with our audience and draw people in. Our guests absolutely raved about her!",
     },
     faqs: [
       {
