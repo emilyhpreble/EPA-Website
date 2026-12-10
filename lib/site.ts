@@ -136,19 +136,19 @@ export const services = [
 export const testimonials = [
   reviewExcerpt(
     "Laura Queen",
-    "Emily is one of those rare finds … she changed our perspective on what an auctioneer can bring to a nonprofit and its mission.",
+    "Over the years, we’ve worked with many auctioneers, but in Emily Preble, we truly found a shining star! … Emily is one of those rare finds who brings more to the experience than you ever knew was possible. She didn’t just exceed our expectations; she changed our perspective on what an auctioneer can bring to a nonprofit and its mission.",
   ),
   reviewExcerpt(
     "Dan Siefken",
-    "We couldn't have asked for a better partner. … With Emily's help, this was the most money we have ever raised at our gala.",
+    "We couldn't have asked for a better partner. … Her live auction was fun and full of energy, and she kept the bidding going without ever making guests feel pressured. … With Emily's help, this was the most money we have ever raised at our gala.",
   ),
   reviewExcerpt(
     "Edith Rodriguez",
-    "This was only our third annual gala, and with her guidance and incredible talent as our auctioneer, we raised the most we have ever raised!",
+    "Emily was an absolute game changer for our She is Society 10-year celebration! This was only our third annual gala, and with her guidance and incredible talent as our auctioneer, we raised the most we have ever raised! … If you want an auctioneer who will help you prepare, bring your event to life, and inspire generosity, we cannot recommend her highly enough!",
   ),
   reviewExcerpt(
     "Sabina Corrigan",
-    "She was not only a true professional, but brought humor and heart to our event. Our guests loved her!",
+    "Working with Emily Preble as an event emcee and auctioneer for a gala was a dream! … She was not only a true professional, but brought humor and heart to our event. Our guests loved her! … I’d gladly work with Emily again and again!",
   ),
 ].map((t) => ({ quote: t.quote, author: t.author, org: t.org ?? "Google review" }));
 
