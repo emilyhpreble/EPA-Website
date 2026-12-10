@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SiteTracker } from "@/components/SiteTracker";
 import { site, services } from "@/lib/site";
 import "./globals.css";
 
@@ -126,6 +127,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             other AI tools), and real-world page speed. No cookies. */}
         <Analytics />
         <SpeedInsights />
+        <SiteTracker />
       </body>
     </html>
   );

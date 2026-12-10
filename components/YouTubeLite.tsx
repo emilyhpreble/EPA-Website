@@ -23,6 +23,7 @@ export function YouTubeLite({ id, title }: { id: string; title: string }) {
   return (
     <button
       type="button"
+      data-track="video-play"
       onClick={() => setPlaying(true)}
       className="group relative block h-full w-full bg-plum"
       aria-label={`Play video: ${title}`}

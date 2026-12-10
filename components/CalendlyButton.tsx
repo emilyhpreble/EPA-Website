@@ -25,7 +25,7 @@ export function CalendlyButton({
       : "border border-plum text-plum hover:bg-plum hover:text-cream";
   return (
     <a
-      href={site.calendly}
+      href={site.strategyCall}
       target="_blank"
       rel="noopener"
       className={`${base} ${styles} ${className}`}

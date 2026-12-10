@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { getResourceGuide } from "@/lib/resourceGuides";
+import { bump, K } from "@/lib/analytics/record";
 
 // Resource Library lead form. Visitors trade name, organization, gala date
 // and email for immediate access to every guide (same 90-day cookie the old
@@ -128,6 +129,12 @@ export async function POST(req: NextRequest) {
 
   console.log("[lead]", JSON.stringify(lead));
   after(() => sendLeadEmail(lead).catch((e) => console.error("[lead] email error", e)));
+  after(() =>
+    bump(
+      { "click:library-lead": 1 },
+      { log: { key: K.clickLog, entry: { t: Date.now(), name: "library-lead", path: `/resources (${lead.organization})` } } },
+    ),
+  );
 
   const res = NextResponse.json({ ok: true });
   res.cookies.set(COOKIE_NAME, "1", {
