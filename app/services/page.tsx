@@ -8,7 +8,7 @@ import { services, testimonials as staticTestimonials, site } from "@/lib/site";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import { servicePages } from "@/lib/servicePages";
 
-const FLAGSHIP = new Set<string>(servicePages.map((p) => p.slug));
+const FLAGSHIP = new Set<string>([...servicePages.map((p) => p.slug), "event-reports"]);
 
 export const metadata: Metadata = {
   title: "Services",

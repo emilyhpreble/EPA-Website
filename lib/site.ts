@@ -99,6 +99,12 @@ export const services = [
       "From run-of-show planning to donor strategy and event flow, we'll work together to fine-tune the details that drive generosity.",
   },
   {
+    slug: "event-reports",
+    title: "Event Reports",
+    blurb:
+      "Every bid, underbid, and table from your night, turned into a clear report within two weeks, so you know who to thank first and how to raise more next year.",
+  },
+  {
     slug: "scriptwriting-messaging",
     title: "Scriptwriting & Messaging",
     blurb:

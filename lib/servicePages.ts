@@ -1,6 +1,7 @@
 // Copy for the three flagship service pages at /services/<slug>.
 // Used for the visible page and its structured data (Service, FAQPage),
-// so the two never drift apart. Testimonials come from lib/site.ts only.
+// so the two never drift apart. Testimonials are verbatim Google review
+// excerpts, checked against lib/reviews.ts.
 
 import type { Faq } from "./faq";
 
@@ -18,7 +19,7 @@ export type ServicePage = {
   steps: { title: string; body: string }[];
   included: string[];
   guides: string[]; // slugs from lib/resourceGuides.ts
-  testimonial: { author: string; paragraph: number };
+  testimonial: { author: string; excerpt: string }; // verbatim, from lib/reviews.ts
   faqs: Faq[];
 };
 
@@ -65,7 +66,11 @@ export const servicePages: ServicePage[] = [
       "Underbidder report with follow-up ideas",
     ],
     guides: ["live-auction-101", "underbid-recording"],
-    testimonial: { author: "Sabina Corrigan", paragraph: 0 },
+    testimonial: {
+      author: "Dan Siefken",
+      excerpt:
+        "Her live auction was fun and full of energy, and she kept the bidding going without ever making guests feel pressured.",
+    },
     faqs: [
       {
         question: "Do you talk fast like a traditional auctioneer?",
@@ -132,7 +137,11 @@ export const servicePages: ServicePage[] = [
       "A gratitude plan for the days after your event",
     ],
     guides: ["leading-the-charge", "gratitude-plan"],
-    testimonial: { author: "Brenda Hull", paragraph: 2 },
+    testimonial: {
+      author: "Michelle Luu-George",
+      excerpt:
+        "Her work during the paddle raise was especially meaningful. She had taken the initiative to connect with teachers and parents ahead of time, weaving their stories into the moment.",
+    },
     faqs: [
       {
         question: "Is a fund-a-need the same as a paddle raise?",
@@ -200,7 +209,11 @@ export const servicePages: ServicePage[] = [
       "Post-event results and next-year recommendations",
     ],
     guides: ["event-goal-builder", "build-the-team", "table-host"],
-    testimonial: { author: "Brenda Hull", paragraph: 0 },
+    testimonial: {
+      author: "Edith Rodriguez",
+      excerpt:
+        "Emily taught me so much about structuring our program, creating a smooth run of show, and making the most of our time with our guests. Her experience helped us feel prepared and confident, and her ability to connect with the room made the evening unforgettable.",
+    },
     faqs: [
       {
         question: "When should we bring you in?",

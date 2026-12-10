@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1, changeFrequency: "monthly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
     ...servicePages.map((sp) => ({ path: `/services/${sp.slug}`, priority: 0.9, changeFrequency: "monthly" as const })),
+    { path: "/services/event-reports", priority: 0.8, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "yearly" },
     { path: "/texas-service-areas", priority: 0.8, changeFrequency: "yearly" },
     { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
