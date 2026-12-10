@@ -136,7 +136,7 @@ export const services = [
 export const testimonials = [
   reviewExcerpt(
     "Laura Queen",
-    "Emily is one of those rare finds who brings more to the experience than you ever knew was possible. She didn’t just exceed our expectations; she changed our perspective on what an auctioneer can bring to a nonprofit and its mission.",
+    "Emily is one of those rare finds … she changed our perspective on what an auctioneer can bring to a nonprofit and its mission.",
   ),
   reviewExcerpt(
     "Dan Siefken",
@@ -149,10 +149,6 @@ export const testimonials = [
   reviewExcerpt(
     "Sabina Corrigan",
     "She was not only a true professional, but brought humor and heart to our event. Our guests loved her!",
-  ),
-  reviewExcerpt(
-    "Brenda Hull",
-    "Not only was she a joy to work with, but she also helped us raise more money than we ever thought possible.",
   ),
 ].map((t) => ({ quote: t.quote, author: t.author, org: t.org ?? "Google review" }));
 
