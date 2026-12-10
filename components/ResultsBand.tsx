@@ -37,7 +37,7 @@ export function ResultsBand({ raised, multiple }: { raised: number; multiple: st
           <p className="results-figure display-headline display-headline-upright mt-14 text-[2.6rem] text-coral sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl">
             <RollingNumber value={raised} prefix="$" suffix="+" replay={replay} />
           </p>
-          <p className="results-fade mt-4 max-w-md text-lg">
+          <p className="results-fade results-copy mt-4 max-w-md text-lg">
             raised alongside nonprofit partners across the United States and abroad, and counting.
           </p>
         </div>
@@ -49,11 +49,11 @@ export function ResultsBand({ raised, multiple }: { raised: number; multiple: st
         onMouseLeave={() => setOpen(null)}
       >
         <div className="results-inner">
-          <p className="results-figure display-headline display-headline-upright text-[7rem] leading-none text-white md:text-[9rem] xl:text-[11rem]">
+          <p className="results-figure display-headline display-headline-upright mb-[-0.18em] text-[7rem] leading-[0.78] text-white md:text-[9rem] xl:text-[11rem]">
             {numeral}
             <span className="text-[0.5em]">{unit}</span>
           </p>
-          <p className="results-fade mt-4 max-w-md text-lg text-plum">
+          <p className="results-fade results-copy mt-2 max-w-md text-lg text-plum">
             what first-year clients raise, on average, compared with the previous year in live auction and/or paddle
             raise revenue.
           </p>

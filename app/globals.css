@@ -185,6 +185,14 @@ h1, h2, h3, h4 {
   .results-fade {
     transition: opacity 0.35s ease;
   }
+  .results-copy {
+    transform-origin: left top;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .results-panel[data-state="open"] .results-copy {
+    transform: scale(1.3);
+    font-weight: 700;
+  }
   .results-panel[data-state="open"] { flex-grow: 4; }
   .results-panel[data-state="open"] .results-figure { transform: scale(1.4); }
   .results-panel[data-state="shut"] .results-figure { transform: scale(0.45); }
@@ -197,5 +205,6 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   .results-panel,
   .results-figure,
+  .results-copy,
   .results-fade { transition: none; }
 }
