@@ -14,8 +14,6 @@ export type ServicePage = {
   tagline: string;
   lead: string;
   image: { src: string; alt: string; position: string };
-  // Optional: a second, smaller photo set over the hero photo's corner.
-  inset?: { src: string; alt: string; position: string };
   promise: { headline: string; body: string };
   stepsTitle: string;
   steps: { title: string; body: string }[];
@@ -116,18 +114,12 @@ export const servicePages: ServicePage[] = [
       alt: "Emily Preble smiling at a clear podium with a microphone, wearing a black dress",
       position: "object-[22%_center]",
     },
-    inset: {
-      src: "/images/events/fund-a-need-paddle-520.jpg",
-      alt: "A gala guest raises paddle 520 overhead during a paddle raise while the guest beside her cheers",
-      position: "object-[center_30%]",
-    },
     statsTitle: "The paddle raise is where [generosity runs deepest.]",
     statsIntro:
       "A live auction can only sell what’s on the block. A paddle raise is limited only by how much your guests care, which is why it’s so often the biggest number of the night.",
     stats: [
-      { value: "2X", label: "average paddle raise growth in a client’s first year, with some rooms giving up to 9X their previous stage appeal" },
-      { value: "3.5X", label: "what one gala’s paddle raise brought in, compared with its live auction" },
-      { value: "116", label: "gifts called from the stage in a single paddle raise" },
+      { value: "2X", label: "average paddle raise growth in a client’s first year, compared with the year before" },
+      { value: "9X", label: "the most a room has given, compared with its previous stage appeal" },
     ],
     statsNote: "Figures come from EPA Event Reports.",
     promise: {
@@ -237,9 +229,9 @@ export const servicePages: ServicePage[] = [
     tagline: "The best nights are won [before the doors open.]",
     lead: "Most of what happens on stage is decided weeks earlier: the goal, the run-of-show, the live auction items you procure, and the people you ask to fill each table. I partner with your team every step of the way, so your gala feels effortless to guests and raises what your mission needs.",
     image: {
-      src: "/images/emily-microphone.jpg",
-      alt: "Emily Preble smiling at a clear podium with a microphone, wearing a black dress",
-      position: "object-[22%_center]",
+      src: "/images/events/fund-a-need-paddle-520.jpg",
+      alt: "A gala guest raises paddle 520 overhead during a paddle raise while the guest beside her cheers",
+      position: "object-center",
     },
     promise: {
       headline: "Every minute of your program should [earn its place.]",

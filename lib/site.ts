@@ -128,7 +128,7 @@ export const services = [
     slug: "paddle-raise",
     title: "Story-Led Paddle Raise",
     blurb:
-      "A story-led paddle raise, reported like a journalist and led from the stage, that gives your guests a reason to give and a moment to remember.",
+      "Impact stories collected like a journalist and told like a storyteller, so your guests have a reason to give and a paddle raise they remember.",
   },
   {
     slug: "pre-event-strategy",
