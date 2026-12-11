@@ -229,9 +229,9 @@ export const servicePages: ServicePage[] = [
     tagline: "The best nights are won [before the doors open.]",
     lead: "Most of what happens on stage is decided weeks earlier: the goal, the run-of-show, the live auction items you procure, and the people you ask to fill each table. I partner with your team every step of the way, so your gala feels effortless to guests and raises what your mission needs.",
     image: {
-      src: "/images/events/fund-a-need-paddle-520.jpg",
-      alt: "A gala guest raises paddle 520 overhead during a paddle raise while the guest beside her cheers",
-      position: "object-center",
+      src: "/images/events/paddle-520-laughing-matters.jpg",
+      alt: "A smiling gala guest raises paddle 520 overhead with both hands while the man beside her grins and a guest nearby laughs",
+      position: "object-[52%_center]",
     },
     promise: {
       headline: "Every minute of your program should [earn its place.]",
