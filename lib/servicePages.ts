@@ -14,6 +14,8 @@ export type ServicePage = {
   tagline: string;
   lead: string;
   image: { src: string; alt: string; position: string };
+  // Optional: a second, smaller photo set over the hero photo's corner.
+  inset?: { src: string; alt: string; position: string };
   promise: { headline: string; body: string };
   stepsTitle: string;
   steps: { title: string; body: string }[];
@@ -107,23 +109,27 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "A story-led paddle raise from a Texas benefit auctioneer (BAS) and trained journalist: mission interviews, giving levels, pre-committed gifts, and an appeal that moves your room. First-year clients average 2X their previous paddle raise.",
     serviceType: "Paddle raise and fund-a-need strategy",
-    tagline: "Reported with a journalist’s ear. [Led with a campaign’s focus.]",
+    tagline: "Impact examples collected like a journalist and [told like a storyteller.]",
     lead: "I trained as a journalist, and I build every paddle raise the way a reporter builds a story. I interview the people closest to your mission, find the moment your guests will still be talking about on the drive home, and lead the room through it, level by level, until the last paddle comes down. For many of my partners, it becomes the most generous night in their history.",
     image: {
+      src: "/images/emily-microphone.jpg",
+      alt: "Emily Preble smiling at a clear podium with a microphone, wearing a black dress",
+      position: "object-[22%_center]",
+    },
+    inset: {
       src: "/images/events/fund-a-need-paddle-520.jpg",
       alt: "A gala guest raises paddle 520 overhead during a paddle raise while the guest beside her cheers",
-      position: "object-center",
+      position: "object-[center_30%]",
     },
     statsTitle: "The paddle raise is where [generosity runs deepest.]",
     statsIntro:
-      "A live auction can only sell what’s on the block. A paddle raise is limited only by how much your guests care, which is why it’s so often the biggest number of the night. At one recent gala, the paddle raise brought in three and a half times the live auction.",
+      "A live auction can only sell what’s on the block. A paddle raise is limited only by how much your guests care, which is why it’s so often the biggest number of the night.",
     stats: [
-      { value: "$700K+", label: "in paddle raise gifts, raised alongside ten nonprofit partners" },
-      { value: "2X", label: "average paddle raise growth in a client’s first year, compared with the year before" },
-      { value: "9X", label: "what one orchestra’s room gave, compared with its previous stage appeal" },
+      { value: "2X", label: "average paddle raise growth in a client’s first year, with some rooms giving up to 9X their previous stage appeal" },
+      { value: "3.5X", label: "what one gala’s paddle raise brought in, compared with its live auction" },
       { value: "116", label: "gifts called from the stage in a single paddle raise" },
     ],
-    statsNote: "Figures come from EPA Event Reports. Paddle raise totals include matching gifts.",
+    statsNote: "Figures come from EPA Event Reports.",
     promise: {
       headline: "Every mission has a story worth funding. [I go find it.]",
       body: "Journalism taught me that the best story is rarely the one in the annual report. It’s the detail a teacher mentions on the way out of the interview, or the one sentence from a family that changes the temperature of a room. I go looking for that detail. Then we build your giving levels around it, line up the first gifts before the doors open, and I lead your guests from the top level to the last paddle with warmth, humor, and urgency. Your guests won’t feel pressured. They’ll feel invited into something worth funding.",

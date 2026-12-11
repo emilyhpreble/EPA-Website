@@ -146,16 +146,30 @@ export default async function ServicePage({ params }: Props) {
               </a>
             </div>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden bg-plum">
-            <Image
-              src={page.image.src}
-              alt={page.image.alt}
-              fill
-              priority
-              quality={85}
-              sizes="(max-width: 768px) 100vw, 45vw"
-              className={`object-cover ${page.image.position}`}
-            />
+          <div className={`relative ${page.inset ? "mb-10 ml-10 md:mb-12 md:ml-0" : ""}`}>
+            <div className="relative aspect-[4/5] overflow-hidden bg-plum">
+              <Image
+                src={page.image.src}
+                alt={page.image.alt}
+                fill
+                priority
+                quality={85}
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className={`object-cover ${page.image.position}`}
+              />
+            </div>
+            {page.inset && (
+              <div className="absolute -bottom-10 -left-10 aspect-square w-[44%] overflow-hidden border-[6px] border-cream bg-plum md:-bottom-12 md:-left-16 md:border-8">
+                <Image
+                  src={page.inset.src}
+                  alt={page.inset.alt}
+                  fill
+                  quality={85}
+                  sizes="(max-width: 768px) 45vw, 20vw"
+                  className={`object-cover ${page.inset.position}`}
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -172,11 +186,11 @@ export default async function ServicePage({ params }: Props) {
                 <Rich text={page.statsIntro} />
               </p>
             )}
-            <dl className="mt-10 grid grid-cols-1 divide-y divide-rule border-y border-rule sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            <dl className={`mt-10 grid grid-cols-1 divide-y divide-rule border-y border-rule ${page.stats.length === 3 ? "md:grid-cols-3 md:divide-x md:divide-y-0" : "sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"}`}>
               {page.stats.map((s, i) => (
                 <div
                   key={s.value}
-                  className={`flex flex-col-reverse justify-end gap-3 py-8 sm:px-6 lg:py-10 ${i % 2 === 1 ? "sm:border-l sm:border-rule lg:border-l-0" : ""} ${i > 1 ? "sm:border-t sm:border-rule lg:border-t-0" : ""} ${i === 0 ? "sm:pl-0" : ""}`}
+                  className={`flex flex-col-reverse justify-end gap-3 py-8 sm:px-6 lg:py-10 ${page.stats!.length === 4 && i % 2 === 1 ? "sm:border-l sm:border-rule lg:border-l-0" : ""} ${page.stats!.length === 4 && i > 1 ? "sm:border-t sm:border-rule lg:border-t-0" : ""} ${i === 0 ? "sm:pl-0" : ""}`}
                 >
                   <dt className="max-w-[28ch] text-base leading-snug text-plum text-pretty">{s.label}</dt>
                   <dd
