@@ -21,8 +21,8 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.blurb,
-    alternates: { canonical: `${site.guidesUrl}/resources/${guide.slug}` },
-    openGraph: { url: `${site.guidesUrl}/resources/${guide.slug}`, title: guide.title },
+    alternates: { canonical: `${site.url}/resources/${guide.slug}` },
+    openGraph: { url: `${site.url}/resources/${guide.slug}`, title: guide.title },
   };
 }
 
@@ -39,8 +39,8 @@ export default async function GuidePreview({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Resources", item: `${site.guidesUrl}/resources` },
-      { "@type": "ListItem", position: 2, name: guide.title, item: `${site.guidesUrl}/resources/${guide.slug}` },
+      { "@type": "ListItem", position: 1, name: "Resources", item: `${site.url}/resources` },
+      { "@type": "ListItem", position: 2, name: guide.title, item: `${site.url}/resources/${guide.slug}` },
     ],
   };
 
@@ -59,18 +59,18 @@ export default async function GuidePreview({
 
       <section className="pattern-flood py-24 text-cream">
         <div className="mx-auto max-w-3xl px-10 md:px-12">
-          <Link href="/resources" className="text-xs font-semibold uppercase tracking-wide text-cream/85 hover:text-cream">
-            ← All Resources
+          <Link href="/resources" className="text-base text-cream/85 hover:text-cream">
+            ← All resources
           </Link>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-cream/85">{guide.subtitle}</p>
-          <h1 className="display-headline mt-2 text-5xl italic md:text-6xl">{guide.title}</h1>
+          <h1 className="display-headline mt-8 text-5xl italic md:text-6xl">{guide.title}</h1>
+          <p className="mt-3 text-lg text-cream/85">{guide.subtitle}</p>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/85">{guide.blurb}</p>
         </div>
       </section>
 
       <section className="bg-cream py-20">
         <div className="mx-auto max-w-3xl px-10 md:px-12">
-          <h2 className="display-headline text-2xl text-plum italic">What's Inside</h2>
+          <h2 className="display-headline text-2xl text-plum italic">What&apos;s inside</h2>
           <div className="mt-8 space-y-8 border-t border-plum/15 pt-8">
             {guide.sections.map((s) => (
               <div key={s.title}>
@@ -80,7 +80,7 @@ export default async function GuidePreview({
             ))}
           </div>
 
-          <div className="mt-16 bg-white p-10 text-center">
+          <div className="mt-16 bg-white px-6 py-10 text-center sm:p-10">
             <p className="text-lg text-plum">
               Want access to the full guide, complete with worked examples, templates, and the interactive
               tools? Let me know below!
@@ -89,14 +89,14 @@ export default async function GuidePreview({
               href={`/resources/unlock?next=/resources/${guide.slug}.html`}
               className="btn-primary mt-6"
             >
-              {guide.cta === "Open the Tool" ? "Get access to the tool" : "Get access to the full guide"}
+              {guide.cta === "Open the tool" ? "Get access to the tool" : "Get access to the full guide"}
             </Link>
           </div>
         </div>
       </section>
 
       <StrategyCallCta
-        kind={guide.cta === "Open the Tool" ? "tool" : "guide"}
+        kind={guide.cta === "Open the tool" ? "tool" : "guide"}
         campaign={guide.slug}
         content="preview-page"
       />

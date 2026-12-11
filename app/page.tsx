@@ -3,12 +3,10 @@ import Script from "next/script";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
-import { pillars, testimonials as staticTestimonials, site } from "@/lib/site";
-import { getGoogleReviews } from "@/lib/googleReviews";
+import { YouTubeLite } from "@/components/YouTubeLite";
+import { pillars, testimonials, site } from "@/lib/site";
 
 export default async function Home() {
-  const liveReviews = await getGoogleReviews();
-  const testimonials = liveReviews ?? staticTestimonials;
 
   const reviewSchemas = testimonials.map((t) => ({
     "@context": "https://schema.org",
@@ -52,7 +50,11 @@ export default async function Home() {
               alt="Emily Preble, Certified Benefit Auctioneer Specialist"
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={85}
+              // The frame is taller than it is wide, so this landscape photo
+              // is scaled by height and shows wider than half the screen.
+              // A 50vw hint made the browser fetch too small a file: blurry.
+              sizes="(max-width: 768px) 100vw, 90vw"
               className="object-cover"
             />
           </div>
@@ -63,13 +65,7 @@ export default async function Home() {
       <section className="bg-cream py-20 md:py-28">
         <div className="mx-auto max-w-4xl px-10">
           <div className="aspect-video overflow-hidden rounded-lg">
-            <iframe
-              src="https://www.youtube.com/embed/Rg4m4AawJKQ"
-              title="Emily Preble Auctions"
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            <YouTubeLite id="Rg4m4AawJKQ" title="Emily Preble Auctions" />
           </div>
         </div>
       </section>
@@ -79,11 +75,12 @@ export default async function Home() {
         <div className="grid md:grid-cols-2">
           <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[1000px] bg-forest">
             <Image
-              src="/images/emily-mic.jpg"
-              alt="Emily Preble accepting an award at a nonprofit gala"
+              src="/images/emily-microphone.jpg"
+              alt="Emily Preble speaking into a microphone at a nonprofit gala"
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              quality={85}
+              sizes="(max-width: 768px) 100vw, 80vw"
+              className="object-cover object-[22%_center]"
             />
           </div>
 

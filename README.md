@@ -28,24 +28,15 @@ Most copy lives in two places:
 
 Change a value, save, and Vercel auto-deploys on push to `main`.
 
-## What's wired up
+## What's live
 
-- ✅ All five pages: Home, About, Services, Contact, Accessibility
-- ✅ Brand palette + fonts matched to the existing Wix design
-- ✅ SEO: per-page metadata, canonical URLs, OG tags, Twitter cards
-- ✅ AEO: JSON-LD structured data (ProfessionalService, Person, Service, Review, BreadcrumbList, WebSite), `llms.txt`, AI crawler allow-list in robots
-- ✅ Sitemap + robots auto-generated
-- ✅ Favicon set + dynamic OG image (Next.js conventions)
-- ✅ Vercel Speed Insights and Analytics-ready (add the components in `app/layout.tsx` after deploy)
-- ✅ Contact form UI (currently a wireframe — see `TODO-FOR-EMILY.md`)
+The whole site is served at **www.emilyprebleauctions.com** (once DNS moves off Wix; see `TODO-FOR-EMILY.md`).
 
-## What's NOT wired up yet
-
-See `TODO-FOR-EMILY.md` for the full punch-list. Short version:
-
-- Contact form submissions are not yet delivered to an inbox (Resend integration is stubbed in `app/api/contact/route.ts` with step-by-step enabling instructions).
-- Google Search Console / Bing Webmaster verification (do at domain cutover).
-- Domain is still on Wix — current Vercel build is a `*.vercel.app` staging preview.
+- Pages: Home, About, Services, FAQ, Texas Service Areas, Contact, Accessibility, Resources
+- Resource Library at `/resources`: public preview pages, full guides behind one access code (`RESOURCES_ACCESS_CODE`, enforced in `proxy.ts`)
+- Inquiries: HoneyBook widget on Contact and Services
+- SEO: titles and descriptions carried over from Wix, Google and Bing verification tags, canonical host `www`, JSON-LD (business, person, services, FAQPage, breadcrumbs), `sitemap.xml`, `robots.txt`, `llms.txt`
+- Redirects in `next.config.ts`: bare domain to www, `guides.emilyprebleauctions.com` to `/resources`, old Wix slugs (`/blank-1`, `/inquiry-services-page`, `/home`)
 
 ## Project structure
 
@@ -55,24 +46,32 @@ app/
   page.tsx             # Home
   about/page.tsx
   services/page.tsx
+  faq/page.tsx
+  texas-service-areas/page.tsx
   contact/page.tsx
   accessibility/page.tsx
+  resources/           # Resource Library hub, previews, unlock page
   sitemap.ts           # auto-generated /sitemap.xml
   robots.ts            # auto-generated /robots.txt with AI crawler allow-list
-  icon.tsx             # favicon
-  apple-icon.tsx       # iOS home-screen icon
+  icon.png             # favicon
+  apple-icon.png       # iOS home-screen icon
   opengraph-image.tsx  # default social-share image
   manifest.ts          # PWA manifest
-  api/contact/route.ts # contact form handler (wireframed)
+  api/unlock/route.ts  # Resource Library access code
+  api/extract-sheet/   # Event Data Analyzer photo transcription
+proxy.ts               # access-code gate for the full guides
+next.config.ts         # redirects
 components/
   Header.tsx
   Footer.tsx
-  ContactForm.tsx
+  HoneybookForm.tsx
   CalendlyButton.tsx
   JsonLd.tsx
 lib/
-  site.ts              # site-wide constants
+  site.ts              # site-wide constants, nav
+  faq.ts               # FAQ copy (page + structured data)
 public/
   llms.txt             # site summary for LLM crawlers
+  resources/           # standalone guide and tool HTML files
   images/              # logo, headshot, photography
 ```

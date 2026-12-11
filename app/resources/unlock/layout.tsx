@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 // Google chose different canonical than user". Keep it out of the index.
 export const metadata: Metadata = {
   title: "Unlock the Full Library",
-  alternates: { canonical: `${site.guidesUrl}/resources/unlock` },
+  alternates: { canonical: `${site.url}/resources/unlock` },
   robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
 

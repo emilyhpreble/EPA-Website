@@ -22,10 +22,10 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      ...aiCrawlers.map((ua) => ({ userAgent: ua, allow: "/" })),
+      { userAgent: "*", allow: "/", disallow: ["/dashboard", "/api/"] },
+      ...aiCrawlers.map((ua) => ({ userAgent: ua, allow: "/", disallow: ["/dashboard", "/api/"] })),
     ],
-    sitemap: `${site.guidesUrl}/sitemap.xml`,
-    host: site.guidesUrl,
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
   };
 }
