@@ -127,24 +127,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* LIVE GOOGLE REVIEWS — cream bg, Elfsight widget pulling directly from Business Profile */}
-      <section className="bg-cream py-20 md:py-28" aria-labelledby="google-reviews-heading">
-        <div className="mx-auto max-w-4xl px-10 text-center">
-          <h2 id="google-reviews-heading" className="display-headline text-4xl text-plum italic md:text-5xl">
-            Straight from Google
-          </h2>
-          <div className="mt-10">
-            <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" async />
-            <div className="elfsight-app-d15151f0-15d4-4ad5-9b7f-7d58d479e278" data-elfsight-app-lazy></div>
-          </div>
-          <p className="mt-8">
-            <Link href="/reviews" className="font-semibold text-coral-text underline underline-offset-4">
-              Read every review in full
-            </Link>
-          </p>
-        </div>
-      </section>
-
       {/* CLOSING CALL TO ACTION: the room at full glow, one clear next step */}
       <section className="relative isolate overflow-hidden bg-plum" aria-labelledby="closing-heading">
         {/* Phones: photo on top, words below, so no text sits on a face.
@@ -175,6 +157,24 @@ export default async function Home() {
               <CalendlyButton variant="coral">Book a Free Strategy Call</CalendlyButton>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* LIVE GOOGLE REVIEWS — cream bg, Elfsight widget pulling directly from Business Profile */}
+      <section className="bg-cream py-20 md:py-28" aria-labelledby="google-reviews-heading">
+        <div className="mx-auto max-w-4xl px-10 text-center">
+          <h2 id="google-reviews-heading" className="display-headline text-4xl text-plum italic md:text-5xl">
+            Straight from Google
+          </h2>
+          <div className="mt-10">
+            <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" async />
+            <div className="elfsight-app-d15151f0-15d4-4ad5-9b7f-7d58d479e278" data-elfsight-app-lazy></div>
+          </div>
+          <p className="mt-8">
+            <Link href="/reviews" className="font-semibold text-coral-text underline underline-offset-4">
+              Read every review in full
+            </Link>
+          </p>
         </div>
       </section>
     </>
