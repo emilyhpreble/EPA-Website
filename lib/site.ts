@@ -143,6 +143,13 @@ export const services = [
       "Every bid, underbid, and table from your night, turned into a clear report within two weeks, so you know who to thank first and how to raise more next year.",
   },
   {
+    slug: "guides-takeaways",
+    title: "Guides & Strategic Takeaways",
+    href: "/resources",
+    blurb:
+      "Providing your team with tools that go the distance: donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more. Each one makes next year's event easier than the last.",
+  },
+  {
     slug: "scriptwriting-messaging",
     title: "Scriptwriting & Messaging",
     blurb:
@@ -159,12 +166,6 @@ export const services = [
     title: "Branded Materials & Visual Assets",
     blurb:
       "Designing custom, on-brand visuals and materials to elevate and polish every touchpoint of your event, whether it's signage, slide decks, social graphics, banners, or custom donor thank you notes.",
-  },
-  {
-    slug: "guides-takeaways",
-    title: "Guides & Strategic Takeaways",
-    blurb:
-      "Providing your team with tools that go the distance: donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more. Each one makes next year's event easier than the last.",
   },
 ] as const;
 

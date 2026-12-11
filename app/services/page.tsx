@@ -24,7 +24,7 @@ export default async function Services() {
     "@type": "Service",
     name: s.title,
     description: s.blurb,
-    ...(FLAGSHIP.has(s.slug) ? { url: `${site.url}/services/${s.slug}` } : {}),
+    ...("href" in s ? { url: `${site.url}${s.href}` } : FLAGSHIP.has(s.slug) ? { url: `${site.url}/services/${s.slug}` } : {}),
     provider: { "@id": `${site.url}/#business` },
     serviceType: "Fundraising / Benefit Auctioneering",
     areaServed: { "@type": "Country", name: "United States" },
@@ -59,11 +59,13 @@ export default async function Services() {
           </div>
 
           <ul className="space-y-10">
-            {services.map((s) => (
+            {services.map((s) => {
+              const href = "href" in s ? s.href : FLAGSHIP.has(s.slug) ? `/services/${s.slug}` : null;
+              return (
               <li key={s.slug}>
                 <h2 className="display-headline text-2xl text-coral italic md:text-3xl">
-                  {FLAGSHIP.has(s.slug) ? (
-                    <Link href={`/services/${s.slug}`} className="underline decoration-coral/30 underline-offset-[6px] hover:decoration-coral">
+                  {href ? (
+                    <Link href={href} className="underline decoration-coral/30 underline-offset-[6px] hover:decoration-coral">
                       {s.title}
                     </Link>
                   ) : (
@@ -72,7 +74,8 @@ export default async function Services() {
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-plum">{s.blurb}</p>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       </section>
