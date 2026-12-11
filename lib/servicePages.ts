@@ -20,11 +20,11 @@ export type ServicePage = {
   included: string[];
   guides: string[]; // slugs from lib/resourceGuides.ts
   testimonial: { author: string; excerpt: string }; // verbatim, from lib/reviews.ts
-  // Optional: a row of headline figures right under the hero. Every figure
-  // must trace to an EPA Event Report (see statsNote).
+  // Optional: one featured figure right under the hero, beside a headline.
+  // It must trace to an EPA Event Report (see statsNote).
   statsTitle?: string;
   statsIntro?: string;
-  stats?: { value: string; label: string }[];
+  stat?: { value: string; label: string };
   statsNote?: string;
   // Optional: more verbatim review excerpts shown under the featured quote.
   voices?: { author: string; excerpt: string }[];
@@ -117,11 +117,11 @@ export const servicePages: ServicePage[] = [
     statsTitle: "The paddle raise is where [generosity runs deepest.]",
     statsIntro:
       "A live auction can only sell what’s on the block. A paddle raise is limited only by how much your guests care, which is why it’s so often the biggest number of the night.",
-    stats: [
-      { value: "2X", label: "average paddle raise growth in a client’s first year, compared with the year before" },
-      { value: "9X", label: "the most a room has given, compared with its previous stage appeal" },
-    ],
-    statsNote: "Figures come from EPA Event Reports.",
+    stat: {
+      value: "2X",
+      label: "average paddle raise growth in a client’s first year, compared with the year before",
+    },
+    statsNote: "From EPA Event Reports.",
     promise: {
       headline: "Every mission has a story worth funding. [I go find it.]",
       body: "Journalism taught me that the best story is rarely the one in the annual report. It’s the detail a teacher mentions on the way out of the interview, or the one sentence from a family that changes the temperature of a room. I go looking for that detail. Then we build your giving levels around it, line up the first gifts before the doors open, and I lead your guests from the top level to the last paddle with warmth, humor, and urgency. Your guests won’t feel pressured. They’ll feel invited into something worth funding.",

@@ -160,43 +160,35 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      {/* RESULTS: headline figures, one coral lead, the rest in plum */}
-      {page.stats && page.stats.length > 0 && (
-        <section className="border-y border-rule bg-cream-light" aria-labelledby="stats-heading">
-          <div className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
-            <h2 id="stats-heading" className="display-headline text-4xl text-plum text-balance md:text-5xl">
+      {/* RESULT: one featured figure. The case on cream, the number on EPA
+          Green, echoing the home page results band. White figure on green is
+          large type only; the plum sentence on green passes at 5.1:1. */}
+      {page.stat && (
+        <section className="grid md:grid-cols-[1.15fr_0.85fr]" aria-labelledby="stats-heading">
+          <div className="bg-cream-light px-6 py-16 md:px-12 md:py-24 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
+            <h2 id="stats-heading" className="display-headline max-w-[16ch] text-4xl text-plum text-balance md:text-5xl lg:text-6xl">
               <Rich text={page.statsTitle ?? "By the numbers"} />
             </h2>
             {page.statsIntro && (
-              <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-plum text-pretty">
+              <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-plum text-pretty">
                 <Rich text={page.statsIntro} />
               </p>
             )}
-            <dl className={`mt-10 grid grid-cols-1 divide-y divide-rule border-y border-rule ${page.stats.length === 2 ? "md:grid-cols-2 md:divide-x md:divide-y-0" : page.stats.length === 3 ? "md:grid-cols-3 md:divide-x md:divide-y-0" : "sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"}`}>
-              {page.stats.map((s, i) => (
-                <div
-                  key={s.value}
-                  className={`flex flex-col-reverse justify-end gap-3 py-8 sm:px-6 lg:py-10 ${i > 0 ? "md:pl-12" : ""} ${page.stats!.length === 4 && i % 2 === 1 ? "sm:border-l sm:border-rule lg:border-l-0" : ""} ${page.stats!.length === 4 && i > 1 ? "sm:border-t sm:border-rule lg:border-t-0" : ""} ${i === 0 ? "sm:pl-0" : ""}`}
-                >
-                  <dt className="max-w-[28ch] text-base leading-snug text-plum text-pretty">{s.label}</dt>
-                  <dd
-                    className={`display-headline display-headline-upright text-[6.5rem] leading-[0.8] md:text-[8rem] ${i === 0 ? "text-coral" : "text-plum"}`}
-                  >
-                    {/* "2X": the numeral leads, the unit sits at half size. */}
-                    {(() => {
-                      const [, num = s.value, unit = ""] = s.value.match(/^([$\d.,]+)(.*)$/) ?? [];
-                      return (
-                        <>
-                          {num}
-                          {unit && <span className="text-[0.5em]">{unit}</span>}
-                        </>
-                      );
-                    })()}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {page.statsNote && <p className="mt-6 text-sm text-muted">{page.statsNote}</p>}
+            {page.statsNote && <p className="mt-8 text-sm text-muted">{page.statsNote}</p>}
+          </div>
+          <div className="flex flex-col justify-center bg-olive px-6 py-16 md:px-12 md:py-24">
+            <p className="display-headline display-headline-upright text-white" style={{ fontSize: "clamp(11rem, 24vw, 22rem)", lineHeight: 0.8 }}>
+              {(() => {
+                const [, num = page.stat.value, unit = ""] = page.stat.value.match(/^([$\d.,]+)(.*)$/) ?? [];
+                return (
+                  <>
+                    {num}
+                    {unit && <span className="text-[0.5em]">{unit}</span>}
+                  </>
+                );
+              })()}
+            </p>
+            <p className="mt-2 max-w-[30ch] text-lg leading-snug text-plum text-pretty">{page.stat.label}</p>
           </div>
         </section>
       )}
