@@ -164,9 +164,14 @@ export default async function ServicePage({ params }: Props) {
       {page.stats && page.stats.length > 0 && (
         <section className="border-y border-rule bg-cream-light" aria-labelledby="stats-heading">
           <div className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
-            <h2 id="stats-heading" className="display-headline text-3xl text-plum text-balance md:text-4xl">
+            <h2 id="stats-heading" className="display-headline text-4xl text-plum text-balance md:text-5xl">
               <Rich text={page.statsTitle ?? "By the numbers"} />
             </h2>
+            {page.statsIntro && (
+              <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-plum text-pretty">
+                <Rich text={page.statsIntro} />
+              </p>
+            )}
             <dl className="mt-10 grid grid-cols-1 divide-y divide-rule border-y border-rule sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
               {page.stats.map((s, i) => (
                 <div

@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
       { source: "/inquiry-services-page", destination: "/services", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       { source: "/index", destination: "/", permanent: true },
-      // Fund-a-Need Coaching was renamed Signature Paddle Raise.
+      // Fund-a-Need Coaching was renamed Story-Led Paddle Raise.
       { source: "/services/fund-a-need-coaching", destination: "/services/paddle-raise", permanent: true },
     ];
   },

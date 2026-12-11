@@ -23,6 +23,7 @@ export type ServicePage = {
   // Optional: a row of headline figures right under the hero. Every figure
   // must trace to an EPA Event Report (see statsNote).
   statsTitle?: string;
+  statsIntro?: string;
   stats?: { value: string; label: string }[];
   statsNote?: string;
   // Optional: more verbatim review excerpts shown under the featured quote.
@@ -101,19 +102,21 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "paddle-raise",
-    title: "Signature Paddle Raise",
+    title: "Story-Led Paddle Raise",
     metaTitle: "Paddle Raise and Fund-a-Need Strategy for Nonprofit Galas",
     metaDescription:
       "A story-led paddle raise from a Texas benefit auctioneer (BAS) and trained journalist: mission interviews, giving levels, pre-committed gifts, and an appeal that moves your room. First-year clients average 2X their previous paddle raise.",
     serviceType: "Paddle raise and fund-a-need strategy",
-    tagline: "Reported like a story. [Led like a campaign.]",
+    tagline: "Reported with a journalist’s ear. [Led with a campaign’s focus.]",
     lead: "I trained as a journalist, and I build every paddle raise the way a reporter builds a story. I interview the people closest to your mission, find the moment your guests will still be talking about on the drive home, and lead the room through it, level by level, until the last paddle comes down. For many of my partners, it becomes the most generous night in their history.",
     image: {
       src: "/images/events/fund-a-need-paddle-520.jpg",
       alt: "A gala guest raises paddle 520 overhead during a paddle raise while the guest beside her cheers",
       position: "object-center",
     },
-    statsTitle: "The paddle raise, [by the numbers.]",
+    statsTitle: "The paddle raise is where [generosity runs deepest.]",
+    statsIntro:
+      "A live auction can only sell what’s on the block. A paddle raise is limited only by how much your guests care, which is why it’s so often the biggest number of the night. At one recent gala, the paddle raise brought in three and a half times the live auction.",
     stats: [
       { value: "$700K+", label: "in paddle raise gifts, raised alongside ten nonprofit partners" },
       { value: "2X", label: "average paddle raise growth in a client’s first year, compared with the year before" },
