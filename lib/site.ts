@@ -125,10 +125,10 @@ export const services = [
       "Commanding the room with charisma, clarity, and confidence to raise the funds you need and make giving feel like fun.",
   },
   {
-    slug: "fund-a-need-coaching",
-    title: "Fund-a-Need Coaching",
+    slug: "paddle-raise",
+    title: "Story-Led Paddle Raise",
     blurb:
-      "Partnering with your team to craft a high-impact, emotionally resonant appeal that connects your audience to the mission.",
+      "Impact stories collected like a journalist and told like a storyteller, so your guests have a reason to give and a paddle raise they remember.",
   },
   {
     slug: "pre-event-strategy",

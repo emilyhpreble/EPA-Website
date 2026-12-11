@@ -65,6 +65,7 @@ export default async function ServicePage({ params }: Props) {
   const url = `${site.url}/services/${page.slug}`;
   const quote = reviewExcerpt(page.testimonial.author, page.testimonial.excerpt);
   const quoteText = quote.quote;
+  const voices = (page.voices ?? []).map((v) => reviewExcerpt(v.author, v.excerpt));
   const guides = page.guides.map(getResourceGuide).filter((g) => !!g);
   const others = servicePages.filter((p) => p.slug !== page.slug);
 
@@ -159,6 +160,39 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      {/* RESULT: one featured figure. The case on cream, the number on EPA
+          Green, echoing the home page results band. White figure on green is
+          large type only; the plum sentence on green passes at 5.1:1. */}
+      {page.stat && (
+        <section className="grid md:grid-cols-[1.15fr_0.85fr]" aria-labelledby="stats-heading">
+          <div className="bg-cream-light px-6 py-16 md:px-12 md:py-24 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
+            <h2 id="stats-heading" className="display-headline max-w-[16ch] text-4xl text-plum text-balance md:text-5xl lg:text-6xl">
+              <Rich text={page.statsTitle ?? "By the numbers"} />
+            </h2>
+            {page.statsIntro && (
+              <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-plum text-pretty">
+                <Rich text={page.statsIntro} />
+              </p>
+            )}
+            {page.statsNote && <p className="mt-8 text-sm text-muted">{page.statsNote}</p>}
+          </div>
+          <div className="flex flex-col justify-center bg-olive px-6 py-16 md:px-12 md:py-24">
+            <p className="display-headline display-headline-upright text-white" style={{ fontSize: "clamp(11rem, 24vw, 22rem)", lineHeight: 0.8 }}>
+              {(() => {
+                const [, num = page.stat.value, unit = ""] = page.stat.value.match(/^([$\d.,]+)(.*)$/) ?? [];
+                return (
+                  <>
+                    {num}
+                    {unit && <span className="text-[0.5em]">{unit}</span>}
+                  </>
+                );
+              })()}
+            </p>
+            <p className="mt-2 max-w-[30ch] text-lg leading-snug text-plum text-pretty">{page.stat.label}</p>
+          </div>
+        </section>
+      )}
+
       {/* PROMISE: the one dark moment */}
       <section className="pattern-flood text-cream">
         <div className="mx-auto max-w-4xl px-6 py-24 text-center md:px-12 md:py-32">
@@ -247,6 +281,22 @@ export default async function ServicePage({ params }: Props) {
               {quote.author}{quote.org ? `, ${quote.org}` : ""}
             </figcaption>
           </figure>
+          {voices.length > 0 && (
+            <div className="mx-auto max-w-6xl px-6 pb-20 md:px-12 md:pb-28">
+              <ul className="grid gap-x-16 gap-y-12 md:grid-cols-2">
+                {voices.map((v) => (
+                  <li key={v.author} className="border-t border-plum/30 pt-6">
+                    <figure>
+                      <blockquote className="text-lg leading-relaxed text-plum text-pretty">&ldquo;{v.quote}&rdquo;</blockquote>
+                      <figcaption className="mt-4 text-base font-semibold text-plum">
+                        {v.author}{v.org ? `, ${v.org}` : ""}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
