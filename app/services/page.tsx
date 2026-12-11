@@ -12,7 +12,7 @@ const FLAGSHIP = new Set<string>([...servicePages.map((p) => p.slug), "event-rep
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Live auctioneering, fund-a-need coaching, and pre-event strategy for nonprofit galas across Austin, Houston, San Antonio, and South Texas. Austin, TX-based, serving events nationwide.",
+    "Live auctioneering, story-led paddle raises, and pre-event strategy for nonprofit galas across Austin, Houston, San Antonio, and South Texas. Austin, TX-based, serving events nationwide.",
   alternates: { canonical: "/services" },
   openGraph: { url: "/services", title: "Services" },
 };
