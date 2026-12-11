@@ -62,6 +62,14 @@ export default function Faq() {
             ))}
           </div>
 
+          <p className="mt-10 text-lg text-plum">
+            Comparing auctioneers? Read{" "}
+            <Link href="/how-to-choose-a-benefit-auctioneer" className="font-semibold text-coral-text underline underline-offset-4">
+              how to choose a benefit auctioneer in Austin
+            </Link>
+            .
+          </p>
+
           <div className="mt-16 flex flex-col gap-4 sm:flex-row sm:items-center">
             <CalendlyButton variant="coral" />
             <Link

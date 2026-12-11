@@ -124,3 +124,85 @@ h1, h2, h3, h4 {
   background: #dd5037;
   color: #eae5d6;
 }
+
+/* The gas-pump number (components/RollingNumber.tsx). Each digit is a
+   window one line tall; the reel of digits behind it slides up. */
+.rolling-number {
+  display: inline-block;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.rolling-digit {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.rolling-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.rolling-cell {
+  display: block;
+  height: 1.1em;
+  text-align: center;
+}
+
+/* The results band (components/ResultsBand.tsx). Stacked on a phone, side
+   by side from tablet up. On a laptop or wider, the half the pointer rests
+   on slides open to 65% while its figure and sentence grow. The content
+   column is sized to fit the narrow (35%) state, so nothing is ever cut off
+   and the sentences never re-wrap. */
+.results-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5rem 2.5rem;
+  overflow: hidden;
+}
+.results-figure {
+  transform-origin: left bottom;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .results-band {
+    display: flex;
+    height: 36rem;
+  }
+  .results-panel {
+    flex: 1 1 0%;
+    min-width: 0;
+    padding: 5rem 3.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .results-panel {
+    transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .results-inner {
+    width: calc(35vw - 7rem);
+    max-width: 28rem;
+  }
+  .results-figure,
+  .results-copy {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .results-copy {
+    transform-origin: left top;
+  }
+  .results-panel[data-state="open"] { flex-grow: 1.857; }
+  .results-panel[data-state="open"] .results-figure { transform: scale(1.3); }
+  .results-panel[data-state="open"] .results-copy { transform: scale(1.25); font-weight: 700; }
+  .results-panel[data-state="shut"] .results-figure { transform: scale(0.6); }
+}
+@media (min-width: 1280px) {
+  .results-panel { padding: 6rem 5rem; }
+  .results-inner { width: calc(35vw - 10rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .results-panel,
+  .results-figure,
+  .results-copy { transition: none; }
+}
