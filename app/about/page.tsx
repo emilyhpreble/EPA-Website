@@ -134,7 +134,7 @@ export default function About() {
 
         {/* CONNECT CARD */}
         <section className="mx-auto max-w-6xl px-6 pb-20">
-          <div className="grid bg-cream gap-10 px-10 py-16 md:grid-cols-2 md:items-center md:px-20 md:py-20">
+          <div className="grid bg-cream gap-10 px-6 py-16 sm:px-10 md:grid-cols-2 md:items-center md:px-20 md:py-20">
             <div>
               <h2 className="display-headline text-4xl text-plum md:text-5xl">
                 <span className="not-italic">Let&apos;s </span>
@@ -148,7 +148,7 @@ export default function About() {
               <CalendlyButton variant="coral">Book a Free Strategy Call</CalendlyButton>
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center justify-center rounded-full bg-coral px-10 py-4 text-sm font-semibold uppercase tracking-normal text-cream hover:bg-coral-dark"
+                className="inline-flex items-center justify-center rounded-full border border-plum px-7 py-4 sm:px-10 text-center text-sm font-semibold uppercase tracking-wider text-plum transition-colors hover:bg-plum hover:text-cream"
               >
                 Connect with Me via Email
               </a>

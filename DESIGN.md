@@ -58,7 +58,8 @@ An editorial studio: the look of a well-designed magazine about philanthropy. So
 - **Louize Display** for headlines only, italic by default (`.display-headline`), upright via `.display-headline-upright`. Never small, never faux bold. Never substitute another serif.
 - **Albert Sans** (300 body, up to 600) for everything else. Body text 16px or larger.
 - `text-wrap: balance` on headings and `pretty` on paragraphs. No headline leaves one word alone on its last line.
-- Sentence case. No eyebrows, kickers, or tracked small caps above titles.
+- Sentence case for headings, labels, and body. No eyebrows, kickers, or tracked small caps above titles.
+- **Buttons are ALL CAPS and one size**, every one: 14px Albert Sans semibold, tracking 0.05em. That covers pills, tool buttons, toggles, and the strategy-call buttons. Buttons printed inside guide pages use 10.5pt (14px on screen). Underlined text links stay in sentence case.
 
 ## Layout
 
@@ -72,7 +73,7 @@ Square and flat. Pill buttons are the one rounded form.
 
 - **Pattern flood** (`.pattern-flood`): solid plum with `/images/pattern-purple.png` as one cover-sized placement.
 - **Wordmark:** "Emily Preble" upright, "*Auctions*" italic, in Louize.
-- **Primary button:** solid coral pill, cream text.
+- **Primary button:** solid coral-button `#D74025` pill, white text, ALL CAPS, 14px (4.5:1). Brand coral with cream text fails at 14px (3.2:1); `#D74025` is the brightest orange that passes with white. Hover darkens slightly. A second button beside it is a plum outline pill.
 
 ## Do's and Don'ts
 
@@ -82,4 +83,3 @@ Square and flat. Pill buttons are the one rounded form.
 - Don't use gradients, glassmorphism, neon, or startup styling.
 - Don't use stock photos.
 - Don't add credential lines, contact footers, or footer dividers.
-- Known drift: several buttons use `uppercase tracking-wide`, which breaks the no-tracked-caps rule.

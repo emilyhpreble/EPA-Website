@@ -38,7 +38,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading || !pw}
-        className="mt-8 w-full rounded-full bg-plum px-8 py-4 text-sm font-semibold text-cream hover:bg-coral disabled:opacity-50"
+        className="mt-8 w-full rounded-full bg-plum px-8 py-4 text-sm font-semibold uppercase tracking-wider text-cream hover:bg-coral disabled:opacity-50"
       >
         Open the dashboard
       </button>

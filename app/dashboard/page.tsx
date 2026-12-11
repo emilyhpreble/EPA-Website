@@ -112,7 +112,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <Link
               key={n}
               href={`/dashboard?range=${n}`}
-              className={`rounded-full px-4 py-2 text-sm font-semibold ${
+              className={`rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-wider ${
                 n === range ? "bg-plum text-cream" : "bg-cream text-plum hover:bg-cream-light"
               }`}
             >

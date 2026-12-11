@@ -167,14 +167,15 @@ export default function EventReports() {
         <p className="text-base text-muted">
           A sample from a fictional event. Your report goes to your development team only.
         </p>
+        <p className="mt-8 text-lg text-plum">Want to see a full sample report?</p>
         <a
           href={site.strategyCall}
           target="_blank"
           rel="noopener"
           data-track="event-report-call"
-          className="mt-8 inline-block bg-coral px-8 py-5 text-lg font-semibold text-cream transition-colors hover:bg-coral-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
+          className="mt-4 inline-flex items-center justify-center rounded-full text-center bg-coral-button px-7 py-4 sm:px-10 text-sm font-semibold uppercase tracking-wider text-white transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum"
         >
-          Want to see a full sample report? Book a discovery call.
+          Book a discovery call
         </a>
       </section>
     </div>

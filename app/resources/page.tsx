@@ -29,10 +29,10 @@ export default function Resources() {
       <section className="pattern-flood py-24 text-cream">
         <div className="mx-auto max-w-6xl px-10 md:px-12">
           <h1 className="display-headline display-headline-upright text-6xl md:text-7xl">
-            Resource Guides
+            Resource guides
           </h1>
           <p className="display-headline mt-6 text-2xl text-coral italic md:text-3xl">
-            For Fundraising Teams
+            for fundraising teams
           </p>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-cream/85">
             Practical guides for nonprofit teams running benefit auctions and fundraising
@@ -51,12 +51,10 @@ export default function Resources() {
                 href={`/resources/${g.slug}`}
                 className="block border border-plum/15 bg-white p-8 transition hover:border-coral"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-coral-dark">
-                  {g.subtitle}
-                </p>
-                <h2 className="display-headline mt-2 text-2xl text-plum italic">{g.title}</h2>
+                <h2 className="display-headline text-2xl text-plum italic">{g.title}</h2>
+                <p className="mt-1 text-sm text-plum/70">{g.subtitle}</p>
                 <p className="mt-4 text-sm leading-relaxed text-plum/80">{g.blurb}</p>
-                <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-coral-dark">
+                <p className="mt-6 text-base font-semibold text-coral-dark">
                   {g.cta} →
                 </p>
               </Link>
