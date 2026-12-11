@@ -6,7 +6,7 @@
 import type { Faq } from "./faq";
 
 export type ServicePage = {
-  slug: "live-auctioneering" | "fund-a-need-coaching" | "pre-event-strategy";
+  slug: "live-auctioneering" | "paddle-raise" | "pre-event-strategy";
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -20,6 +20,13 @@ export type ServicePage = {
   included: string[];
   guides: string[]; // slugs from lib/resourceGuides.ts
   testimonial: { author: string; excerpt: string }; // verbatim, from lib/reviews.ts
+  // Optional: a row of headline figures right under the hero. Every figure
+  // must trace to an EPA Event Report (see statsNote).
+  statsTitle?: string;
+  stats?: { value: string; label: string }[];
+  statsNote?: string;
+  // Optional: more verbatim review excerpts shown under the featured quote.
+  voices?: { author: string; excerpt: string }[];
   faqs: Faq[];
 };
 
@@ -93,60 +100,102 @@ export const servicePages: ServicePage[] = [
     ],
   },
   {
-    slug: "fund-a-need-coaching",
-    title: "Fund-a-Need Coaching",
-    metaTitle: "Fund-a-Need and Paddle Raise Coaching for Nonprofit Galas",
+    slug: "paddle-raise",
+    title: "Signature Paddle Raise",
+    metaTitle: "Paddle Raise and Fund-a-Need Strategy for Nonprofit Galas",
     metaDescription:
-      "Fund-a-need and paddle raise coaching from a Texas benefit auctioneer (BAS): the story, the giving levels, pre-committed gifts, and an appeal that moves your room to give.",
-    serviceType: "Fund-a-need and paddle raise coaching",
-    tagline: "The moment your mission [takes the stage].",
-    lead: "The paddle raise is the biggest moment of the night. Guests give straight to our mission, with nothing to carry home but the knowledge that they made a difference. I partner with your team to plan it, write it, and lead it, so that our shining moment lands with the weight it deserves.",
+      "A story-led paddle raise from a Texas benefit auctioneer (BAS) and trained journalist: mission interviews, giving levels, pre-committed gifts, and an appeal that moves your room. First-year clients average 2X their previous paddle raise.",
+    serviceType: "Paddle raise and fund-a-need strategy",
+    tagline: "Reported like a story. [Led like a campaign.]",
+    lead: "I trained as a journalist, and I build every paddle raise the way a reporter builds a story. I interview the people closest to your mission, find the moment your guests will still be talking about on the drive home, and lead the room through it, level by level, until the last paddle comes down. For many of my partners, it becomes the most generous night in their history.",
     image: {
       src: "/images/events/fund-a-need-paddle-520.jpg",
-      alt: "A gala guest raises paddle 520 overhead during a Fund-a-Need giving moment while the guest beside her cheers",
+      alt: "A gala guest raises paddle 520 overhead during a paddle raise while the guest beside her cheers",
       position: "object-center",
     },
+    statsTitle: "The paddle raise, [by the numbers.]",
+    stats: [
+      { value: "$700K+", label: "in paddle raise gifts, raised alongside ten nonprofit partners" },
+      { value: "2X", label: "average paddle raise growth in a client’s first year, compared with the year before" },
+      { value: "9X", label: "what one orchestra’s room gave, compared with its previous stage appeal" },
+      { value: "116", label: "gifts called from the stage in a single paddle raise" },
+    ],
+    statsNote: "Figures come from EPA Event Reports. Paddle raise totals include matching gifts.",
     promise: {
-      headline: "People give to [people]. A well-told story [introduces] those people.",
-      body: "Before I say a word, I listen. I talk with the people closest to your work, find the story that makes an audience tune in, and build the appeal around it. Then we pair that story with a giving plan that starts strong and keeps paddles rising until the final level.",
+      headline: "Every mission has a story worth funding. [I go find it.]",
+      body: "Journalism taught me that the best story is rarely the one in the annual report. It’s the detail a teacher mentions on the way out of the interview, or the one sentence from a family that changes the temperature of a room. I go looking for that detail. Then we build your giving levels around it, line up the first gifts before the doors open, and I lead your guests from the top level to the last paddle with warmth, humor, and urgency. Your guests won’t feel pressured. They’ll feel invited into something worth funding.",
     },
     stepsTitle: "How we build your paddle raise",
     steps: [
       {
-        title: "Find the story",
-        body: "We start with mission moment interviews. I ask the questions that surface the stories your guests will still be talking about on the drive home. These stories aren't boilerplate website copy, they're real, current, and human.",
+        title: "Report the story",
+        body: "I interview the people closest to your work the way a journalist would: open questions, careful listening, and follow-ups that go past the talking points. We come away with a true, current story your guests have never heard, and the details that make them lean in.",
       },
       {
         title: "Build the giving plan",
-        body: "Together we set giving levels that fit your goal and your guests, from the top gift down to a level everyone can join. We line up pre-committed gifts to anchor momentum.",
+        body: "We set giving levels that fit your goal and your room, from a top gift that sets the pace down to a level every guest can join. Each level gets its own impact line, because a specific “$500 covers…” moves a room more than any adjective.",
+      },
+      {
+        title: "Secure the first paddles",
+        body: "We line up pre-committed gifts and matches before the night, so the opening paddles set the tone and the room feels momentum from the very first level. At one gala, a single match on one level drew 16 gifts on its own.",
       },
       {
         title: "Lead the moment",
-        body: "On the night, I deliver the appeal with warmth and intensity, introduce each level with clarity, and thank donors by name as the total climbs.",
+        body: "On the night, I tell the story, call each level with clarity, and celebrate donors as the total climbs. My ringmen and clerk catch and record every paddle, so no gift goes unthanked.",
       },
       {
-        title: "Say thank you well",
-        body: "Gratitude is where next year's gift is born. After the event, your team leaves with a plan to thank every donor efficiently and personally.",
+        title: "Report the results",
+        body: "Within two weeks, you receive an Event Report: every gift by level and paddle, where the giving sat in the room, who to thank first, and the moves that grow next year’s paddle raise.",
       },
     ],
     included: [
-      "Mission moment interview and story development",
-      "Giving levels built around your goal and your guests",
-      "Pre-committed giving strategy and tracker",
-      "The appeal, led from the stage",
+      "Journalist-style mission moment interviews",
+      "Your paddle raise story and script, written by me",
+      "Giving levels with an impact line for each",
+      "Pre-committed gift and match strategy, with a tracker",
+      "The paddle raise, led from the stage",
+      "An Event Report with every gift and a thank-you list",
       "A gratitude plan for the days after your event",
     ],
     guides: ["leading-the-charge", "gratitude-plan"],
     testimonial: {
-      author: "Dan Siefken",
+      author: "Michelle Luu-George",
       excerpt:
-        "When she asked the room to give, people already felt comfortable with her and trusted her. … She led our Paddles Up appeal with real heart, linking each ask back to the families and kids we serve in Roatán, Honduras.",
+        "Her work during the paddle raise was especially meaningful. She had taken the initiative to connect with teachers and parents ahead of time, weaving their stories into the moment. It was heartfelt, moving, and incredibly effective … you could feel the shift in the room as more and more guests were inspired to participate.",
     },
+    voices: [
+      {
+        author: "Dan Siefken",
+        excerpt:
+          "She led our Paddles Up appeal with real heart, linking each ask back to the families and kids we serve in Roatán, Honduras. … With Emily's help, this was the most money we have ever raised at our gala.",
+      },
+      {
+        author: "Mel Safi",
+        excerpt:
+          "She turned our paddle raise into a heartfelt community moment that blew our goals out of the water, helping us raise well beyond our optimistic goals.",
+      },
+      {
+        author: "Laura Queen",
+        excerpt:
+          "In all our years of hosting fundraising events, we’ve never had an auctioneer take the time to truly invest in our mission, understand our donors, and embrace the heart of what we do as a nonprofit.",
+      },
+      {
+        author: "Brenda Hull",
+        excerpt:
+          "She took the time to truly listen to our story and understand who we are and why we were hosting our event. That care and attention made all the difference.",
+      },
+    ],
     faqs: [
       {
         question: "Is a fund-a-need the same as a paddle raise?",
         answer: [
           "Yes. A fund-a-need, a paddle raise, and a mission moment all describe the same thing: a direct appeal where guests give at set dollar levels and receive nothing in return except the joy of funding your mission.",
+        ],
+      },
+      {
+        question: "What makes your paddle raise different?",
+        answer: [
+          "Most appeals are built from the annual report. Mine are reported. I interview the people closest to your work, find the story your guests haven’t heard, and build every giving level around it. Then I lead it with the pacing and energy of a live auction, and I measure it afterward, gift by gift, so next year starts smarter.",
         ],
       },
       {
@@ -156,9 +205,15 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        question: "How early should we start planning the appeal?",
+        question: "Will our guests feel pressured?",
         answer: [
-          "As early as you can! The story and the pre-committed gifts both take time to gather, and both are worth every minute of time you give them.",
+          "No. Pressure makes a room defensive. I give guests a reason to give, a clear way to do it, and a celebration every time a paddle goes up. Generosity grows from connection, not obligation.",
+        ],
+      },
+      {
+        question: "How early should we start planning the paddle raise?",
+        answer: [
+          "As early as you can! About four months out is ideal. The story and the pre-committed gifts both take time to gather, and both are worth every minute you give them.",
         ],
       },
     ],
