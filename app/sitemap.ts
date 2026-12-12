@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/texas-service-areas", priority: 0.8, changeFrequency: "yearly" },
     { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
     { path: "/reviews", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/how-to-choose-a-benefit-auctioneer", priority: 0.8, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
     { path: "/resources", priority: 0.8, changeFrequency: "monthly" },
     { path: "/accessibility", priority: 0.2, changeFrequency: "yearly" },
