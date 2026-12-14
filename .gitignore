@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Impeccable per-developer files
+.impeccable/config.local.json
+.impeccable/cache/
+.claude/settings.local.json
+.impeccable/hook.cache.json
