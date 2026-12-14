@@ -52,6 +52,7 @@
   --epa-orange: #DD5037;
   --epa-orange-text: #B7361F;  /* coral-text: small coral words on light grounds */
   --epa-green: #9A9243;
+  --epa-olive-text: #6B652B; /* olive for type on light grounds (4.7:1 on cream) */
   --epa-cream: #F1EDE1;
   --epa-white: #FFFFFF;
   --epa-purple-soft: #4a2038;
@@ -234,13 +235,13 @@ h3.minor-title {
   orphans: 2;
   widows: 2;
 }
-.pull-quote.pq-green { color: #7C7530; }  /* olive-text: brand olive is too light for type on cream */
+.pull-quote.pq-green { color: var(--epa-olive-text); }  /* olive-text: brand olive is too light for type on cream */
 .pull-quote.pq-cream { color: var(--epa-cream); }
 /* Closing-page treatment: no rule, larger. */
 .pull-quote.pq-bare { border-left: none; padding-left: 0; font-size: 22pt; margin-top: 0.5in; }
 
 h2.subsection-title.tier-orange { color: var(--epa-orange); }
-h2.subsection-title.tier-green  { color: var(--epa-green); }
+h2.subsection-title.tier-green  { color: var(--epa-olive-text); }
 h2.subsection-title .tier-meta {
   font-family: var(--sans);
   font-style: normal;
@@ -279,7 +280,7 @@ h2.subsection-title .tier-meta {
   font-size: 7.8pt;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.07in;
 }
 .callout ul { margin: 0; padding-left: 0.16in; }
@@ -309,7 +310,7 @@ h2.subsection-title .tier-meta {
   font-size: 8pt;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   padding-top: 0.02in;
 }
 .callout .example-value {
@@ -553,7 +554,7 @@ body.is-editing .checklist li:hover::before { background: none; }
   font-size: 8.4pt;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.06in;
 }
 .script-line {
@@ -661,6 +662,12 @@ body.is-editing .checklist li:hover::before { background: none; }
 .email-copy:focus-visible { outline: 2px solid var(--epa-purple); outline-offset: 2px; }
 @media print { .email-copy { display: none !important; } .email-head { padding-right: 0.16in; } }
 .is-editing .email-copy { display: none; }
+/* Template card headers: deep plum type on the coral and olive bands, so
+   subject lines pass contrast (4.6:1 on coral, 5.8:1 on olive). */
+.email-head, .email-head .subj, .confirm-label { color: #220D19; }
+.email-copy { color: #220D19; background: rgba(245, 242, 231, 0.88); border-color: transparent; }
+.email-copy:hover { background: #F5F2E7; }
+.email-copy.is-copied { color: var(--epa-cream); }
 
 /* ---------- FOOTNOTES / SOURCES ---------- */
 .epa-doc sup { font-size: 0.68em; line-height: 0; vertical-align: super; }
@@ -678,7 +685,7 @@ body.is-editing .checklist li:hover::before { background: none; }
   font-size: 8pt;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.1in;
 }
 .sources-list ol { list-style: none; margin: 0; padding: 0; }
@@ -727,7 +734,7 @@ table.tracker td { border: 1px solid rgba(50,20,38,0.18); height: 0.3in; }
   font-size: 7.8pt;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.07in;
 }
 
@@ -855,6 +862,12 @@ body {
   transform: translateX(0);
 }
 .jump:focus-visible { outline: 2px solid var(--epa-orange); outline-offset: 2px; }
+/* On screen, cross-links must read as links: a coral-text underline and a
+   visible arrow. Print keeps them as plain type. */
+@media screen {
+  .jump { border-bottom-color: rgba(183, 54, 31, 0.55); }
+  .jump .jump-mark { opacity: 0.75; transform: none; }
+}
 
 /* The landing flash: a brief wash so the reader sees where they were
    taken. Fades on its own; never persists. */
@@ -1226,7 +1239,7 @@ button.app-title:hover { border-bottom-color: rgba(241, 237, 225, 0.6); }
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin: 0.18rem 0 0.3rem;
 }
 .lib-blurb { display: block; font-size: 12px; line-height: 1.5; opacity: 0.8; }
