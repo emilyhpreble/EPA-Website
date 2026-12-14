@@ -38,7 +38,7 @@ export default function About() {
         credentialCategory: "Professional certification",
         recognizedBy: {
           "@type": "Organization",
-          name: "National Auctioneers Association",
+          name: "National Auction Association",
           url: "https://www.auctioneers.org",
         },
       },
@@ -50,7 +50,7 @@ export default function About() {
         recognizedBy: { "@type": "GovernmentOrganization", name: l.issuer, url: l.issuerUrl },
       })),
     ],
-    memberOf: { "@type": "Organization", name: "National Auctioneers Association", url: "https://www.auctioneers.org" },
+    memberOf: { "@type": "Organization", name: "National Auction Association", url: "https://www.auctioneers.org" },
     knowsAbout: [
       "Benefit auctions",
       "Charity auctioneering",
