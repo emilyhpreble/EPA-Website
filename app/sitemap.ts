@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { resourceGuides } from "@/lib/resourceGuides";
 import { servicePages } from "@/lib/servicePages";
+import { cityPages } from "@/lib/cityPages";
 
 // One sitemap for www.emilyprebleauctions.com: every public page plus the
 // Resource Library previews. The gated full guides and the access-code page
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/event-reports", priority: 0.8, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "yearly" },
     { path: "/texas-service-areas", priority: 0.8, changeFrequency: "yearly" },
+    ...cityPages.map((c) => ({ path: `/texas-service-areas/${c.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
     { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
     { path: "/reviews", priority: 0.8, changeFrequency: "monthly" },
     { path: "/how-to-choose-a-benefit-auctioneer", priority: 0.8, changeFrequency: "yearly" },

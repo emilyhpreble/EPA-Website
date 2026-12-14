@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { HoneybookForm } from "@/components/HoneybookForm";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { JsonLd } from "@/components/JsonLd";
@@ -9,13 +10,12 @@ import { servicePages } from "@/lib/servicePages";
 
 const FLAGSHIP = new Set<string>([...servicePages.map((p) => p.slug), "event-reports"]);
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
+  title: "Benefit Auctioneer Services for Galas",
   description:
-    "Live auctioneering, story-led paddle raises, and pre-event strategy for nonprofit galas across Austin, Houston, San Antonio, and South Texas. Austin, TX-based, serving events nationwide.",
-  alternates: { canonical: "/services" },
-  openGraph: { url: "/services", title: "Services" },
-};
+    "Live auctioneering, story-led paddle raises, and pre-event strategy for nonprofit galas in Austin, Houston, San Antonio, Dallas, and beyond.",
+});
 
 export default async function Services() {
 

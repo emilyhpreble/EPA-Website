@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cityPages } from "@/lib/cityPages";
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -47,6 +48,14 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-plum">
               <li>
                 <Link href="/texas-service-areas" className="hover:text-coral">Service Areas</Link>
+                <span className="mt-1 block">
+                  {cityPages.map((c, i) => (
+                    <span key={c.slug}>
+                      <Link href={`/texas-service-areas/${c.slug}`} className="hover:text-coral">{c.city}</Link>
+                      {i < cityPages.length - 1 ? " · " : ""}
+                    </span>
+                  ))}
+                </span>
               </li>
               <li>
                 <Link href="/accessibility" className="hover:text-coral">Accessibility Statement</Link>

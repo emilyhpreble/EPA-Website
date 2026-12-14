@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Albert_Sans } from "next/font/google";
 import localFont from "next/font/local";
@@ -54,11 +55,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: homeTitle,
     description: homeDescription,
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: homeTitle,
     description: homeDescription,
+    images: [shareImage.url],
   },
   // Carried over from the Wix site's <head>. Search Console and Bing
   // Webmaster Tools verify ownership with these tags; dropping them at

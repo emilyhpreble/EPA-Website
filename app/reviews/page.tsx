@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import { reviews } from "@/lib/reviews";
@@ -8,12 +9,12 @@ import { site } from "@/lib/site";
 // Google widget on the home page loads with JavaScript, which AI crawlers
 // (GPTBot, ClaudeBot, PerplexityBot) don't run, so to them it is blank.
 // This page is what they read when they check what clients say.
-export const metadata: Metadata = {
-  title: "Client Reviews",
-  description: `${reviews.length} five-star Google reviews of Emily Preble, benefit auctioneer in Austin, TX, from nonprofits, schools, and foundations she has partnered with on galas, live auctions, and fund-a-need appeals.`,
-  alternates: { canonical: "/reviews" },
-  openGraph: { url: "/reviews", title: "Client Reviews" },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/reviews",
+  title: "Benefit Auctioneer Reviews",
+  description:
+    `${reviews.length} five-star Google reviews of Emily Preble, Austin benefit auctioneer, from nonprofits, schools, and foundations across Texas and beyond.`,
+});
 
 export default function Reviews() {
   const reviewSchemas = reviews.map((r) => ({

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,12 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = getResourceGuide(slug);
   if (!guide) return {};
-  return {
-    title: guide.title,
-    description: guide.blurb,
-    alternates: { canonical: `${site.url}/resources/${guide.slug}` },
-    openGraph: { url: `${site.url}/resources/${guide.slug}`, title: guide.title },
-  };
+  return pageMetadata({ path: `/resources/${guide.slug}`, title: guide.title, description: guide.blurb });
 }
 
 export default async function GuidePreview({
