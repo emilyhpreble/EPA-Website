@@ -151,7 +151,6 @@ export const cityPages: CityPage[] = [
       "She Is Society",
       "Animal Defense League of Texas",
       "Buckner Fanning School at Mission Springs",
-      "Amplified Minds",
     ],
     section: {
       title: "Your first paddle raise starts here",
@@ -189,7 +188,7 @@ export const cityPages: CityPage[] = [
       "I bring all three to North Texas nonprofits across Dallas, Fort Worth, and the communities in between, along with months of planning support before event night.",
     ],
     clientsTitle: "North Texas nonprofits I've partnered with",
-    clients: ["Top Achievers Foundation"],
+    clients: ["Top Achievers Foundation", "Amplified Minds"],
     section: {
       title: "How we work together",
       body: [
