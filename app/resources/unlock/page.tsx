@@ -1,8 +1,10 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getResourceGuide } from "@/lib/resourceGuides";
+import { strategyCallUrl } from "@/lib/site";
 
 // Only ever send people back into the library, never to an outside URL.
 function safeNext(raw: string | null): string {
@@ -48,7 +50,7 @@ function LeadForm() {
   async function submitLead(e: React.FormEvent) {
     e.preventDefault();
     if (!complete) {
-      setError("Please fill in all four fields so I can open your guide.");
+      setError("Please fill in all four fields so I can follow up.");
       return;
     }
     setLoading(true);
@@ -59,11 +61,9 @@ function LeadForm() {
       body: JSON.stringify({ ...form, next }),
     }).catch(() => null);
     if (res?.ok) {
-      // A beat of confirmation so the jump to the guide doesn't feel like a glitch.
+      // A request no longer unlocks anything. Emily follows up personally.
       setSuccess(true);
-      setTimeout(() => {
-        window.location.href = next;
-      }, 1200);
+      setLoading(false);
       return;
     }
     const data = await res?.json().catch(() => null);
@@ -84,7 +84,8 @@ function LeadForm() {
       window.location.href = next;
       return;
     }
-    setError("That code didn't work. Check it and try again.");
+    const data = await res?.json().catch(() => null);
+    setError(data?.error || "That code didn't work. Check it and try again.");
     setLoading(false);
   }
 
@@ -92,24 +93,47 @@ function LeadForm() {
     <section className="bg-plum py-24 text-cream">
       <div className="mx-auto max-w-md px-10">
         <div className="text-center">
-          <h1 className="display-headline text-4xl italic">Unlock the full library</h1>
-          <p className="mt-4 text-base leading-relaxed text-cream/85">
-            {guideTitle ? (
+          <h1 className="display-headline text-4xl italic">
+            {showCode && !success ? "Welcome back" : "The client library"}
+          </h1>
+          {!success && <p className="mt-4 text-base leading-relaxed text-cream/85">
+            {showCode ? (
+              <>Enter the access code I shared with you and every guide and tool opens.</>
+            ) : guideTitle ? (
               <>
-                Tell me a little about your gala and <span className="font-semibold">{guideTitle}</span> opens
-                right away, along with every other guide and tool in the library.
+                <span className="font-semibold">{guideTitle}</span>{" "}and every other guide and tool in this
+                library are reserved for the teams I partner with. Tell me about your gala and I&apos;ll reach
+                out to set up a call.
               </>
             ) : (
-              <>Tell me a little about your gala and every guide and tool in the library opens right away.</>
+              <>
+                Every guide and tool in this library is reserved for the teams I partner with. Tell me about
+                your gala and I&apos;ll reach out to set up a call.
+              </>
             )}
-          </p>
+          </p>}
         </div>
 
         {success ? (
-          <div className="mt-12 text-center" role="status" aria-live="polite">
-            <p className="display-headline text-3xl italic text-cream">You&apos;re in!</p>
-            <p className="mt-3 text-base text-cream/85">
-              Opening {guideTitle ? <span className="font-semibold">{guideTitle}</span> : "the library"} now…
+          <div className="mt-10 text-center" role="status" aria-live="polite">
+            <p className="display-headline text-3xl italic text-cream">Request received.</p>
+            <p className="mt-3 text-base leading-relaxed text-cream/85">
+              Thank you{form.name ? `, ${form.name.split(" ")[0]}` : ""}. I&apos;ll be in touch by email to find a
+              time to talk about {form.organization || "your gala"}. Would you rather skip the back and forth?
+              Grab fifteen minutes on my calendar now.
+            </p>
+            <a
+              href={strategyCallUrl("library-request", "request-confirmation")}
+              target="_blank"
+              rel="noopener"
+              className="btn-primary mt-8 w-full"
+            >
+              Book a call
+            </a>
+            <p className="mt-6 text-xs text-cream/75">
+              <Link href="/resources" className="underline hover:text-coral">
+                Back to the resource previews
+              </Link>
             </p>
           </div>
         ) : !showCode ? (
@@ -181,14 +205,14 @@ function LeadForm() {
               disabled={loading}
               className="btn-primary mt-2 w-full"
             >
-              {loading ? "Opening…" : "Unlock the library"}
+              {loading ? "Sending…" : "Request access"}
             </button>
             <p className="text-center text-xs italic leading-relaxed text-cream/75">
               Your details remain confidential.
             </p>
             <p className="text-center text-xs text-cream/75">
               <button type="button" onClick={() => { setShowCode(true); setError(""); }} className="underline hover:text-coral">
-                Have an access code?
+                Already a client? Enter your access code
               </button>
             </p>
           </form>
@@ -213,7 +237,7 @@ function LeadForm() {
             </button>
             <p className="mt-6 text-xs text-cream/75">
               <button type="button" onClick={() => { setShowCode(false); setError(""); }} className="underline hover:text-coral">
-                Back to the quick form
+                Request a code instead
               </button>
             </p>
           </form>

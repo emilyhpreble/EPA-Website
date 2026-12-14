@@ -3,10 +3,11 @@ import { getResourceGuide } from "@/lib/resourceGuides";
 import { bump, K } from "@/lib/analytics/record";
 import { DASH_COOKIE, isOwner } from "@/lib/analytics/auth";
 
-// Resource Library lead form. Visitors trade name, organization, gala date
-// and email for immediate access to every guide (same 90-day cookie the old
-// access code set). The cookie is set first and the lead email goes out in
-// `after()`, so a slow or broken email provider never blocks the guide.
+// Resource Library access requests. The full guides are for EPA clients, so
+// this form no longer unlocks anything: it emails Emily the visitor's name,
+// organization, gala date and email, and she follows up with a call and, if
+// it fits, the access code (see lib/libraryAccess.ts). The email goes out in
+// `after()`, so a slow email provider never slows the response.
 //
 // Delivery: Resend's HTTP API (no SDK needed). Env vars, set in Vercel:
 //   RESEND_API_KEY   required for email delivery
@@ -17,8 +18,6 @@ import { DASH_COOKIE, isOwner } from "@/lib/analytics/auth";
 // Every lead is also written to the Vercel function log as a safety net, so
 // nothing is lost even before the env vars are set.
 
-const COOKIE_NAME = "epa_resources_unlocked";
-const MAX_AGE = 60 * 60 * 24 * 90; // 90 days
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Best-effort rate limit. Serverless instances don't share memory, so this
@@ -73,11 +72,11 @@ async function sendLeadEmail(lead: Lead) {
     ["Organization", lead.organization],
     ["Gala date", lead.galaDate],
     ["Email", lead.email],
-    ["Unlocked", lead.guide],
+    ["Asked about", lead.guide],
     ["Submitted", lead.submittedAt],
   ];
   const html =
-    `<p style="font-family:Arial,sans-serif;color:#321426">New Resource Library lead. Reply to this email to write back to them directly.</p>` +
+    `<p style="font-family:Arial,sans-serif;color:#321426">New request for a Resource Library access code. Reply to this email to write back to them directly.</p>` +
     `<table style="font-family:Arial,sans-serif;color:#321426;border-collapse:collapse">` +
     rows
       .map(
@@ -95,7 +94,7 @@ async function sendLeadEmail(lead: Lead) {
       from,
       to: [to],
       reply_to: lead.email,
-      subject: `${lead.maybeBot ? "[Possible spam] " : ""}Library lead: ${lead.organization} (${lead.galaDate})`,
+      subject: `${lead.maybeBot ? "[Possible spam] " : ""}Library code request: ${lead.organization} (${lead.galaDate})`,
       html,
       text,
     }),
@@ -110,8 +109,8 @@ export async function POST(req: NextRequest) {
 
   // Honeypot: a hidden field people never see. Browser autofill can still
   // fill a hidden field (Safari filled the old "website" one and silently
-  // dropped a real lead), so a filled honeypot never blocks anyone. The lead
-  // still unlocks and still emails, just flagged for a second look.
+  // dropped a real lead), so a filled honeypot never blocks anyone. The
+  // request still emails, just flagged for a second look.
   const maybeBot = Boolean(clean(body.hpExtra));
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -143,13 +142,5 @@ export async function POST(req: NextRequest) {
     ),
   );
 
-  const res = NextResponse.json({ ok: true });
-  res.cookies.set(COOKIE_NAME, "1", {
-    httpOnly: true,
-    secure: true,
-    sameSite: "lax",
-    maxAge: MAX_AGE,
-    path: "/",
-  });
-  return res;
+  return NextResponse.json({ ok: true });
 }
