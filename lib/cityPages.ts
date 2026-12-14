@@ -150,6 +150,8 @@ export const cityPages: CityPage[] = [
       "Orchestra San Antonio",
       "She Is Society",
       "Animal Defense League of Texas",
+      "Buckner Fanning School at Mission Springs",
+      "Amplified Minds",
     ],
     section: {
       title: "Your first paddle raise starts here",
