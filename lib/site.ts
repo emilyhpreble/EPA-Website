@@ -25,6 +25,24 @@ export const site = {
     instagram: "https://www.instagram.com/emilyprebleauctions/",
     linkedin: "https://www.linkedin.com/in/emilypreble",
   },
+  // Third-party profiles that describe the same business. They go in the
+  // structured data's sameAs so search engines and AI assistants can tie
+  // the reviews and listings there back to this site and to Emily.
+  profiles: {
+    googleBusiness: "https://maps.google.com/?cid=1800719892612438989",
+    naa: "https://www.auctioneers.org/agents/emily-preble/",
+    theBash: "https://www.thebash.com/auctioneer/emily-preble-auctions",
+  },
+  // LIFETIME RAISED TRACKER. The whole-event total (every revenue line, not
+  // only the stage) of every event Emily has partnered on. After each event
+  // closes, add its full total to lifetimeRaised. The home page shows this
+  // figure; public/llms.txt is a plain file, so update the number there by
+  // hand at the same time.
+  // Never add a founding year or "first year in business" wording beside it.
+  results: {
+    lifetimeRaised: 3_000_000,
+    firstYearMultiple: "2X",
+  },
   calendly: "https://calendly.com/emilyprebleauctions",
   // The free strategy call prospects book from the site: the 15-minute
   // "Quick Connect" event on Emily's Calendly, which syncs into HoneyBook.
@@ -44,6 +62,25 @@ export const site = {
     { href: "/contact", label: "Contact" },
   ],
 } as const;
+
+// "$3 million+", "$3.4 million+": rounds down to the nearest $100,000 so the
+// site never claims more than the tracker holds.
+// The tracker figure shown on the home page: rounded down to the nearest
+// $100,000 so the site never claims more than the tally.
+export function lifetimeRaisedFloor(amount: number = site.results.lifetimeRaised) {
+  return Math.floor(amount / 100_000) * 100_000;
+}
+
+export function lifetimeRaisedLabel(amount: number = site.results.lifetimeRaised) {
+  const millions = Math.floor(amount / 100_000) / 10;
+  return `$${Number.isInteger(millions) ? millions.toFixed(0) : millions.toFixed(1)} million+`;
+}
+
+// The two headline claims, worded once so every page says the same thing.
+export const resultsClaims = {
+  lifetime: `Emily Preble has helped raise more than ${lifetimeRaisedLabel().replace("+", "")} for nonprofits across the United States and abroad.`,
+  firstYear: `On average, Emily's first-year clients raise ${site.results.firstYearMultiple} more than the previous year in live auction and/or paddle raise revenue.`,
+};
 
 // Strategy call link tagged so Calendly (and HoneyBook) show which page and
 // which button a booking came from.
@@ -88,10 +125,10 @@ export const services = [
       "Commanding the room with charisma, clarity, and confidence to raise the funds you need and make giving feel like fun.",
   },
   {
-    slug: "fund-a-need-coaching",
-    title: "Fund-a-Need Coaching",
+    slug: "paddle-raise",
+    title: "Story-Led Paddle Raise",
     blurb:
-      "Partnering with your team to craft a high-impact, emotionally resonant appeal that connects your audience to the mission.",
+      "Impact stories collected like a journalist and told like a storyteller, so your guests have a reason to give and a paddle raise they remember.",
   },
   {
     slug: "pre-event-strategy",
@@ -104,6 +141,13 @@ export const services = [
     title: "Event Reports",
     blurb:
       "Every bid, underbid, and table from your night, turned into a clear report within two weeks, so you know who to thank first and how to raise more next year.",
+  },
+  {
+    slug: "guides-takeaways",
+    title: "Guides & Strategic Takeaways",
+    href: "/resources",
+    blurb:
+      "Providing your team with tools that go the distance: donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more. Each one makes next year's event easier than the last.",
   },
   {
     slug: "scriptwriting-messaging",
@@ -122,12 +166,6 @@ export const services = [
     title: "Branded Materials & Visual Assets",
     blurb:
       "Designing custom, on-brand visuals and materials to elevate and polish every touchpoint of your event, whether it's signage, slide decks, social graphics, banners, or custom donor thank you notes.",
-  },
-  {
-    slug: "guides-takeaways",
-    title: "Guides & Strategic Takeaways",
-    blurb:
-      "Providing your team with tools that go the distance: donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more. Each one makes next year's event easier than the last.",
   },
 ] as const;
 

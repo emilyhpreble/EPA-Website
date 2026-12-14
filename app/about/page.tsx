@@ -16,12 +16,13 @@ export default function About() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${site.url}/#emily`,
     name: "Emily Preble",
     jobTitle: "Benefit Auctioneer & Fundraising Consultant",
     award: "Benefit Auctioneer Specialist (BAS)",
     worksFor: { "@id": `${site.url}/#business` },
     address: { "@type": "PostalAddress", addressLocality: "Austin", addressRegion: "TX", addressCountry: "US" },
-    sameAs: [site.socials.instagram, site.socials.linkedin],
+    sameAs: [site.socials.instagram, site.socials.linkedin, site.profiles.naa],
     image: `${site.url}/images/emily-about.jpg`,
     url: `${site.url}/about`,
     description:
@@ -128,6 +129,32 @@ export default function About() {
               <p>
                 If your cause has a story to tell and a mission worth rallying around, let&rsquo;s bring it to life, together.
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* EVENT PHOTOS: Emily and her team on event night, then the payoff */}
+        <section className="mx-auto max-w-6xl px-6 pb-10">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="relative aspect-[3/2] overflow-hidden bg-plum">
+              <Image
+                src="/images/events/luminarium-team.jpg"
+                alt="Emily Preble in a cowboy hat and green polka dot dress with her team at an outdoor gala"
+                fill
+                quality={85}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[3/2] overflow-hidden bg-plum">
+              <Image
+                src="/images/events/luminarium-ringman.jpg"
+                alt="A ringman in a cowboy hat cheers and points to a winning bidder as guests at a gala table celebrate"
+                fill
+                quality={85}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </section>
