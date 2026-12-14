@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -8,7 +7,7 @@ export function Footer() {
       <div className="bg-olive">
         <div className="mx-auto grid max-w-7xl gap-10 px-10 py-20 md:grid-cols-3 md:py-24">
           <div>
-            <Link href="https://www.emilyprebleauctions.com/" className="font-serif text-4xl text-plum md:text-5xl" aria-label={`${site.name} home`}>
+            <Link href="/" className="font-serif text-4xl text-plum md:text-5xl" aria-label={`${site.name} home`}>
               <span style={{ fontStyle: "normal" }}>Emily Preble </span>
               <span style={{ fontStyle: "italic" }}>Auctions</span>
             </Link>
@@ -22,7 +21,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="pt-4">
-                <Link href="https://www.emilyprebleauctions.com/contact" className="hover:text-coral">Contact Me</Link>
+                <Link href="/contact" className="hover:text-coral">Contact Me</Link>
               </li>
             </ul>
 
@@ -47,27 +46,16 @@ export function Footer() {
           <div>
             <ul className="space-y-3 text-sm text-plum">
               <li>
+                <Link href="/texas-service-areas" className="hover:text-coral">Service Areas</Link>
+              </li>
+              <li>
                 <Link href="/accessibility" className="hover:text-coral">Accessibility Statement</Link>
               </li>
-              <li>{site.license}</li>
+              {site.licenses.map((l) => (
+                <li key={l.number}>{l.label}</li>
+              ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Image
-                src="/images/naa-logo.png"
-                alt="National Auctioneers Association"
-                width={120}
-                height={48}
-                className="h-12 w-auto"
-              />
-              <Image
-                src="/images/bas-logo.png"
-                alt="Benefit Auction Specialist"
-                width={120}
-                height={48}
-                className="h-12 w-auto"
-              />
-            </div>
           </div>
         </div>
       </div>

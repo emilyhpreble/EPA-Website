@@ -52,6 +52,7 @@
   --epa-orange: #DD5037;
   --epa-orange-text: #B7361F;  /* coral-text: small coral words on light grounds */
   --epa-green: #9A9243;
+  --epa-olive-text: #6B652B; /* olive for type on light grounds (4.7:1 on cream) */
   --epa-cream: #F1EDE1;
   --epa-white: #FFFFFF;
   --epa-purple-soft: #4a2038;
@@ -230,19 +231,17 @@ h3.minor-title {
   color: var(--epa-orange);
   line-height: 1.42;
   margin: 0.32in 0;
-  padding-left: 0.28in;
-  border-left: 2px solid var(--epa-orange);
   text-align: left;
   orphans: 2;
   widows: 2;
 }
-.pull-quote.pq-green { color: var(--epa-green); border-left-color: var(--epa-green); }
-.pull-quote.pq-cream { color: var(--epa-cream); border-left-color: var(--epa-cream); }
+.pull-quote.pq-green { color: var(--epa-olive-text); }  /* olive-text: brand olive is too light for type on cream */
+.pull-quote.pq-cream { color: var(--epa-cream); }
 /* Closing-page treatment: no rule, larger. */
 .pull-quote.pq-bare { border-left: none; padding-left: 0; font-size: 22pt; margin-top: 0.5in; }
 
 h2.subsection-title.tier-orange { color: var(--epa-orange); }
-h2.subsection-title.tier-green  { color: var(--epa-green); }
+h2.subsection-title.tier-green  { color: var(--epa-olive-text); }
 h2.subsection-title .tier-meta {
   font-family: var(--sans);
   font-style: normal;
@@ -281,7 +280,7 @@ h2.subsection-title .tier-meta {
   font-size: 7.8pt;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.07in;
 }
 .callout ul { margin: 0; padding-left: 0.16in; }
@@ -311,7 +310,7 @@ h2.subsection-title .tier-meta {
   font-size: 8pt;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   padding-top: 0.02in;
 }
 .callout .example-value {
@@ -399,7 +398,7 @@ table.epa-table.compact { margin: 0.14in 0 0.12in 0; }
   align-items: baseline;
   gap: 0.22in;
   border-top: 1px solid rgba(50,20,38,0.14);
-  border-left: 3px solid var(--epa-green);
+  border-top: 3px solid var(--epa-green);
   padding: 0.13in 0.16in;
 }
 .card-grid.card-rows .card-head { flex: 0 0 2.05in; }
@@ -433,7 +432,7 @@ table.epa-table.compact { margin: 0.14in 0 0.12in 0; }
   padding: 0.18in 0.2in;
   background: var(--epa-white);
   border: 1px solid rgba(50,20,38,0.14);
-  border-left: 3px solid var(--epa-orange);
+  border-top: 3px solid var(--epa-orange);
   break-inside: avoid;
 }
 .pie-svg { flex: 0 0 2.1in; }
@@ -531,7 +530,7 @@ body.is-editing .checklist li:hover::before { background: none; }
   break-inside: avoid;
   margin-bottom: 0.17in;
   padding-left: 0.18in;
-  border-left: 2px solid var(--epa-green);
+  border-top: 2px solid var(--epa-green);
 }
 .qa-q {
   font-family: var(--serif);
@@ -555,7 +554,7 @@ body.is-editing .checklist li:hover::before { background: none; }
   font-size: 8.4pt;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.06in;
 }
 .script-line {
@@ -663,6 +662,12 @@ body.is-editing .checklist li:hover::before { background: none; }
 .email-copy:focus-visible { outline: 2px solid var(--epa-purple); outline-offset: 2px; }
 @media print { .email-copy { display: none !important; } .email-head { padding-right: 0.16in; } }
 .is-editing .email-copy { display: none; }
+/* Template card headers: deep plum type on the coral and olive bands, so
+   subject lines pass contrast (4.6:1 on coral, 5.8:1 on olive). */
+.email-head, .email-head .subj, .confirm-label { color: #220D19; }
+.email-copy { color: #220D19; background: rgba(245, 242, 231, 0.88); border-color: transparent; }
+.email-copy:hover { background: #F5F2E7; }
+.email-copy.is-copied { color: var(--epa-cream); }
 
 /* ---------- FOOTNOTES / SOURCES ---------- */
 .epa-doc sup { font-size: 0.68em; line-height: 0; vertical-align: super; }
@@ -680,7 +685,7 @@ body.is-editing .checklist li:hover::before { background: none; }
   font-size: 8pt;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.1in;
 }
 .sources-list ol { list-style: none; margin: 0; padding: 0; }
@@ -729,7 +734,7 @@ table.tracker td { border: 1px solid rgba(50,20,38,0.18); height: 0.3in; }
   font-size: 7.8pt;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin-bottom: 0.07in;
 }
 
@@ -857,6 +862,12 @@ body {
   transform: translateX(0);
 }
 .jump:focus-visible { outline: 2px solid var(--epa-orange); outline-offset: 2px; }
+/* On screen, cross-links must read as links: a coral-text underline and a
+   visible arrow. Print keeps them as plain type. */
+@media screen {
+  .jump { border-bottom-color: rgba(183, 54, 31, 0.55); }
+  .jump .jump-mark { opacity: 0.75; transform: none; }
+}
 
 /* The landing flash: a brief wash so the reader sees where they were
    taken. Fades on its own; never persists. */
@@ -1208,11 +1219,11 @@ button.app-title:hover { border-bottom-color: rgba(241, 237, 225, 0.6); }
   color: inherit;
   background: var(--epa-white);
   border: 1px solid rgba(50, 20, 38, 0.14);
-  border-left: 3px solid var(--epa-green);
+  border-top: 3px solid var(--epa-green);
   padding: 0.7rem 0.85rem;
 }
-.lib-row.is-open:hover { border-left-color: var(--epa-orange); background: #fff; }
-.lib-row.is-here { border-left-color: var(--epa-orange); background: rgba(221, 80, 55, 0.06); }
+.lib-row.is-open:hover { border-color: var(--epa-purple); background: #fff; }
+.lib-row.is-here { border-color: var(--epa-purple); background: #fff; }
 .lib-row.is-soon { opacity: 0.55; }
 .lib-title {
   display: block;
@@ -1228,7 +1239,7 @@ button.app-title:hover { border-bottom-color: rgba(241, 237, 225, 0.6); }
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--epa-green);
+  color: var(--epa-olive-text);
   margin: 0.18rem 0 0.3rem;
 }
 .lib-blurb { display: block; font-size: 12px; line-height: 1.5; opacity: 0.8; }
@@ -1444,7 +1455,7 @@ button.app-toc:focus-visible { outline: 2px solid var(--epa-orange); outline-off
   padding: 0.16in 0.2in;
   background: var(--epa-white);
   border: 1px solid rgba(50, 20, 38, 0.14);
-  border-left: 3px solid var(--epa-orange);
+  border-top: 3px solid var(--epa-orange);
   break-inside: avoid;
 }
 .link-out-body { flex: 1 1 3.4in; }
@@ -1472,6 +1483,21 @@ button.app-toc:focus-visible { outline: 2px solid var(--epa-orange); outline-off
   white-space: nowrap;
 }
 .link-out-go:hover { filter: brightness(1.08); }
+
+/* ---------- SENTENCE CASE ----------
+   DESIGN.md: sentence case, no tracked small caps. Labels that were set in
+   letterspaced capitals now read as plain text; the screen controls step up
+   to 13px so they stay legible without the caps. */
+.cover-footer .tag, table.epa-table th, table.tracker th, .script-label,
+.email-head, .email-copy, .sources-title, .callout-owner,
+.callout .example-label, .link-out-go, .lib-sub,
+.lib-here, .lib-open, .lib-soon, .lib-return, a.app-home, .toc-head,
+button.app-toc, .to-top, .app-bar .app-stage {
+  text-transform: none;
+  letter-spacing: 0;
+}
+a.app-home, button.app-toc, .to-top, .toc-head, .app-bar .app-stage { font-size: 13px; }
+.lib-return { font-size: 15px; }
 
 /* ---------- CORAL TEXT ----------
    Brand coral on cream is 3.2:1, below WCAG AA for text this size. Small
@@ -1521,13 +1547,26 @@ table.epa-table td.accent, .role-name, .card .top-level, .pie-pct,
 @media (max-width: 759px) { .app-bar .app-brand, .app-bar .app-sep { display: none; } }
 }
 
+
+/* ---------- BUTTONS: ALL CAPS, ONE SIZE ----------
+   Every button on the site is 14px, semibold, in capitals with light
+   tracking, so the library matches the main site. Buttons printed inside
+   the guide pages use 10.5pt, which is 14px on screen. Labels, table heads
+   and eyebrows stay in sentence case. */
+.email-copy, .link-out-go, .lib-return, button.app-toc, .to-top {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.lib-return, .lib-return-wrap .lib-return, button.app-toc, .to-top { font-size: 14px; }
+.email-copy, .link-out-go { font-size: 10.5pt; }
 </style>
 
 
 <div id="app"></div>
 
 
-<script type="application/json" id="guide-data" data-epa>{"meta":{"title":"The Table Host Guide","subtitle":"A Guide for Table Hosts","brand":"Emily Preble <em>Auctions<\/em>","editHash":"7b58ba83f02a025440a2f42b8777b0227ae75edc93b54d7105eed2807863e7af"},"sections":[{"id":"cover","label":"Cover","blocks":[{"type":"coverPage","eyebrow":"Emily Preble <em>Auctions<\/em>","title":"The Table Host Guide","accent":"Fill the Table","subtitle":"Who to invite, how to prepare your guests, what a great table does, and how to thank every guest afterward."}]},{"id":"contents","label":"Contents","blocks":[{"type":"tableOfContents","title":"In This Guide"}]},{"id":"why-host","label":"Why Table Hosts Matter","summary":"What hosting a table means, and why it raises more than general ticket sales.","pageBreakBefore":true,"blocks":[{"type":"sectionHeader","title":"Why Table Hosts Matter"},{"type":"bodyText","text":"Hosting a table means taking personal responsibility for filling and hosting one table of guests, typically eight to ten seats. It's different from general ticket sales, and done well, it raises more money.","variant":"lede"},{"type":"bodyText","text":"Table hosts tend to outperform open, general-admission ticket sales for one core reason: each guest arrives with a personal connection to the person who invited them.[^1] That relationship drives both attendance and giving."},{"type":"bodyText","text":"We see the same pattern in the event reports we build after every gala. When we map giving table by table, a handful of tables carry the night and many give very little. At one recent gala of 43 tables, the live auction reached only 18 of them, and 17 tables gave less than $1,000 from the stage. At another, three tables gave nearly half of the money raised in the room. A host at every table is the surest way to lift the middle of the room."},{"type":"bodyText","text":"This guide assumes the format we recommend for every gala: an online auction that opens 7 to 10 days before the event and closes after it, a live auction of five to eight items run as an escalator, and a paddle raise (some organizations call it a Fund-A-Need or special appeal) that follows the live auction. For the details, see [[guide:online-auction-playbook|The Online Auction Playbook]] and [[guide:live-auction-101|Live Auction 101]].","variant":"note","plain":true}]},{"id":"great-host","label":"What Makes a Great Table Host","summary":"The five habits of the hosts whose tables give the most.","blocks":[{"type":"sectionHeader","title":"What Makes a Great Table Host"},{"type":"bodyText","text":"A great host isn't the person with the biggest network. It's the person who takes responsibility for every guest at the table, from the first invitation to the thank-you call.","variant":"lede"},{"type":"roleList","items":[{"name":"Gives First","description":"Makes their own gift before asking anyone else to. If you've pre-committed a paddle raise gift, raise your paddle the moment your level is called. Guests follow what they see (see [[guide:leading-the-charge|Ensuring Paddle Raise Success]])."},{"name":"Invites With Intention","description":"Chooses guests with both the interest and the means to support the mission, and asks each one personally."},{"name":"Sets Expectations","description":"Tells every guest before the night that there will be a live auction and a paddle raise, so nobody is caught off guard when the ask comes."},{"name":"Leads the Table","description":"Knows when to listen (quietly), when to cheer and when to give. During the program, your table takes its cues from you."},{"name":"Follows Through","description":"Thanks every guest within 48 hours, and passes what they noticed on to staff, so the relationship doesn't end when the lights come up."}]},{"type":"pullQuote","color":"green","text":"People show up for people."}]},{"id":"guest-list","label":"Build Your Guest List","summary":"Who to invite and how to ask, one guest at a time.","blocks":[{"type":"sectionHeader","title":"Build Your Guest List"},{"type":"roleList","items":[{"name":"Invite Personally","description":"Reach out one guest at a time, rather than sending one mass invitation."},{"name":"Think About Capacity","description":"Invite people with both the interest and the financial capacity to support the mission, not just bodies to fill chairs. A table built on friendship alone can under-deliver even when every seat is full."},{"name":"Mix Your Table","description":"Seat a few longtime supporters alongside guests who are new to the organization. Your regulars show newcomers how the night works, and when they raise a paddle, the rest of the table notices."},{"name":"Invite Last Year's Bidders","description":"Ask staff for the guests who bid at last year's event and went home without the item. They already raised their hand once, and a personal invitation from you tells them they were noticed (see [[guide:underbid-recording|Auction Data & Underbid Recording]])."}]}]},{"id":"prepare","label":"Prepare Your Guests","summary":"Warm contact before the ask, a heads-up about what's coming, and a paddle in every guest's hand.","blocks":[{"type":"sectionHeader","title":"Prepare Your Guests"},{"type":"roleList","items":[{"name":"Make Contact Before the Ask","description":"Reach each guest personally before any formal ask does: a call, a coffee, a happy hour invitation (see [[guide:build-the-team|Pre-Event Happy Hours]]). The event itself shouldn't be their first contact with your organization."},{"name":"Say What's Coming","description":"Tell guests before the night that there will be a live auction and a paddle raise, and that online bidding opens about a week ahead. Nobody enjoys being surprised by a request for money over dessert, and a guest who knows the ask is coming has already had time to decide what to give."},{"name":"Handle the Details","description":"Make sure every guest is registered to bid before the night, and hand out pledge cards or envelopes when the program calls for it."},{"name":"Put a Paddle in Every Hand","description":"Every guest at your table, not only the person who bought the seat, needs their own paddle and a card on file before the night. A guest without a paddle has to work to give, and some never will."}]},{"type":"subsectionHeader","title":"Your Timeline"},{"type":"dataTable","compact":true,"columns":["Timeframe","What to Do"],"labelWidth":"22%","rows":[{"label":"6 Months Out","value":"Commit to hosting a table, and start your guest list."},{"label":"1 Month Out","value":"Confirm your guest list with staff, and follow up on any unpaid seats."},{"label":"7 to 10 Days Out","value":"Online bidding opens. Share the launch message with your guests and your own network."},{"label":"Event Week","value":"Confirm your guests, tell them what's coming and make sure each one is registered to bid."},{"label":"Event Night","value":"Welcome and sit with your guests."},{"label":"After the Event","value":"Thank every guest within 48 hours, and ask staff for your table's results."}]}]},{"id":"great-table","label":"What a Great Table Does","summary":"Great tables have great participation, even when nobody at them wins.","blocks":[{"type":"sectionHeader","title":"What a Great Table Does"},{"type":"bodyText","text":"Great tables have great participation, even when nobody at them wins. Winning depends on who else wants the same trip. Participation depends on you.","variant":"lede"},{"type":"bodyText","text":"Participation is the share of paddles at your table that took part: a bid in the live auction, a bid online or a gift in the paddle raise. A guest who bids hard on a live auction item and loses still counts. That guest came ready to give, pushed the price up for everyone, and told your organization exactly what they love."},{"type":"subsectionHeader","title":"How Your Table Measures Up"},{"type":"dataTable","compact":true,"columns":["Paddles That Took Part","What It Means"],"labelWidth":"34%","rows":[{"label":"Under 30%","value":"Underperforming"},{"label":"30% to 39%","value":"Room to grow"},{"label":"40% to 49%","value":"Healthy"},{"label":"50% to 59%","value":"Strong"},{"label":"60% and up","value":"High-energy"}]},{"type":"bodyText","text":"These are the same bands we use for the whole room. A table of ten where six guests bid or gave is a high-energy table, whatever it took home.","variant":"note","plain":true,"spaceBefore":"tight"},{"type":"subsectionHeader","title":"The Four Guests at Every Table"},{"type":"bodyText","text":"Our event reports sort every bidder by two questions: did they win, and did they give? A great table has guests in every group, and a great host knows how to thank each one."},{"type":"dataTable","compact":true,"columns":["Guest","What It Tells You"],"labelWidth":"30%","rows":[{"label":"Won and gave","value":"Super Supporters, the best kind of guest. They won an item and still gave in the paddle raise. Thank them first."},{"label":"Won, didn't give","value":"They had a set budget or came to shop. Thank them for their purchase, and connect them to the mission before next year."},{"label":"Bid, didn't win, gave","value":"Their eye was on an item, but they came to support the mission either way. Thank them a little extra."},{"label":"Bid, didn't win, didn't give","value":"The guests most often missed in stewardship. Thank them for what they almost gave, and you make it far more likely they give next year."}]},{"type":"calloutBox","title":"Our Rule of Thumb","items":[{"boldLeadIn":"Aim for two to three times what the seats cost.","rest":"That's our rule of thumb: a table of eight to ten that collectively gives two to three times the table price, across the live auction and the paddle raise, is doing its job."},{"boldLeadIn":"A full table is not the same as a giving table.","rest":"Eight guests who come for dinner and drinks and give nothing have cost you the catering. If nobody sets the expectation out loud, you end up with a room full of them."}]},{"type":"calloutBox","title":"Example: A Great Table","items":[{"boldLeadIn":"Table price:","rest":"$2,500 for ten seats."},{"boldLeadIn":"Giving:","rest":"$6,000 across the live auction and the paddle raise, more than twice what the seats cost."},{"boldLeadIn":"Participation:","rest":"7 of 10 paddles took part, including two guests who bid on the trip and lost. That is a high-energy table."}]}]},{"id":"event-night","label":"Event Night","summary":"Your checklist from the moment the doors open to the last goodbye.","blocks":[{"type":"sectionHeader","title":"Event Night"},{"type":"bodyText","text":"Welcome guests as they arrive and introduce them to each other during the cocktail hour. Then sit with them for dinner and the program, and be the face of your organization at that table.","variant":"lede"},{"type":"checklist","items":["Arrive early enough to greet your guests as they walk in.","Work the room before you eat, the way you'd host your own family gathering. Use the cocktail hour to introduce guests to each other, to staff and to program participants.","Sit with your guests for dinner and the program, especially during the live auction and the paddle raise. Your example sets the tone for the table.","Keep side conversations for after the program. A quiet, attentive table gives more than a noisy one, and your guests will follow your lead.","When a guest at your table bids, cheer them on, whether they win or not.","Remind guests they can bid online from their seats, and repeat the closing time at your table once it's announced from the stage.","If you've pre-committed a paddle raise gift, raise your paddle the moment your level is called.","Before guests leave, note anyone who seemed especially moved, and pass the names to staff for follow-up."]}]},{"id":"after","label":"After the Event: Steward Your Table","summary":"Three steps to thank every guest, especially the ones who bid and didn't win.","blocks":[{"type":"sectionHeader","title":"After the Event: Steward Your Table"},{"type":"bodyText","text":"The night ends when the lights come up. Your table's story doesn't.","variant":"lede"},{"type":"bodyText","text":"Within a day or two of the event, ask staff for your table's results: who bid, who won and who gave. If your organization records underbids, you'll also see every guest who bid and went home without the item. Those guests already raised their hands. Here's how to thank them."},{"type":"calloutBox","title":"Three Steps for Every Guest","numbered":true,"items":[{"boldLeadIn":"Thank them soon.","rest":"A call or a handwritten note from you within 48 hours, while the night is still fresh."},{"boldLeadIn":"Tell them you saw them.","rest":"Name the item they bid on, and ask what they'd love to see in next year's live auction."},{"boldLeadIn":"Invite them in.","rest":"Ask them to host a table of their own, donate an item or join the committee next year."}]},{"type":"emailCard","variant":"confirm","label":"What to Say: A Guest Who Bid and Didn't Win","body":"Hi [Name]!\n\nI saw you bidding on [live auction item]. I'm so sorry you didn't win, but you helped drive up the competition and raise more for [Organization]. You're the best!\n\nThank you for joining me at my table. I'd love to have you back next year, and let me know if there's anything special you'd like to see in the live auction. I want you to go home a winner!\n\n[Your Name]"},{"type":"emailCard","variant":"confirm","label":"What to Say: A Guest Who Gave","body":"Hi [Name]!\n\nThank you for joining me at [Event Name], and for your gift in the paddle raise. Because of you, [one-sentence impact statement].\n\nIt meant so much to have you at my table. I can't wait to see you next year.\n\n[Your Name]"},{"type":"calloutBox","title":"Pro Tip","items":[{"boldLeadIn":"A small gift goes a long way.","rest":"A small token tied to the item a guest bid on shows them they were seen, and encourages them to give again next year."}]},{"type":"calloutBox","title":"Common Pitfall","items":[{"boldLeadIn":"Thanking only the winners.","rest":"The guests who bid, lost and gave nothing in the paddle raise are the ones most often missed. They came closest to giving and heard nothing back."}]},{"type":"linkOut","title":"Auction Data & Underbid Recording","note":"How your organization captures every bid, and turns guests who bid and lost into its best prospects.","label":"Open the guide","guide":"underbid-recording"},{"type":"linkOut","title":"Donor Gratitude and Stewardship","note":"Thank-you timing, templates and the full stewardship timeline.","label":"Open the guide","guide":"gratitude-plan"},{"type":"linkOut","title":"Building Successful Event Committees","note":"The roles, timeline and commitments for the whole committee.","label":"Open the guide","guide":"build-the-team"}]},{"id":"sources","label":"Sources","blocks":[{"type":"sourcesList","title":"Sources","items":[{"num":1,"text":"FundEasy. \"Table Hosts vs. Open Invitation Banquets.\" https://fundeasy.com/blog/table-hosts-vs-open-invitation-banquets"}]}]},{"id":"closing","label":"Closing Thoughts","blocks":[{"type":"closingPage","eyebrow":"Closing Thoughts","quote":"Great tables have great participation, even when nobody at them wins.","body":"Your guests came because you asked them. Every paddle they raise, and every thank-you you send afterward, builds toward next year's table. Thank you for filling a table, and for leading it.","sources":"","brand":"Emily Preble <em>Auctions<\/em>","tag":"Fill the Table"}]}]}</script>
+<script type="application/json" id="guide-data" data-epa>{"meta":{"title":"The Table Host Guide","subtitle":"A Guide for Table Hosts","brand":"Emily Preble <em>Auctions<\/em>","editHash":"7b58ba83f02a025440a2f42b8777b0227ae75edc93b54d7105eed2807863e7af"},"sections":[{"id":"cover","label":"Cover","blocks":[{"type":"coverPage","eyebrow":"Emily Preble <em>Auctions<\/em>","title":"The Table Host Guide","accent":"Fill the Table","subtitle":"Who to invite, how to prepare your guests, what a great table does, and how to thank every guest afterward."}]},{"id":"contents","label":"Contents","blocks":[{"type":"tableOfContents","title":"In this guide"}]},{"id":"why-host","label":"Why Table Hosts Matter","summary":"What hosting a table means, and why it raises more than general ticket sales.","pageBreakBefore":true,"blocks":[{"type":"sectionHeader","title":"Why Table Hosts Matter"},{"type":"bodyText","text":"Hosting a table means taking personal responsibility for filling and hosting one table of guests, typically eight to ten seats. It's different from general ticket sales, and done well, it raises more money.","variant":"lede"},{"type":"bodyText","text":"Table hosts tend to outperform open, general-admission ticket sales for one core reason: each guest arrives with a personal connection to the person who invited them.[^1] That relationship drives both attendance and giving."},{"type":"bodyText","text":"We see the same pattern in the event reports we build after every gala. When we map giving table by table, a handful of tables carry the night and many give very little. At one recent gala of 43 tables, the live auction reached only 18 of them, and 17 tables gave less than $1,000 from the stage. At another, three tables gave nearly half of the money raised in the room. A host at every table is the surest way to lift the middle of the room."},{"type":"bodyText","text":"This guide assumes the format we recommend for every gala: an online auction that opens 7 to 10 days before the event and closes after it, a live auction of five to eight items run as an escalator, and a paddle raise (some organizations call it a Fund-A-Need or special appeal) that follows the live auction. For the details, see [[guide:online-auction-playbook|The Online Auction Playbook]] and [[guide:live-auction-101|Live Auction 101]].","variant":"note","plain":true}]},{"id":"great-host","label":"What Makes a Great Table Host","summary":"The five habits of the hosts whose tables give the most.","blocks":[{"type":"sectionHeader","title":"What Makes a Great Table Host"},{"type":"bodyText","text":"A great host isn't the person with the biggest network. It's the person who takes responsibility for every guest at the table, from the first invitation to the thank-you call.","variant":"lede"},{"type":"roleList","items":[{"name":"Gives First","description":"Makes their own gift before asking anyone else to. If you've pre-committed a paddle raise gift, raise your paddle the moment your level is called. Guests follow what they see (see [[guide:leading-the-charge|Ensuring Paddle Raise Success]])."},{"name":"Invites With Intention","description":"Chooses guests with both the interest and the means to support the mission, and asks each one personally."},{"name":"Sets Expectations","description":"Tells every guest before the night that there will be a live auction and a paddle raise, so nobody is caught off guard when the ask comes."},{"name":"Leads the Table","description":"Knows when to listen (quietly), when to cheer and when to give. During the program, your table takes its cues from you."},{"name":"Follows Through","description":"Thanks every guest within 48 hours, and passes what they noticed on to staff, so the relationship doesn't end when the lights come up."}]},{"type":"pullQuote","color":"green","text":"People show up for people."}]},{"id":"guest-list","label":"Build Your Guest List","summary":"Who to invite and how to ask, one guest at a time.","blocks":[{"type":"sectionHeader","title":"Build Your Guest List"},{"type":"roleList","items":[{"name":"Invite Personally","description":"Reach out one guest at a time, rather than sending one mass invitation."},{"name":"Think About Capacity","description":"Invite people with both the interest and the financial capacity to support the mission, not just bodies to fill chairs. A table built on friendship alone can under-deliver even when every seat is full."},{"name":"Mix Your Table","description":"Seat a few longtime supporters alongside guests who are new to the organization. Your regulars show newcomers how the night works, and when they raise a paddle, the rest of the table notices."},{"name":"Invite Last Year's Bidders","description":"Ask staff for the guests who bid at last year's event and went home without the item. They already raised their hand once, and a personal invitation from you tells them they were noticed (see [[guide:underbid-recording|Auction Data & Underbid Recording]])."}]}]},{"id":"prepare","label":"Prepare Your Guests","summary":"Warm contact before the ask, a heads-up about what's coming, and a paddle in every guest's hand.","blocks":[{"type":"sectionHeader","title":"Prepare Your Guests"},{"type":"roleList","items":[{"name":"Make Contact Before the Ask","description":"Reach each guest personally before any formal ask does: a call, a coffee, a happy hour invitation (see [[guide:build-the-team|Pre-Event Happy Hours]]). The event itself shouldn't be their first contact with your organization."},{"name":"Say What's Coming","description":"Tell guests before the night that there will be a live auction and a paddle raise, and that online bidding opens about a week ahead. Nobody enjoys being surprised by a request for money over dessert, and a guest who knows the ask is coming has already had time to decide what to give."},{"name":"Handle the Details","description":"Make sure every guest is registered to bid before the night, and hand out pledge cards or envelopes when the program calls for it."},{"name":"Put a Paddle in Every Hand","description":"Every guest at your table, not only the person who bought the seat, needs their own paddle and a card on file before the night. A guest without a paddle has to work to give, and some never will."}]},{"type":"subsectionHeader","title":"Your Timeline"},{"type":"dataTable","compact":true,"columns":["Timeframe","What to Do"],"labelWidth":"22%","rows":[{"label":"6 Months Out","value":"Commit to hosting a table, and start your guest list."},{"label":"1 Month Out","value":"Confirm your guest list with staff, and follow up on any unpaid seats."},{"label":"7 to 10 Days Out","value":"Online bidding opens. Share the launch message with your guests and your own network."},{"label":"Event Week","value":"Confirm your guests, tell them what's coming and make sure each one is registered to bid."},{"label":"Event Night","value":"Welcome and sit with your guests."},{"label":"After the Event","value":"Thank every guest within 48 hours, and ask staff for your table's results."}]}]},{"id":"great-table","label":"What a Great Table Does","summary":"Great tables have great participation, even when nobody at them wins.","blocks":[{"type":"sectionHeader","title":"What a Great Table Does"},{"type":"bodyText","text":"Great tables have great participation, even when nobody at them wins. Winning depends on who else wants the same trip. Participation depends on you.","variant":"lede"},{"type":"bodyText","text":"Participation is the share of paddles at your table that took part: a bid in the live auction, a bid online or a gift in the paddle raise. A guest who bids hard on a live auction item and loses still counts. That guest came ready to give, pushed the price up for everyone, and told your organization exactly what they love."},{"type":"subsectionHeader","title":"How Your Table Measures Up"},{"type":"dataTable","compact":true,"columns":["Paddles That Took Part","What It Means"],"labelWidth":"34%","rows":[{"label":"Under 30%","value":"Underperforming"},{"label":"30% to 39%","value":"Room to grow"},{"label":"40% to 49%","value":"Healthy"},{"label":"50% to 59%","value":"Strong"},{"label":"60% and up","value":"High-energy"}]},{"type":"bodyText","text":"These are the same bands we use for the whole room. A table of ten where six guests bid or gave is a high-energy table, whatever it took home.","variant":"note","plain":true,"spaceBefore":"tight"},{"type":"subsectionHeader","title":"The Four Guests at Every Table"},{"type":"bodyText","text":"Our event reports sort every bidder by two questions: did they win, and did they give? A great table has guests in every group, and a great host knows how to thank each one."},{"type":"dataTable","compact":true,"columns":["Guest","What It Tells You"],"labelWidth":"30%","rows":[{"label":"Won and gave","value":"Super Supporters, the best kind of guest. They won an item and still gave in the paddle raise. Thank them first."},{"label":"Won, didn't give","value":"They had a set budget or came to shop. Thank them for their purchase, and connect them to the mission before next year."},{"label":"Bid, didn't win, gave","value":"Their eye was on an item, but they came to support the mission either way. Thank them a little extra."},{"label":"Bid, didn't win, didn't give","value":"The guests most often missed in stewardship. Thank them for what they almost gave, and you make it far more likely they give next year."}]},{"type":"calloutBox","title":"Our Rule of Thumb","items":[{"boldLeadIn":"Aim for two to three times what the seats cost.","rest":"That's our rule of thumb: a table of eight to ten that collectively gives two to three times the table price, across the live auction and the paddle raise, is doing its job."},{"boldLeadIn":"A full table is not the same as a giving table.","rest":"Eight guests who come for dinner and drinks and give nothing have cost you the catering. If nobody sets the expectation out loud, you end up with a room full of them."}]},{"type":"calloutBox","title":"Example: A Great Table","items":[{"boldLeadIn":"Table price:","rest":"$2,500 for ten seats."},{"boldLeadIn":"Giving:","rest":"$6,000 across the live auction and the paddle raise, more than twice what the seats cost."},{"boldLeadIn":"Participation:","rest":"7 of 10 paddles took part, including two guests who bid on the trip and lost. That is a high-energy table."}]}]},{"id":"event-night","label":"Event Night","summary":"Your checklist from the moment the doors open to the last goodbye.","blocks":[{"type":"sectionHeader","title":"Event Night"},{"type":"bodyText","text":"Welcome guests as they arrive and introduce them to each other during the cocktail hour. Then sit with them for dinner and the program, and be the face of your organization at that table.","variant":"lede"},{"type":"checklist","items":["Arrive early enough to greet your guests as they walk in.","Work the room before you eat, the way you'd host your own family gathering. Use the cocktail hour to introduce guests to each other, to staff and to program participants.","Sit with your guests for dinner and the program, especially during the live auction and the paddle raise. Your example sets the tone for the table.","Keep side conversations for after the program. A quiet, attentive table gives more than a noisy one, and your guests will follow your lead.","When a guest at your table bids, cheer them on, whether they win or not.","Remind guests they can bid online from their seats, and repeat the closing time at your table once it's announced from the stage.","If you've pre-committed a paddle raise gift, raise your paddle the moment your level is called.","Before guests leave, note anyone who seemed especially moved, and pass the names to staff for follow-up."]}]},{"id":"after","label":"After the Event: Steward Your Table","summary":"Three steps to thank every guest, especially the ones who bid and didn't win.","blocks":[{"type":"sectionHeader","title":"After the Event: Steward Your Table"},{"type":"bodyText","text":"The night ends when the lights come up. Your table's story doesn't.","variant":"lede"},{"type":"bodyText","text":"Within a day or two of the event, ask staff for your table's results: who bid, who won and who gave. If your organization records underbids, you'll also see every guest who bid and went home without the item. Those guests already raised their hands. Here's how to thank them."},{"type":"calloutBox","title":"Three Steps for Every Guest","numbered":true,"items":[{"boldLeadIn":"Thank them soon.","rest":"A call or a handwritten note from you within 48 hours, while the night is still fresh."},{"boldLeadIn":"Tell them you saw them.","rest":"Name the item they bid on, and ask what they'd love to see in next year's live auction."},{"boldLeadIn":"Invite them in.","rest":"Ask them to host a table of their own, donate an item or join the committee next year."}]},{"type":"emailCard","variant":"confirm","label":"What to Say: A Guest Who Bid and Didn't Win","body":"Hi [Name]!\n\nI saw you bidding on [live auction item]. I'm so sorry you didn't win, but you helped drive up the competition and raise more for [Organization]. You're the best!\n\nThank you for joining me at my table. I'd love to have you back next year, and let me know if there's anything special you'd like to see in the live auction. I want you to go home a winner!\n\n[Your Name]"},{"type":"emailCard","variant":"confirm","label":"What to Say: A Guest Who Gave","body":"Hi [Name]!\n\nThank you for joining me at [Event Name], and for your gift in the paddle raise. Because of you, [one-sentence impact statement].\n\nIt meant so much to have you at my table. I can't wait to see you next year.\n\n[Your Name]"},{"type":"calloutBox","title":"Pro Tip","items":[{"boldLeadIn":"A small gift goes a long way.","rest":"A small token tied to the item a guest bid on shows them they were seen, and encourages them to give again next year."}]},{"type":"calloutBox","title":"Common Pitfall","items":[{"boldLeadIn":"Thanking only the winners.","rest":"The guests who bid, lost and gave nothing in the paddle raise are the ones most often missed. They came closest to giving and heard nothing back."}]},{"type":"linkOut","title":"Auction Data & Underbid Recording","note":"How your organization captures every bid, and turns guests who bid and lost into its best prospects.","label":"Open the guide","guide":"underbid-recording"},{"type":"linkOut","title":"Donor Gratitude and Stewardship","note":"Thank-you timing, templates and the full stewardship timeline.","label":"Open the guide","guide":"gratitude-plan"},{"type":"linkOut","title":"Building Successful Event Committees","note":"The roles, timeline and commitments for the whole committee.","label":"Open the guide","guide":"build-the-team"}]},{"id":"sources","label":"Sources","blocks":[{"type":"sourcesList","title":"Sources","items":[{"num":1,"text":"FundEasy. \"Table Hosts vs. Open Invitation Banquets.\" https://fundeasy.com/blog/table-hosts-vs-open-invitation-banquets"}]}]},{"id":"closing","label":"Closing Thoughts","blocks":[{"type":"closingPage","eyebrow":"Closing Thoughts","quote":"Great tables have great participation, even when nobody at them wins.","body":"Your guests came because you asked them. Every paddle they raise, and every thank-you you send afterward, builds toward next year's table. Thank you for filling a table, and for leading it.","sources":"","brand":"Emily Preble <em>Auctions<\/em>","tag":"Fill the Table"}]}]}</script>
 <script type="application/json" id="library-data" data-epa>{"seriesTitle":"EPA Resource Guides","seriesNote":"Practical guides for nonprofit teams running benefit auctions and fundraising events.","guides":[{"slug":"build-the-team","title":"Building Successful Event Committees","subtitle":"Build the Team","blurb":"Structure, roles, timelines, sponsorships and accountability for a committee that does the work.","status":"available","url":"/resources/build-the-team.html"},{"slug":"table-host","title":"The Table Host Guide","subtitle":"Fill the Table","blurb":"What makes a great table host, who to invite, how to prepare your guests, what a great table does, and how to thank every guest afterward, including the ones who bid and didn't win.","status":"available","url":"/resources/table-host.html"},{"slug":"leading-the-charge","title":"Pre-Committed Giving","subtitle":"Ensuring Paddle Raise Success","blurb":"How to secure leadership gifts before the paddle raise begins, so the room follows their lead: benchmarks, timelines, call scripts, objection handling and templates.","status":"available","url":"/resources/leading-the-charge.html"},{"slug":"live-auction-101","title":"Live Auction 101","subtitle":"Procurement & Best Practices","blurb":"Know your audience, build the dream item list, choose a procurement method, make the ask, and learn from the results.","status":"available","url":"/resources/live-auction-101.html"},{"slug":"online-auction-playbook","title":"The Online Auction Playbook","subtitle":"Raise More, Reach Further","blurb":"How to replace the silent auction table with an online auction that reaches every supporter, plus a full promotion plan and ready-to-send templates.","status":"available","url":"/resources/online-auction-playbook.html"},{"slug":"underbid-recording","title":"Auction Data & Underbid Recording","subtitle":"Learning from Non-Winning Bids","blurb":"How to capture every bid placed in your live auction, read what the numbers say about your lots and your donors, and turn losing bidders into your best cultivation list.","status":"available","url":"/resources/underbid-recording.html"},{"slug":"gratitude-plan","title":"Donor Gratitude and Stewardship","subtitle":"The Gratitude Plan","blurb":"A stewardship framework built on Thank, Show, Invite, with a donor timeline, ten donor tracks, receipt guidance, and plug-and-play email, letter and phone templates.","status":"available","url":"/resources/gratitude-plan.html"},{"slug":"event-budget-calculator","title":"Event Budget Calculator","subtitle":"A Planning Tool","blurb":"Type your goal and your guest count. Get a one-page plan for sponsors, tickets, auctions, the paddle raise and games, with a PDF for your planning call.","status":"available","url":"/resources/event-budget-calculator.html","cta":"Open the tool"},{"slug":"event-goal-builder","title":"Revenue Goal Tool","subtitle":"Base, Stretch and Dream","blurb":"Enter your tickets, sponsors and giving units, pick the average gift you expect, and get your Base, Stretch and Dream goals with the math shown and a PDF for your planning call.","status":"available","url":"/resources/event-goal-builder.html","cta":"Open the tool"},{"slug":"event-data-analyzer","title":"Event Data Analyzer","subtitle":"Reading Your Results","blurb":"Put in what happened at your event (revenue, guest roster, clerking sheets and the underbid record) and get back a detailed report on what the data means, ready to download and share with your team.","status":"available","url":"/resources/event-data-analyzer.html","cta":"Open the tool"},{"slug":"placeholder-1","title":"More guides coming","subtitle":"","blurb":"Additional guides in this series are being written and will appear here.","status":"soon","url":""}],"seriesUrl":"/resources/epa-resource-guides.html","current":"table-host"}</script>
 
 <script data-epa>
@@ -2980,7 +3019,7 @@ EPA.FIELDS = [];
         '<button class="app-title" id="libBtn" type="button" title="See all guides in this series">' +
           EPA.render.esc(EPA.GUIDE.meta.title) + '</button>' +
         '<span class="app-stage">' + EPA.render.esc(EPA.GUIDE.meta.subtitle) + '</span>' +
-        '<button class="app-toc" id="tocBtn" type="button" title="Jump to a section">Guide Contents</button>' +
+        '<button class="app-toc" id="tocBtn" type="button" title="Jump to a section">Guide contents</button>' +
       '</div>' +
       '<div class="workspace">' +
         '<div class="sheet-stack" id="sheetStack"></div>' +
@@ -2992,7 +3031,7 @@ EPA.FIELDS = [];
       '</div>' +
       '<button class="to-top" id="toTop" type="button" hidden ' +
         'title="Back to guide contents" aria-label="Back to guide contents">' +
-        '<span class="to-top-arrow" aria-hidden="true">&#8593;</span> Guide Contents</button>';
+        '<span class="to-top-arrow" aria-hidden="true">&#8593;</span> Guide contents</button>';
   }
 
   document.getElementById("app").innerHTML = shell();
@@ -3315,7 +3354,7 @@ EPA.FIELDS = [];
 
     back.innerHTML =
       '<div class="lib-panel">' +
-        "<h2>In This Guide</h2>" +
+        "<h2>In this guide</h2>" +
         "<p>" + esc(EPA.GUIDE.meta.title) + "</p>" +
         '<div class="lib-rows">' + rows + "</div>" +
         '<div class="ed-modal-actions"><button type="button" id="tocClose">Close</button></div>' +

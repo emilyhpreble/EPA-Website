@@ -1,28 +1,30 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
+import { HoneybookForm } from "@/components/HoneybookForm";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { JsonLd } from "@/components/JsonLd";
-import { services, testimonials as staticTestimonials, site } from "@/lib/site";
-import { getGoogleReviews } from "@/lib/googleReviews";
+import { services, testimonials, site } from "@/lib/site";
+import { servicePages } from "@/lib/servicePages";
+
+const FLAGSHIP = new Set<string>([...servicePages.map((p) => p.slug), "event-reports"]);
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Live auctioneering, fund-a-need coaching, pre-event strategy, scriptwriting, emceeing, and branded materials for nonprofit fundraisers. Based in Austin, TX — serving events nationwide.",
+    "Live auctioneering, story-led paddle raises, and pre-event strategy for nonprofit galas across Austin, Houston, San Antonio, and South Texas. Austin, TX-based, serving events nationwide.",
   alternates: { canonical: "/services" },
   openGraph: { url: "/services", title: "Services" },
 };
 
 export default async function Services() {
-  const liveReviews = await getGoogleReviews();
-  const testimonials = liveReviews ?? staticTestimonials;
 
   const servicesSchema = services.map((s) => ({
     "@context": "https://schema.org",
     "@type": "Service",
     name: s.title,
     description: s.blurb,
+    ...("href" in s ? { url: `${site.url}${s.href}` } : FLAGSHIP.has(s.slug) ? { url: `${site.url}/services/${s.slug}` } : {}),
     provider: { "@id": `${site.url}/#business` },
     serviceType: "Fundraising / Benefit Auctioneering",
     areaServed: { "@type": "Country", name: "United States" },
@@ -57,12 +59,23 @@ export default async function Services() {
           </div>
 
           <ul className="space-y-10">
-            {services.map((s) => (
+            {services.map((s) => {
+              const href = "href" in s ? s.href : FLAGSHIP.has(s.slug) ? `/services/${s.slug}` : null;
+              return (
               <li key={s.slug}>
-                <h2 className="display-headline text-2xl text-coral italic md:text-3xl">{s.title}</h2>
+                <h2 className="display-headline text-2xl text-coral italic md:text-3xl">
+                  {href ? (
+                    <Link href={href} className="underline decoration-coral/30 underline-offset-[6px] hover:decoration-coral">
+                      {s.title}
+                    </Link>
+                  ) : (
+                    s.title
+                  )}
+                </h2>
                 <p className="mt-3 text-base leading-relaxed text-plum">{s.blurb}</p>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -79,11 +92,12 @@ export default async function Services() {
         <div className="grid md:grid-cols-2">
           <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[720px] bg-forest">
             <Image
-              src="/images/emily-stage.jpg"
-              alt="Emily Preble speaking at a nonprofit fundraising event"
+              src="/images/events/orchestra-stage.jpg"
+              alt="Emily Preble at a clear podium on a concert hall stage, seen from behind, speaking to gala guests seated below the balconies"
               fill
+              quality={85}
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-[center_65%]"
             />
           </div>
 
@@ -92,19 +106,22 @@ export default async function Services() {
               Email me &amp; start telling your story.
             </h2>
 
-            <div className="mt-10">
-              <ContactForm onDark />
+            {/* Same HoneyBook inquiry form as the Contact page, so every
+                inquiry lands in HoneyBook. Sits on a cream panel because
+                the widget is styled in HoneyBook for a light background. */}
+            <div className="mt-10 bg-cream p-6 md:p-8">
+              <HoneybookForm />
             </div>
 
-            <ul className="mt-10 flex gap-8 text-sm text-coral">
+            <ul className="mt-10 flex gap-8 text-base text-cream">
               <li>
-                <a href={site.socials.instagram} target="_blank" rel="noopener" className="hover:text-cream">
+                <a href={site.socials.instagram} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-coral">
                   Instagram
                 </a>
               </li>
               <li>
-                <a href={site.socials.linkedin} target="_blank" rel="noopener" className="hover:text-cream">
-                  Linkedin
+                <a href={site.socials.linkedin} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-coral">
+                  LinkedIn
                 </a>
               </li>
             </ul>

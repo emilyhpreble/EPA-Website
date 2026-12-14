@@ -92,7 +92,7 @@ function LeadForm() {
     <section className="bg-plum py-24 text-cream">
       <div className="mx-auto max-w-md px-10">
         <div className="text-center">
-          <h1 className="display-headline text-4xl italic">Unlock the Full Library</h1>
+          <h1 className="display-headline text-4xl italic">Unlock the full library</h1>
           <p className="mt-4 text-base leading-relaxed text-cream/85">
             {guideTitle ? (
               <>

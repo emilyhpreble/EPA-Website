@@ -17,10 +17,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "build-the-team",
     title: "Building Successful Event Committees",
-    subtitle: "A Guide for Event Committees",
+    subtitle: "A guide for event committees",
     blurb:
       "Structure, roles, timelines, sponsorships and accountability for a committee that does the work.",
-    cta: "Open the Guide",
+    cta: "Open the guide",
     sections: [
       {
         title: "Why This Matters",
@@ -50,10 +50,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "table-host",
     title: "The Table Host Guide",
-    subtitle: "A Guide for Table Hosts",
+    subtitle: "A guide for table hosts",
     blurb:
       "What makes a great table host, who to invite, how to prepare your guests, what a great table does, and how to thank every guest afterward, including the ones who bid and didn't win.",
-    cta: "Open the Guide",
+    cta: "Open the guide",
     sections: [
       {
         title: "Why Table Hosts Matter",
@@ -80,10 +80,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "leading-the-charge",
     title: "Pre-Committed Giving",
-    subtitle: "Ensuring Paddle Raise Success",
+    subtitle: "Ensuring paddle raise success",
     blurb:
       "How to secure leadership gifts before the paddle raise begins, so the room follows their lead: benchmarks, timelines, call scripts, objection handling and templates.",
-    cta: "Open the Guide",
+    cta: "Open the guide",
     sections: [
       { title: "The Big Picture", snippet: "We are not asking people to fund line items. We are inviting them to fund impact." },
       {
@@ -108,10 +108,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "live-auction-101",
     title: "Live Auction 101",
-    subtitle: "A Guide to Selecting, Procuring and Selling Live Auction Items",
+    subtitle: "A guide to selecting, procuring, and selling live auction items",
     blurb:
       "Know your audience, build the dream item list, choose a procurement method, make the ask, and learn from the results.",
-    cta: "Open the Guide",
+    cta: "Open the guide",
     sections: [
       { title: "Introduction", snippet: "A successful live auction doesn't begin on stage. It begins with a keen understanding of your audience and thoughtful procurement." },
       {
@@ -132,10 +132,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "online-auction-playbook",
     title: "The Online Auction Playbook",
-    subtitle: "A Guide to Maximizing Your Silent Auction's ROI",
+    subtitle: "A guide to maximizing your silent auction's ROI",
     blurb:
       "How to replace the silent auction table with an online auction that reaches every supporter, plus a full promotion plan and ready-to-send templates.",
-    cta: "Open the Guide",
+    cta: "Open the guide",
     sections: [
       {
         title: "Introduction",
@@ -166,10 +166,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "underbid-recording",
     title: "Auction Data & Underbid Recording",
-    subtitle: "Learning from Non-Winning Bids",
+    subtitle: "Learning from non-winning bids",
     blurb:
       "How to capture every bid placed in your live auction, read what the numbers say, and turn losing bidders into your best cultivation list.",
-    cta: "Open the Guide",
+    cta: "Open the guide",
     sections: [
       {
         title: "Introduction",
@@ -184,10 +184,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "gratitude-plan",
     title: "Donor Gratitude and Stewardship",
-    subtitle: "A Framework for Donor Trust, Stewardship and Long-Term Revenue",
+    subtitle: "A framework for donor trust, stewardship, and long-term revenue",
     blurb:
       "A stewardship framework built on Thank, Show, Invite, with a donor timeline, ten donor tracks, receipt guidance, and plug-and-play templates.",
-    cta: "Open the Guide",
+    cta: "Open the guide",
     sections: [
       { title: "Why Gratitude Needs a System", snippet: "Most organizations are grateful for every gift they receive. Far fewer have a system for saying so." },
       {
@@ -202,10 +202,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "event-budget-calculator",
     title: "Event Budget Calculator",
-    subtitle: "A Planning Tool",
+    subtitle: "A planning tool",
     blurb:
       "Type your goal and your guest count. Get a one-page plan for sponsors, tickets, auctions, the paddle raise and games, with a PDF for your planning call.",
-    cta: "Open the Tool",
+    cta: "Open the tool",
     sections: [
       { title: "Your Goal and Your Guests", snippet: "Start with the number you need to raise. Everything else builds from these three boxes." },
       { title: "Your Money Mix", snippet: "Where your money comes from. These starting numbers fit most galas. Change any of them, but keep the total at 100%." },
@@ -215,10 +215,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "event-goal-builder",
     title: "Revenue Goal Tool",
-    subtitle: "Base, Stretch and Dream",
+    subtitle: "Base, stretch, and dream",
     blurb:
       "Enter your tickets, sponsors and giving units, pick the average gift you expect, and get your Base, Stretch and Dream goals with the math shown and a PDF for your planning call.",
-    cta: "Open the Tool",
+    cta: "Open the tool",
     sections: [
       { title: "What You Know", snippet: "Start with the money you can count on before the event: tickets plus sponsors equals what is locked in." },
       { title: "Your Room", snippet: "Giving units are tickets divided by 2. Then pick the average gift you expect, with event data shown as a guide." },
@@ -228,10 +228,10 @@ export const resourceGuides: ResourceGuide[] = [
   {
     slug: "event-data-analyzer",
     title: "Event Data Analyzer",
-    subtitle: "Reading Your Results",
+    subtitle: "Reading your results",
     blurb:
       "Put in what happened at your event (revenue, guest roster, clerking sheets and the underbid record) and get back a detailed report on what the data means, ready to download and share with your team.",
-    cta: "Open the Tool",
+    cta: "Open the tool",
     sections: [
       { title: "The Numbers", snippet: "What you set out to raise, and what you actually raised. Leave anything blank that doesn't apply. Blanks are ignored rather than counted as zero." },
       { title: "Live Auction Results", snippet: "The clerking card: what each lot sold for and who won it." },
