@@ -48,7 +48,7 @@ export const cityPages: CityPage[] = [
       "Austin is home. I live here, I plan here, and I call galas here, from park conservancy benefits to first-year PTA auctions. When your committee meets, I can be in the room. When your venue needs a walkthrough, I can be there that afternoon.",
       "That access matters most in the final weeks before your event, when small decisions about your run of show, your auction lineup, and your paddle raise add up to the difference between a good night and a record one.",
     ],
-    clientsTitle: "Austin galas I've partnered on",
+    clientsTitle: "Austin nonprofits I've partnered with",
     clients: [
       { org: "Pease Park Conservancy", event: "Luminarium" },
       { org: "Austin Waldorf School", event: "The Storied Trail" },
@@ -98,7 +98,7 @@ export const cityPages: CityPage[] = [
       "Houston gala season is a big stage. Ballrooms fill, tables sell by the dozen, and your guests have seen every kind of auction there is. To stand out, your program has to move people, and it has to move quickly.",
       "I partner with Houston nonprofits from the first planning call through the final paddle, so your live auction and paddle raise are built for your donors instead of borrowed from someone else's run of show.",
     ],
-    clientsTitle: "Houston galas I've partnered on",
+    clientsTitle: "Houston nonprofits I've partnered with",
     clients: [
       { org: "Family Houston", event: "Laughing Matters Gala" },
       { org: "Allies in Hope", event: "Hope for Houston Ball" },
@@ -143,7 +143,7 @@ export const cityPages: CityPage[] = [
       "San Antonio nonprofits know how to throw a party with heart. The best galas here feel like a family celebration, and guests give generously because they feel connected to the mission and to each other.",
       "I help San Antonio teams keep that warmth while building a live auction and paddle raise designed to raise more for the people you serve. It's a short drive from Austin, so in-person planning is easy to arrange.",
     ],
-    clientsTitle: "San Antonio galas I've partnered on",
+    clientsTitle: "San Antonio nonprofits I've partnered with",
     clients: [
       { org: "Orchestra San Antonio", event: "Savor the Music" },
       { org: "She Is Society", event: "10-Year Gala" },
@@ -183,7 +183,7 @@ export const cityPages: CityPage[] = [
       "Dallas galas set the bar for polish. Guests expect a program that runs on time, an auction that entertains, and an ask worthy of the room.",
       "I bring all three to North Texas nonprofits across Dallas, Fort Worth, and the communities in between, along with months of planning support before event night.",
     ],
-    clientsTitle: "North Texas galas I've partnered on",
+    clientsTitle: "North Texas nonprofits I've partnered with",
     clients: [{ org: "Top Achievers Foundation", event: "Gala at The Star in Frisco" }],
     section: {
       title: "How we work together",
