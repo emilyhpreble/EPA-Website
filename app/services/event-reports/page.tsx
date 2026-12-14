@@ -11,12 +11,14 @@ const QUOTE = reviewExcerpt(
 
 // Event Report teaser. Emily's approved copy, word for word. The full sample
 // report is her proprietary method: this page shows only these two images and
-// the four numbers. Every name and number in them is fictional.
+// three numbers. All of it comes from one real 2026 Event Report (client name
+// kept private), anonymized: names, item details, and the event are changed; the
+// numbers are real.
 
 const PATH = "/services/event-reports";
 const TITLE = "Post-Event Reports for Nonprofit Galas";
 const DESCRIPTION =
-  "Every bid, underbid, and table from your gala, turned into a report you can act on within two weeks. See a sample from a fictional event.";
+  "Every bid, underbid, and table from your gala, turned into a report you can act on within two weeks. See real results from a 2026 gala, shared anonymously.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,10 +29,9 @@ export const metadata: Metadata = {
 
 // Louize numbers: white for the money and growth, purple for the rates.
 const STATS = [
-  { value: "$204,400", tone: "text-white", label: "raised live", sub: "from the stage" },
-  { value: "70%", tone: "text-plum", label: "of households", sub: "bid or gave" },
-  { value: "126%", tone: "text-plum", label: "of stated value", sub: "paid by the room" },
-  { value: "+34%", tone: "text-white", label: "paddle raise growth", sub: "over last year" },
+  { value: "$195K+", tone: "text-white", label: "raised live", sub: "from the stage" },
+  { value: "161%", tone: "text-plum", label: "of stated value", sub: "paid by the room" },
+  { value: "+40%", tone: "text-white", label: "paddle raise growth", sub: "over last year" },
 ];
 
 const BULLETS = [
@@ -84,28 +85,28 @@ export default function EventReports() {
         </p>
         <figure className="mt-12">
         <Image
-          src="/images/event-report/heatmap-where-the-giving-sat.webp"
-          alt="Sample floor plan heat map from a fictional gala. Each table is shaded green by what it gave from the stage, so the strongest tables stand out at a glance."
-          width={2025}
-          height={1825}
+          src="/images/event-report/where-the-giving-sat-2026.webp"
+          alt="Floor plan heat map from a real 2026 gala, shared anonymously. Each of 43 tables is shaded green by what it gave from the stage, from $0 to $34,000, so the strongest tables stand out at a glance."
+          width={2024}
+          height={1628}
           loading="lazy"
           sizes="(max-width: 1024px) 100vw, 976px"
           className="h-auto w-full"
         />
-        <figcaption className="mt-3 text-sm text-muted">Sample from a fictional gala. Every name and number is made up.</figcaption>
+        <figcaption className="mt-3 text-sm text-muted">Real numbers from a 2026 gala. Names and details changed to protect our client.</figcaption>
         </figure>
       </section>
 
       {/* 2. Numbers band, live HTML */}
       <section className="bg-olive" aria-labelledby="sample-results">
         <h2 id="sample-results" style={{ ...UPRIGHT, fontFamily: "var(--font-sans)" }} className="px-6 pt-10 text-center text-sm font-semibold text-plum md:pt-12">
-          Sample results from a fictional gala
+          Real results from a 2026 gala
         </h2>
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-12 px-6 pt-8 pb-14 md:grid-cols-4 md:gap-y-0 md:px-12 md:pb-16">
+        <dl className="mx-auto grid max-w-5xl grid-cols-1 gap-y-12 px-6 pt-8 pb-14 sm:grid-cols-3 md:gap-y-0 md:px-12 md:pb-16">
           {STATS.map((s, i) => (
             <div
               key={s.value}
-              className={`flex flex-col-reverse items-center text-center ${i > 0 ? "md:border-l md:border-plum/25" : ""}`}
+              className={`flex flex-col-reverse items-center text-center ${i > 0 ? "sm:border-l sm:border-plum/25" : ""}`}
             >
               <dt className="mt-3 text-base leading-snug text-plum">
                 <span className="block font-semibold">{s.label}</span>
@@ -145,18 +146,18 @@ export default function EventReports() {
           </p>
         </div>
         <figure>
-        <a href="/images/event-report/live-auction-item-page.webp" target="_blank" rel="noopener" aria-label="Open the sample live auction item page full size">
+        <a href="/images/event-report/live-auction-item-2026.webp" target="_blank" rel="noopener" aria-label="Open the live auction item page full size">
         <Image
-          src="/images/event-report/live-auction-item-page.webp"
-          alt="Sample live auction item page from a fictional gala. A seating chart shows where five bidders sat, and a table puts each bidder's highest bid next to their paddle raise gift. Three gave more than they bid."
-          width={2025}
-          height={2485}
+          src="/images/event-report/live-auction-item-2026.webp"
+          alt="Live auction item page from a real 2026 gala, names changed. A seating chart shows where six bidders sat, and a table lists each bidder's paddle raise gift. The item, a private party with live music, sold at 188% of value, and all five bidders who didn't win still gave in the paddle raise."
+          width={1630}
+          height={2336}
           loading="lazy"
           sizes="(max-width: 768px) 100vw, 45vw"
           className="h-auto w-full"
         />
         </a>
-        <figcaption className="mt-3 text-sm text-muted">Sample from a fictional gala. Tap to open full size.</figcaption>
+        <figcaption className="mt-3 text-sm text-muted">From the same gala, names changed. Tap to open full size.</figcaption>
         </figure>
       </section>
 
@@ -173,7 +174,7 @@ export default function EventReports() {
       {/* 4. Sample note and the one call to action */}
       <section className="mx-auto max-w-3xl px-6 pb-20 text-center md:px-12 md:pb-28">
         <p className="text-base text-muted">
-          A sample from a fictional event. Your report goes to your development team only.
+          Shared anonymously for client confidentiality. Your report goes to your development team only.
         </p>
         <p className="mt-8 text-lg text-plum">Want to see a full sample report?</p>
         <a
