@@ -17,7 +17,7 @@ const questions: { ask: string; body: string[] }[] = [
     ask: "Do they specialize in fundraising?",
     body: [
       "A benefit auction is not an estate sale. A commercial auctioneer sells items. A benefit auctioneer builds generosity in a room full of people who came for dinner and a cause.",
-      "Look for the Benefit Auctioneer Specialist (BAS) designation from the National Auctioneers Association. It is training in fundraising events specifically: paddle raises, live auction strategy, and how donors decide to give.",
+      "Look for the Benefit Auctioneer Specialist (BAS) designation from the National Auction Association. It is training in fundraising events specifically: paddle raises, live auction strategy, and how donors decide to give.",
     ],
   },
   {

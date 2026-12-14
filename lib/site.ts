@@ -40,7 +40,7 @@ export const site = {
   // hand at the same time.
   // Never add a founding year or "first year in business" wording beside it.
   results: {
-    lifetimeRaised: 3_000_000,
+    lifetimeRaised: 3_500_000,
     firstYearMultiple: "2X",
   },
   calendly: "https://calendly.com/emilyprebleauctions",
