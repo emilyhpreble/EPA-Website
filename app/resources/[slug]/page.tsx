@@ -83,14 +83,14 @@ export default async function GuidePreview({
           <div className="mt-16 bg-white px-6 py-10 text-center sm:p-10">
             <p className="text-lg text-plum">
               {guide.cta === "Open the tool"
-                ? "Want the full interactive tool? It\u2019s free with a quick sign-up."
-                : "Want the full guide, with worked examples and templates? It\u2019s free with a quick sign-up."}
+                ? "The full interactive tool is reserved for EPA clients. Request access and I\u2019ll reach out to set up a call."
+                : "The full guide, with worked examples and templates, is reserved for EPA clients. Request access and I\u2019ll reach out to set up a call."}
             </p>
             <Link
               href={`/resources/unlock?next=/resources/${guide.slug}.html`}
               className="btn-primary mt-6"
             >
-              {guide.cta === "Open the tool" ? "Get access to the tool" : "Get access to the full guide"}
+              Request access
             </Link>
           </div>
         </div>

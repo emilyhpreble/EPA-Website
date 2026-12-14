@@ -249,10 +249,10 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <div>
             <h2 className="display-headline text-4xl text-plum md:text-5xl">
-              <Rich text="Start with a free guide" />
+              <Rich text="A look inside the client library" />
             </h2>
             <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-plum">
-              Planning on your own for now? Check out these guides to get you started.
+              Every client receives the full library of guides and tools. Here is a preview of what waits for your team.
             </p>
             <ul className="mt-8 space-y-6">
               {guides.map((g) => (

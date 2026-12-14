@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ACCESS_COOKIE, hasAccess } from "@/lib/libraryAccess";
 
-const COOKIE_NAME = "epa_resources_unlocked";
 const MAX_BYTES = 8 * 1024 * 1024; // 8MB, after the client's own downscale
 const MODEL = "claude-sonnet-5";
 
@@ -77,7 +77,7 @@ paddle drop: $1,950`,
 };
 
 export async function POST(req: NextRequest) {
-  const unlocked = req.cookies.get(COOKIE_NAME)?.value === "1";
+  const unlocked = await hasAccess(req.cookies.get(ACCESS_COOKIE)?.value);
   if (!unlocked) {
     return NextResponse.json({ error: "Not authorized." }, { status: 401 });
   }

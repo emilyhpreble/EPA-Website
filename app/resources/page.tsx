@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Free guides for nonprofit fundraising teams: event committees, pre-committed giving, live auction procurement, underbid data, donor stewardship, and a budget calculator.",
+    "Guides for nonprofit fundraising teams, reserved for EPA clients: event committees, pre-committed giving, live auction procurement, underbid data, donor stewardship, and a budget calculator.",
   alternates: { canonical: `${site.url}/resources` },
   openGraph: { url: `${site.url}/resources`, title: "Resources" },
 };
@@ -36,8 +36,9 @@ export default function Resources() {
           </p>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-cream/85">
             Practical guides for nonprofit teams running benefit auctions and fundraising
-            events, built from what actually works in the room. Free to use, from event
-            committee structure to the online auction to donor stewardship.
+            events, built from what actually works in the room, from event committee
+            structure to the online auction to donor stewardship. Anyone can preview them.
+            The full guides and tools are reserved for the teams I partner with.
           </p>
         </div>
       </section>
