@@ -39,15 +39,15 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "Licensed Texas benefit auctioneer (BAS) for nonprofit galas and school auctions in Austin, Houston, San Antonio, and South Texas. Clear, warm, funny, and built to raise more.",
     serviceType: "Benefit auctioneering",
-    tagline: "Bidding that feels like the [best part of the night].",
-    lead: "Your live auction lasts a few short minutes, and it can make or break the night. When done right, the live auction is a fantastic way to build trust and camaraderie with our audience. I prioritize connection, charisma, and the joy of generosity so that guests feel like part of a team and remember how good it feels to give!",
+    tagline: "Bidding that feels [irresistible].",
+    lead: "Your live auction is about [energy]. When done right, the live auction is a fantastic way to build trust and camaraderie with our audience. I prioritize connection, charisma, and the joy of generosity so that guests feel like part of a team. In our room, guests celebrate what they came to [give], not what they came to [get].",
     image: {
       src: "/images/events/live-auction-paddle-38.jpg",
       alt: "A gala guest cheers and holds paddle 38 high as her table celebrates a winning live auction bid under a glowing tent",
       position: "object-[28%_center]",
     },
     promise: {
-      headline: "Our guests already want to give. My job is to encourage them to give [just a little more].",
+      headline: "Our guests already want to give. My job is to inspire [one more bid], again and again.",
       body: "Energy and connection are the currency of a gala. I watch for the paddle that hesitates, the table that's smiling, and the friendly rivalry that needs one more nudge. What's more, having met donors during the happy hour, shaken hands, and started building connection with our crowd, our room already feels like old friends. Every live auction item is called with purpose, every bidder feels celebrated, and every dollar points back to your mission.",
     },
     stepsTitle: "How a live auction comes together",
@@ -81,9 +81,9 @@ export const servicePages: ServicePage[] = [
     },
     faqs: [
       {
-        question: "Do you talk fast like a traditional auctioneer?",
+        question: "Do you chant like a traditional auctioneer?",
         answer: [
-          "No. Benefit auctioneers leave the rapid-fire chant to livestock and commercial sales. My style is crowd-work forward, meaning each number is clear and conversational. When guests can hear, guests can bid confidently and stay connected to what's happening.",
+          "Yes and no. I talk fast, but I leave the rapid-fire chant to livestock and commercial sales. My style is tailored to your audience, so each number is quick but clear. Our crowd is sipping wine and enjoying an evening out! Nobody should strain to understand what they're bidding. When guests understand the ask, they bid confidently and stay connected to what's happening. I fill the room with crowd work and connection, not filler words.",
         ],
       },
       {
@@ -107,8 +107,8 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "A story-led paddle raise from a Texas benefit auctioneer (BAS) and trained journalist: mission interviews, giving levels, pre-committed gifts, and an appeal that moves your room. First-year clients average 2X their previous paddle raise.",
     serviceType: "Paddle raise and fund-a-need strategy",
-    tagline: "Impact examples collected like a journalist and [told like a storyteller.]",
-    lead: "I trained as a journalist, and I build every paddle raise the way a reporter builds a story. I interview the people closest to your mission, find the moment your guests will still be talking about on the drive home, and lead the room through it, level by level, until the last paddle comes down. For many of my partners, it becomes the most generous night in their history.",
+    tagline: "Impact stories [collected like a journalist] and [told like a storyteller.]",
+    lead: "I trained as a journalist, and I build every paddle raise the way a reporter builds a story. I interview the people closest to your mission, find the most impactful stories, and connect them to why each guest's gift matters. For many of my clients, it becomes the most generous appeal in their event history.",
     image: {
       src: "/images/emily-microphone.jpg",
       alt: "Emily Preble smiling at a clear podium with a microphone, wearing a black dress",
@@ -116,7 +116,7 @@ export const servicePages: ServicePage[] = [
     },
     statsTitle: "The paddle raise is where [generosity runs deepest.]",
     statsIntro:
-      "A live auction can only sell what’s on the block. A paddle raise is limited only by how much your guests care, which is why it’s so often the biggest number of the night.",
+      "A live auction invites guests to give to [get]. A paddle raise invites them to give simply to [give], which is the reason we gather in the first place. What’s more, a live auction lot usually has one winner, maybe two. During the paddle raise, we can invite [everyone] in our room to give, regardless of their spending capacity. By telling the right story, we can inspire and celebrate participation across the entire room, whether a guest gives $10,000 or $100. Every guest leaves knowing they made a difference, and exactly what their gift made possible.",
     stat: {
       value: "2X",
       label: "average paddle raise growth in a client’s first year, compared with the year before",
@@ -124,25 +124,25 @@ export const servicePages: ServicePage[] = [
     statsNote: "From EPA Event Reports.",
     promise: {
       headline: "Every mission has a story worth funding. [I go find it.]",
-      body: "Journalism taught me that the best story is rarely the one in the annual report. It’s the detail a teacher mentions on the way out of the interview, or the one sentence from a family that changes the temperature of a room. I go looking for that detail. Then we build your giving levels around it, line up the first gifts before the doors open, and I lead your guests from the top level to the last paddle with warmth, humor, and urgency. Your guests won’t feel pressured. They’ll feel invited into something worth funding.",
+      body: "Telling your story authentically is the key to a successful paddle raise. Anyone can read boilerplate website copy or skim the numbers in an annual report, your donors included. At our event, we want guests to hear something they couldn’t hear anywhere else. We show the true impact of their generosity not through numbers or new initiatives, but through the [people] whose lives look different because of your work. To find these stories, I spend hours with beneficiaries, volunteers, and staff to learn what makes your mission matter. On stage, I share the moment a client’s life changed because of your work, and how each gift makes more of those moments possible. We build our giving levels around the people and their “why,” line up anchor gifts before the doors open, and lead guests from the top level to the last paddle with warmth, heart, and urgency. Your guests will leave knowing [exactly] why your organization exists, and excited to become ambassadors for your cause.",
     },
     stepsTitle: "How we build your paddle raise",
     steps: [
       {
         title: "Report the story",
-        body: "I interview the people closest to your work the way a journalist would: open questions, careful listening, and follow-ups that go past the talking points. We come away with a true, current story your guests have never heard, and the details that make them lean in.",
+        body: "I interview the people closest to your work the way a journalist would: open questions, careful listening, and follow-ups that go past the basic talking points. We come away with a true, current story your guests have never heard, and the details that make them lean in.",
       },
       {
         title: "Build the giving plan",
-        body: "We set giving levels that fit your goal and your room, from a top gift that sets the pace down to a level every guest can join. Each level gets its own impact line, because a specific “$500 covers…” moves a room more than any adjective.",
+        body: "We set giving levels that fit your goal and your room, from a top gift that sets the pace down to a level every guest can join. Each level gets its own impact line, because a specific “$500 covers…” moves a room more than boilerplate copy.",
       },
       {
         title: "Secure the first paddles",
-        body: "We line up pre-committed gifts and matches before the night, so the opening paddles set the tone and the room feels momentum from the very first level. At one gala, a single match on one level drew 16 gifts on its own.",
+        body: "We line up pre-committed gifts and matches before the night, so the opening paddles set the tone and the room feels momentum from the very first level.",
       },
       {
         title: "Lead the moment",
-        body: "On the night, I tell the story, call each level with clarity, and celebrate donors as the total climbs. My ringmen and clerk catch and record every paddle, so no gift goes unthanked.",
+        body: "On the night, I tell the story, call each level with clarity, and celebrate every donor as the total climbs. My ringmen and clerk catch and record every paddle, so no gift goes unthanked.",
       },
       {
         title: "Report the results",
@@ -190,13 +190,14 @@ export const servicePages: ServicePage[] = [
       {
         question: "Is a fund-a-need the same as a paddle raise?",
         answer: [
-          "Yes. A fund-a-need, a paddle raise, and a mission moment all describe the same thing: a direct appeal where guests give at set dollar levels and receive nothing in return except the joy of funding your mission.",
+          "Yes. A fund-a-need, a paddle raise, and a special appeal all describe the same thing: a direct appeal where guests give at set dollar levels and receive nothing in return except the joy of funding your mission.",
+          "A mission moment is something different. It is the story your guests hear before the ask, told through a speaker, a video, or a voice from the people you serve, so they understand exactly why their gift matters.",
         ],
       },
       {
         question: "What makes your paddle raise different?",
         answer: [
-          "Most appeals are built from the annual report. Mine are reported. I interview the people closest to your work, find the story your guests haven’t heard, and build every giving level around it. Then I lead it with the pacing and energy of a live auction, and I measure it afterward, gift by gift, so next year starts smarter.",
+          "Most appeals are built from a website and an annual report. Mine are built from real conversations with the people you serve, reported like a journalist. I interview the people closest to your work, find the story your guests haven’t heard, and build giving levels around it. Because I gathered your story myself, I can tell it from the heart, and guests feel the difference.",
         ],
       },
       {
@@ -206,9 +207,9 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
-        question: "Will our guests feel pressured?",
+        question: "Will our guests feel pressured or awkward?",
         answer: [
-          "No. Pressure makes a room defensive. I give guests a reason to give, a clear way to do it, and a celebration every time a paddle goes up. Generosity grows from connection, not obligation.",
+          "No to both. A moment is only as awkward as the person leading it. When your room trusts the person on stage, there are no sticky spots. As for pressure, my job is to make giving feel [irresistible], not mandatory! Pressure makes a room defensive. I give guests a reason to give, a clear way to give, and a celebration every time a paddle goes up. Generosity grows from connection and authenticity, not obligation or guilt.",
         ],
       },
       {
@@ -235,7 +236,7 @@ export const servicePages: ServicePage[] = [
     },
     promise: {
       headline: "Every minute of your program should [earn its place.]",
-      body: "Each decision either adds revenue or takes away from our bottom line. We look at your event the way your guests will feel it, trim what drags, and give every giving moment the time and energy it needs to land.",
+      body: "Every decision either builds [toward] our strategy or [away] from it. We look at your event through your guests' eyes. What feels slow? Where would a guest want more time? When do our guests like to chat? To give? To go home? Once we know what keeps the room connected, we can trim what drags and give every giving moment the time and energy it needs to land.",
     },
     stepsTitle: "How we plan your event",
     steps: [
@@ -245,7 +246,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Shape the night",
-        body: "We build a run of show that protects the energy in the room, places the live auction and paddle raise where guests are most ready, and keeps the program building toward our strategic pillars.",
+        body: "We build a run of show that protects the energy in the room, strategically places the live auction and paddle raise where guests are most ready, and keeps the program building toward our storytelling pillars.",
       },
       {
         title: "Build the team",
@@ -266,15 +267,37 @@ export const servicePages: ServicePage[] = [
     ],
     guides: ["event-goal-builder", "build-the-team", "table-host"],
     testimonial: {
-      author: "Edith Rodriguez",
+      author: "Dan Siefken",
       excerpt:
-        "Emily taught me so much about structuring our program, creating a smooth run of show, and making the most of our time with our guests. Her experience helped us feel prepared and confident, and her ability to connect with the room made the evening unforgettable.",
+        "Emily's work started months before the event. She helped us design our run of show and plan our fundraising activities. Her advice was wise and practical, and she gave it with excellent humor, which is rare these days.",
     },
+    voices: [
+      {
+        author: "Edith Rodriguez",
+        excerpt:
+          "Emily taught me so much about structuring our program, creating a smooth run of show, and making the most of our time with our guests. Her experience helped us feel prepared and confident, and her ability to connect with the room made the evening unforgettable.",
+      },
+      {
+        author: "Laura Queen",
+        excerpt:
+          "Emily has an incredible gift for making an event shine in areas you didn’t even realize needed polishing.",
+      },
+      {
+        author: "Sabina Corrigan",
+        excerpt:
+          "From an event planning perspective, she checked in every step of the way and offered helpful suggestions and planning tips to help the event run smoothly.",
+      },
+      {
+        author: "Mel Safi",
+        excerpt:
+          "She offered expert strategy and helped us structure our live AND silent auction items for maximum impact. She acted as a true consultant for our success, and by the time she stepped on stage, she felt like a part of our Bear Creek family.",
+      },
+    ],
     faqs: [
       {
         question: "When should we bring you in?",
         answer: [
-          "As soon as you have a date. The earlier we start, the more of the night we can shape together, from the goal to the guest list.",
+          "As soon as you have an event date. The earlier we start, the more of the night we can shape together, from the goal to the guest list.",
         ],
       },
       {
