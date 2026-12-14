@@ -5,8 +5,8 @@
 //
 // Rules for editing:
 // - Clients listed here were checked against Emily's Event Reports and
-//   Source of Truth docs (2026-12-14). Add a client only after their event
-//   has happened. Never put a dollar figure beside a client's name without
+//   Source of Truth docs (2026-12-14). Emily may also approve listing a booked
+//   client before their event (Headwaters, Locker Foundation, 2026-12-14). Never put a dollar figure beside a client's name without
 //   that client's OK.
 // - Testimonials are verbatim Google review excerpts (lib/reviews.ts).
 // - She Is Society stays off quote spots (Emily, 2026-12-14); listing the
@@ -59,6 +59,8 @@ export const cityPages: CityPage[] = [
       "The Charlie Center",
       "Abundant Life Foundation",
       "Folds of Honor",
+      "Headwaters School",
+      "The Locker Foundation",
     ],
     section: {
       title: "Standing out on a full calendar",
