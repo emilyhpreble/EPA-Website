@@ -18,7 +18,7 @@ const QUOTE = reviewExcerpt(
 const PATH = "/services/event-reports";
 const TITLE = "Post-Event Reports for Nonprofit Galas";
 const DESCRIPTION =
-  "Every bid, underbid, and table from your gala, turned into a report you can act on within two weeks. See real results from a 2026 gala, shared anonymously.";
+  "Every bid, underbid, and table from your gala, turned into a report you can act on within two weeks. See anonymized data from a real 2026 event.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -93,14 +93,14 @@ export default function EventReports() {
           sizes="(max-width: 1024px) 100vw, 976px"
           className="h-auto w-full"
         />
-        <figcaption className="mt-3 text-sm text-muted">Real numbers from a 2026 gala. Names and details changed to protect our client.</figcaption>
+        <figcaption className="mt-3 text-sm text-muted">Anonymized data from a real 2026 event.</figcaption>
         </figure>
       </section>
 
       {/* 2. Numbers band, live HTML */}
       <section className="bg-olive" aria-labelledby="sample-results">
         <h2 id="sample-results" style={{ ...UPRIGHT, fontFamily: "var(--font-sans)" }} className="px-6 pt-10 text-center text-sm font-semibold text-plum md:pt-12">
-          Real results from a 2026 gala
+          Anonymized results from a real 2026 event
         </h2>
         <dl className="mx-auto grid max-w-5xl grid-cols-1 gap-y-12 px-6 pt-8 pb-14 sm:grid-cols-3 md:gap-y-0 md:px-12 md:pb-16">
           {STATS.map((s, i) => (
@@ -157,7 +157,7 @@ export default function EventReports() {
           className="h-auto w-full"
         />
         </a>
-        <figcaption className="mt-3 text-sm text-muted">From the same gala, names changed. Tap to open full size.</figcaption>
+        <figcaption className="mt-3 text-sm text-muted">Anonymized data from the same event. Tap to open full size.</figcaption>
         </figure>
       </section>
 
@@ -174,7 +174,7 @@ export default function EventReports() {
       {/* 4. Sample note and the one call to action */}
       <section className="mx-auto max-w-3xl px-6 pb-20 text-center md:px-12 md:pb-28">
         <p className="text-base text-muted">
-          Shared anonymously for client confidentiality. Your report goes to your development team only.
+          Anonymized data from a real event. Your report goes to your development team only.
         </p>
         <p className="mt-8 text-lg text-plum">Want to see a full sample report?</p>
         <a
