@@ -57,6 +57,8 @@ export const cityPages: CityPage[] = [
       "Samaritan Center",
       "Santa Cruz Catholic Church & School",
       "The Charlie Center",
+      "Abundant Life Foundation",
+      "Folds of Honor",
     ],
     section: {
       title: "Standing out on a full calendar",
@@ -147,6 +149,7 @@ export const cityPages: CityPage[] = [
     clients: [
       "Orchestra San Antonio",
       "She Is Society",
+      "Animal Defense League of Texas",
     ],
     section: {
       title: "Your first paddle raise starts here",
