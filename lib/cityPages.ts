@@ -55,6 +55,8 @@ export const cityPages: CityPage[] = [
       { org: "St. Austin Catholic School", event: "City Lights Gala" },
       { org: "Bear Creek Elementary PTA", event: "Bear Creek Gala" },
       { org: "Samaritan Center", event: "Hope for Heroes Benefit" },
+      { org: "Santa Cruz Catholic Church & School", event: "The Legacy Gala" },
+      { org: "The Charlie Center", event: "Navigating Home" },
     ],
     section: {
       title: "Standing out on a full calendar",
@@ -181,6 +183,8 @@ export const cityPages: CityPage[] = [
       "Dallas galas set the bar for polish. Guests expect a program that runs on time, an auction that entertains, and an ask worthy of the room.",
       "I bring all three to North Texas nonprofits across Dallas, Fort Worth, and the communities in between, along with months of planning support before event night.",
     ],
+    clientsTitle: "North Texas galas I've partnered on",
+    clients: [{ org: "Top Achievers Foundation", event: "Gala at The Star in Frisco" }],
     section: {
       title: "How we work together",
       body: [
