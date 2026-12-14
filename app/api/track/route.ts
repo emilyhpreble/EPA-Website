@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { classifySource, deviceOf, isAnyBot } from "@/lib/analytics/classify";
-import { bump, isUntracked, K, visitorId } from "@/lib/analytics/record";
+import { bump, isUntracked, K, saveTrail, visitorId } from "@/lib/analytics/record";
 import { DASH_COOKIE, isOwner } from "@/lib/analytics/auth";
 
 // Receives page views and clicks from components/SiteTracker.tsx.
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
         if (city && cc === "US") fields[`city:${decodeURIComponent(city)}, ${region ?? ""}`] = 1;
       }
     }
-    await bump(fields, { visitor: await visitorId(ip, ua) });
+    await Promise.all([bump(fields, { visitor: await visitorId(ip, ua) }), saveTrail(body.trail)]);
     return done;
   }
 
@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
       { [`click:${body.name}`]: 1 },
       { log: { key: K.clickLog, entry: { t: Date.now(), name: body.name, path } } },
     );
+    await saveTrail(body.trail);
   }
   return done;
 }

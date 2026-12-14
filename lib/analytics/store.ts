@@ -16,7 +16,12 @@ export interface Store {
   hgetallMany(keys: string[]): Promise<(Record<string, number> | null)[]>;
   pfcount(keys: string[]): Promise<number>;
   lrange(key: string, count: number): Promise<string[]>;
+  hset(key: string, field: string, value: string): Promise<unknown>;
+  hvalsMany(keys: string[]): Promise<string[][]>;
 }
+
+// The Upstash client parses JSON values on read; hand back strings either way.
+const asString = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v));
 
 function redisStore(redis: Redis): Store {
   return {
@@ -40,17 +45,29 @@ function redisStore(redis: Redis): Store {
     pfcount: async (keys) => (keys.length ? redis.pfcount(keys[0], ...keys.slice(1)) : 0),
     lrange: async (k, count) => {
       const rows = await redis.lrange<unknown>(k, 0, count - 1);
-      // The client parses JSON values on read; hand back strings either way.
-      return rows.map((r) => (typeof r === "string" ? r : JSON.stringify(r)));
+      return rows.map(asString);
+    },
+    hset: (k, f, v) => redis.hset(k, { [f]: v }),
+    hvalsMany: async (keys) => {
+      if (keys.length === 0) return [];
+      const p = redis.pipeline();
+      keys.forEach((k) => p.hvals(k));
+      const rows = (await p.exec()) as (unknown[] | null)[];
+      return rows.map((r) => (r ?? []).map(asString));
     },
   };
 }
 
-type Mem = { h: Map<string, Map<string, number>>; s: Map<string, Set<string>>; l: Map<string, string[]> };
+type Mem = {
+  h: Map<string, Map<string, number>>;
+  s: Map<string, Set<string>>;
+  l: Map<string, string[]>;
+  hs: Map<string, Map<string, string>>;
+};
 
 function memoryStore(): Store {
   const g = globalThis as unknown as { __epaMem?: Mem };
-  const m = (g.__epaMem ??= { h: new Map(), s: new Map(), l: new Map() });
+  const m = (g.__epaMem ??= { h: new Map(), s: new Map(), l: new Map(), hs: new Map() });
   return {
     hincrby: async (k, f, n) => {
       const h = m.h.get(k) ?? new Map<string, number>();
@@ -75,6 +92,12 @@ function memoryStore(): Store {
       return u.size;
     },
     lrange: async (k, count) => (m.l.get(k) ?? []).slice(0, count),
+    hset: async (k, f, v) => {
+      const h = m.hs.get(k) ?? new Map<string, string>();
+      h.set(f, v);
+      m.hs.set(k, h);
+    },
+    hvalsMany: async (keys) => keys.map((k) => [...(m.hs.get(k)?.values() ?? [])]),
   };
 }
 

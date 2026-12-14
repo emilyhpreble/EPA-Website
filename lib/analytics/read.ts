@@ -84,3 +84,74 @@ export function group(totals: Record<string, number>, prefix: string): Row[] {
 export function sum(totals: Record<string, number>, prefix: string): number {
   return group(totals, prefix).reduce((n, r) => n + r.value, 0);
 }
+
+// ---------- Visitor journeys ----------
+
+export type Journey = { t: number; u: number; steps: string[] };
+export type Journeys = {
+  count: number;
+  avgPages: number;
+  onePage: number; // share of journeys that viewed a single page
+  top: Row[]; // full paths, most common first (label = steps joined by "\u0000")
+  next: { from: string; total: number; to: Row[] }[];
+  exits: Row[];
+  booked: Journey[]; // journeys that reached a booking action, newest first
+  recent: Journey[];
+};
+
+export const BOOKING_ACTIONS = ["!strategy-call", "!inquiry-form-view", "!library-lead"];
+const isPage = (s: string) => s.startsWith("/");
+
+export async function loadJourneys(days: string[]): Promise<Journeys> {
+  const store = getStore();
+  const out: Journeys = { count: 0, avgPages: 0, onePage: 0, top: [], next: [], exits: [], booked: [], recent: [] };
+  if (!store) return out;
+
+  const rows = (await store.hvalsMany(days.map(K.trail))).flat();
+  const all: Journey[] = [];
+  for (const r of rows) {
+    try {
+      const j = JSON.parse(r) as { t: number; u?: number; s: string[] };
+      if (Array.isArray(j.s) && j.s.length) all.push({ t: j.t, u: j.u ?? j.t, steps: j.s });
+    } catch {
+      /* skip */
+    }
+  }
+  if (!all.length) return out;
+
+  const tally = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
+  const toRows = (m: Map<string, number>) =>
+    [...m].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
+
+  const paths = new Map<string, number>();
+  const exits = new Map<string, number>();
+  const moves = new Map<string, Map<string, number>>();
+  let pages = 0;
+  let single = 0;
+  for (const j of all) {
+    const p = j.steps.filter(isPage);
+    pages += p.length;
+    if (p.length === 1) single++;
+    tally(paths, j.steps.join("\u0000"));
+    if (p.length) tally(exits, p[p.length - 1]);
+    // Next page after each page (actions are skipped here).
+    for (let i = 0; i < p.length; i++) {
+      const m = moves.get(p[i]) ?? new Map<string, number>();
+      tally(m, p[i + 1] ?? "(left the site)");
+      moves.set(p[i], m);
+    }
+  }
+
+  const byRecent = (a: Journey, b: Journey) => b.u - a.u;
+  out.count = all.length;
+  out.avgPages = pages / all.length;
+  out.onePage = single / all.length;
+  out.top = toRows(paths);
+  out.exits = toRows(exits);
+  out.next = [...moves]
+    .map(([from, m]) => ({ from, total: [...m.values()].reduce((a, b) => a + b, 0), to: toRows(m) }))
+    .sort((a, b) => b.total - a.total);
+  out.booked = all.filter((j) => j.steps.some((s) => BOOKING_ACTIONS.includes(s))).sort(byRecent);
+  out.recent = [...all].sort(byRecent);
+  return out;
+}
