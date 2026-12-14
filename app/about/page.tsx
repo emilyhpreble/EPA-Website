@@ -135,11 +135,21 @@ export default function About() {
 
         {/* EVENT PHOTOS: Emily and her team on event night, then the payoff */}
         <section className="mx-auto max-w-6xl px-6 pb-10">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="relative aspect-[3/2] overflow-hidden bg-plum md:aspect-[2/1]">
+            <Image
+              src="/images/events/luminarium-team-close.jpg"
+              alt="Emily Preble in a cowboy hat and green polka dot dress with her event team at an outdoor gala"
+              fill
+              quality={85}
+              sizes="(max-width: 1152px) 100vw, 1152px"
+              className="object-cover"
+            />
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div className="relative aspect-[3/2] overflow-hidden bg-plum">
               <Image
-                src="/images/events/luminarium-team.jpg"
-                alt="Emily Preble in a cowboy hat and green polka dot dress with her team at an outdoor gala"
+                src="/images/events/luminarium-ringman.jpg"
+                alt="A ringman in a cowboy hat cheers and points to a winning bidder as guests at a gala table celebrate"
                 fill
                 quality={85}
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -148,8 +158,8 @@ export default function About() {
             </div>
             <div className="relative aspect-[3/2] overflow-hidden bg-plum">
               <Image
-                src="/images/events/luminarium-ringman.jpg"
-                alt="A ringman in a cowboy hat cheers and points to a winning bidder as guests at a gala table celebrate"
+                src="/images/events/live-auction-paddle-38.jpg"
+                alt="A gala guest cheers and holds paddle 38 high as her table celebrates a winning live auction bid under a glowing tent"
                 fill
                 quality={85}
                 sizes="(max-width: 768px) 100vw, 50vw"
