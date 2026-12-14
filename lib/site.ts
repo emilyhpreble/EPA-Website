@@ -51,7 +51,7 @@ export const site = {
   // public/resources/strategy-call.js hardcodes the same URL for the
   // standalone guide files; change both together.
   strategyCall: "https://calendly.com/emilyprebleauctions/quick-connect",
-  email: "hello@emilyprebleauctions.com",
+  email: "emily@emilyprebleauctions.com",
   // Same order as the Wix menu, so returning visitors find what they know.
   nav: [
     { href: "/", label: "Home" },
