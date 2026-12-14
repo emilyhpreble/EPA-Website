@@ -125,10 +125,10 @@ export const services = [
       "Commanding the room with charisma, clarity, and confidence to raise the funds you need and make giving feel like fun.",
   },
   {
-    slug: "fund-a-need-coaching",
-    title: "Fund-a-Need Coaching",
+    slug: "paddle-raise",
+    title: "Story-Led Paddle Raise",
     blurb:
-      "Partnering with your team to craft a high-impact, emotionally resonant appeal that connects your audience to the mission.",
+      "Impact stories collected like a journalist and told like a storyteller, so your guests have a reason to give and a paddle raise they remember.",
   },
   {
     slug: "pre-event-strategy",
@@ -141,6 +141,13 @@ export const services = [
     title: "Event Reports",
     blurb:
       "Every bid, underbid, and table from your night, turned into a clear report within two weeks, so you know who to thank first and how to raise more next year.",
+  },
+  {
+    slug: "guides-takeaways",
+    title: "Guides & Strategic Takeaways",
+    href: "/resources",
+    blurb:
+      "Providing your team with tools that go the distance: donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more. Each one makes next year's event easier than the last.",
   },
   {
     slug: "scriptwriting-messaging",
@@ -159,12 +166,6 @@ export const services = [
     title: "Branded Materials & Visual Assets",
     blurb:
       "Designing custom, on-brand visuals and materials to elevate and polish every touchpoint of your event, whether it's signage, slide decks, social graphics, banners, or custom donor thank you notes.",
-  },
-  {
-    slug: "guides-takeaways",
-    title: "Guides & Strategic Takeaways",
-    blurb:
-      "Providing your team with tools that go the distance: donor mindset guides, gratitude planning worksheets, auction planning checklists, silent auction best practices, item acquisition strategies, and more. Each one makes next year's event easier than the last.",
   },
 ] as const;
 

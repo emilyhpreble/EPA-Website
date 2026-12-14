@@ -32,7 +32,7 @@ const serif = localFont({
 // ranked since 2025. Change them deliberately, not by accident.
 const homeTitle = `${site.name} | Texas Benefit Auctioneer (Austin, Houston, San Antonio)`;
 const homeDescription =
-  "Benefit Auctioneer Specialist (BAS) serving Austin, Houston, San Antonio, and South Texas nonprofits. Live auctions, fund-a-need coaching, and full-cycle gala strategy that raises more.";
+  "Benefit Auctioneer Specialist (BAS) serving Austin, Houston, San Antonio, and South Texas nonprofits. Live auctions, story-led paddle raises, and full-cycle gala strategy that raises more.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
