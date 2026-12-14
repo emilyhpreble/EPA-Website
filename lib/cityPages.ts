@@ -43,7 +43,7 @@ export const cityPages: CityPage[] = [
     metaTitle: "Austin Benefit Auctioneer for Galas | Emily Preble Auctions",
     metaDescription:
       "Austin-based benefit auctioneer (BAS, TX License #18523) for galas and school auctions: live auctions, story-led paddle raises, and planning from day one.",
-    headline: { upright: "Austin ", italic: "Benefit Auctioneer" },
+    headline: { upright: "Austin ", italic: "benefit auctioneer" },
     intro: [
       "Austin is home. I live here, I plan here, and I call galas here, from park conservancy benefits to first-year PTA auctions. When your committee meets, I can be in the room. When your venue needs a walkthrough, I can be there that afternoon.",
       "That access matters most in the final weeks before your event, when small decisions about your run of show, your auction lineup, and your paddle raise add up to the difference between a good night and a record one.",
@@ -95,7 +95,7 @@ export const cityPages: CityPage[] = [
     metaTitle: "Houston Benefit Auctioneer for Galas | Emily Preble Auctions",
     metaDescription:
       "Benefit auctioneer and emcee for Houston nonprofit galas (BAS, TX License #18523): live auctions, story-led paddle raises, and planning support from the start.",
-    headline: { upright: "Houston ", italic: "Benefit Auctioneer" },
+    headline: { upright: "Houston ", italic: "benefit auctioneer" },
     intro: [
       "Houston gala season is a big stage. Ballrooms fill, tables sell by the dozen, and your guests have seen every kind of auction there is. To stand out, your program has to move people, and it has to move quickly.",
       "I partner with Houston nonprofits from the first planning call through the final paddle, so your live auction and paddle raise are built for your donors instead of borrowed from someone else's run of show.",
@@ -140,7 +140,7 @@ export const cityPages: CityPage[] = [
     metaTitle: "San Antonio Benefit Auctioneer | Emily Preble Auctions",
     metaDescription:
       "Benefit auctioneer for San Antonio nonprofit galas (BAS, TX License #18523). Live auctions, first-time and rebuilt paddle raises, and planning from day one.",
-    headline: { upright: "San Antonio ", italic: "Benefit Auctioneer" },
+    headline: { upright: "San Antonio ", italic: "benefit auctioneer" },
     intro: [
       "San Antonio nonprofits know how to throw a party with heart. The best galas here feel like a family celebration, and guests give generously because they feel connected to the mission and to each other.",
       "I help San Antonio teams keep that warmth while building a live auction and paddle raise designed to raise more for the people you serve. It's a short drive from Austin, so in-person planning is easy to arrange.",
@@ -182,7 +182,7 @@ export const cityPages: CityPage[] = [
     metaTitle: "Dallas Benefit Auctioneer for Galas | Emily Preble Auctions",
     metaDescription:
       "Benefit auctioneer for Dallas-Fort Worth nonprofit galas (BAS, TX License #18523): live auctions, story-led paddle raises, and months of planning support.",
-    headline: { upright: "Dallas ", italic: "Benefit Auctioneer" },
+    headline: { upright: "Dallas ", italic: "benefit auctioneer" },
     intro: [
       "Dallas galas set the bar for polish. Guests expect a program that runs on time, an auction that entertains, and an ask worthy of the room.",
       "I bring all three to North Texas nonprofits across Dallas, Fort Worth, and the communities in between, along with months of planning support before event night.",

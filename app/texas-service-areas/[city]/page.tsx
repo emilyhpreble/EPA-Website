@@ -38,6 +38,19 @@ export default async function CityPageView({ params }: Props) {
   const path = `/texas-service-areas/${page.slug}`;
   const quote = page.testimonial ? reviewExcerpt(page.testimonial.author, page.testimonial.excerpt) : null;
   const otherCities = cityPages.filter((c) => c.slug !== page.slug);
+  // Service taglines mark italics with [brackets]; here they read as plain sentences.
+  const services = [
+    ...servicePages.map((sp) => ({
+      href: `/services/${sp.slug}`,
+      title: sp.title,
+      line: sp.tagline.replace(/[[\]]/g, ""),
+    })),
+    {
+      href: "/services/event-reports",
+      title: "Post-Event Reports",
+      line: "Every bid, underbid, and table, turned into a report you can act on.",
+    },
+  ];
 
   const schema = [
     {
@@ -77,12 +90,7 @@ export default async function CityPageView({ params }: Props) {
       {/* HERO */}
       <section className="pattern-flood py-24 text-cream">
         <div className="mx-auto max-w-4xl px-10">
-          <nav aria-label="Breadcrumb" className="text-sm font-semibold uppercase tracking-wider text-cream/80">
-            <Link href="/texas-service-areas" className="hover:text-cream">Service Areas</Link>
-            <span aria-hidden> / </span>
-            <span>{page.city}</span>
-          </nav>
-          <h1 className="display-headline mt-6 text-5xl md:text-6xl">
+          <h1 className="display-headline text-5xl md:text-6xl">
             <span className="not-italic">{page.headline.upright}</span>
             <em className="italic">{page.headline.italic}</em>
           </h1>
@@ -103,9 +111,12 @@ export default async function CityPageView({ params }: Props) {
           {page.clients && page.clients.length > 0 && (
             <div>
               <h2 className="display-headline text-4xl text-plum">{page.clientsTitle}</h2>
-              <ul className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              <ul className="mt-8 grid border-t border-plum/20 sm:grid-cols-2 sm:gap-x-12">
                 {page.clients.map((c) => (
-                  <li key={c} className="border-l-2 border-coral pl-4 text-base font-semibold text-plum">
+                  <li
+                    key={c}
+                    className="display-headline display-headline-upright border-b border-plum/20 py-4 text-2xl leading-snug text-plum"
+                  >
                     {c}
                   </li>
                 ))}
@@ -124,19 +135,18 @@ export default async function CityPageView({ params }: Props) {
 
           <div>
             <h2 className="display-headline text-4xl text-plum">How I can help</h2>
-            <ul className="mt-6 space-y-3 text-base text-plum">
-              {servicePages.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="font-semibold underline decoration-plum/30 underline-offset-4 hover:decoration-coral">
+            <ul className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+              {services.map((s) => (
+                <li key={s.href} className="border-t border-plum/20 pt-5">
+                  <Link
+                    href={s.href}
+                    className="text-lg font-semibold text-plum underline decoration-plum/30 underline-offset-4 hover:decoration-coral"
+                  >
                     {s.title}
                   </Link>
+                  <p className="mt-2 text-base leading-relaxed text-plum">{s.line}</p>
                 </li>
               ))}
-              <li>
-                <Link href="/services/event-reports" className="font-semibold underline decoration-plum/30 underline-offset-4 hover:decoration-coral">
-                  Post-Event Reports
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
