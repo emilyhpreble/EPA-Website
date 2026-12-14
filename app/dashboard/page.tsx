@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { DASH_COOKIE, dashToken } from "@/lib/analytics/auth";
-import { group, loadReport, sum, type Row, type LogEntry } from "@/lib/analytics/read";
+import { group, lastDays, loadJourneys, loadReport, sum, type Journey, type Journeys, type Row, type LogEntry } from "@/lib/analytics/read";
 import { TZ } from "@/lib/analytics/record";
 import { LoginForm } from "./LoginForm";
 
@@ -39,6 +39,24 @@ const when = (t: number) =>
   new Date(t).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const pageName = (p: string) => (p === "/" ? "Home" : p);
 
+// Plain names for journey steps: "/services/paddle-raise" reads "Paddle raise".
+const STEP_ACTIONS: Record<string, string> = {
+  "!strategy-call": "Clicked strategy call",
+  "!inquiry-form-view": "Saw inquiry form",
+  "!library-lead": "Signed up for library",
+  "!email": "Clicked email",
+  "!phone": "Clicked phone",
+};
+function stepName(s: string): string {
+  if (s.startsWith("!")) return STEP_ACTIONS[s] ?? s.slice(1);
+  if (s === "/") return "Home";
+  if (s === "/resources") return "Resource Library";
+  if (s === "/faq") return "FAQ";
+  const words = (s.split("/").filter(Boolean).pop() ?? s).replace(/-/g, " ");
+  const name = words.charAt(0).toUpperCase() + words.slice(1);
+  return s.startsWith("/resources/") ? `Guide: ${name}` : name;
+}
+
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
   const token = await dashToken();
   const jar = await cookies();
@@ -60,7 +78,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   const { range: r } = await searchParams;
   const range = RANGES.includes(Number(r)) ? Number(r) : 30;
-  const rep = await loadReport(range);
+  const [rep, journeys] = await Promise.all([loadReport(range), loadJourneys(lastDays(range))]);
   const t = rep.totals;
 
   if (!rep.connected) {
@@ -152,6 +170,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </Card>
       </div>
 
+      <JourneysCard j={journeys} />
+
       <Card
         title="AI search"
         sub="Every time an AI tool reads your site. Live lookups happen when someone asks ChatGPT, Claude, Perplexity and others a question and the AI opens your page to answer it."
@@ -223,6 +243,113 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </ul>
       </Card>
     </Shell>
+  );
+}
+
+function JourneysCard({ j }: { j: Journeys }) {
+  return (
+    <Card
+      title="Visitor journeys"
+      sub="The path each visit took through your site, in order, from the first page to the last. Coral steps are actions. Each visit is one browser tab, kept anonymous."
+    >
+      {j.count === 0 ? (
+        <p className="text-sm text-muted">Journeys start counting with the next visit.</p>
+      ) : (
+        <>
+          <dl className="flex flex-wrap gap-x-12 gap-y-4 text-plum">
+            <Stat label="Journeys" value={fmt(j.count)} />
+            <Stat label="Pages per visit" value={j.avgPages.toFixed(1)} />
+            <Stat label="Left after one page" value={`${Math.round(j.onePage * 100)}%`} />
+            <Stat label="Reached a booking action" value={fmt(j.booked.length)} />
+          </dl>
+
+          <div className="mt-10 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold text-plum">Most common journeys</h3>
+              <ol className="mt-4 divide-y divide-cream">
+                {j.top.slice(0, 10).map((r) => (
+                  <li key={r.label} className="flex justify-between gap-4 py-3">
+                    <Path steps={r.label.split("\u0000")} />
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-plum">{fmt(r.value)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-plum">Where people go next</h3>
+              <p className="text-xs text-muted">From your busiest pages, the next step people took</p>
+              <div className="mt-4 space-y-8">
+                {j.next.slice(0, 4).map((n) => (
+                  <div key={n.from}>
+                    <p className="mb-3 text-sm text-plum">
+                      After <strong>{stepName(n.from)}</strong>
+                      <span className="text-muted"> · {fmt(n.total)} views</span>
+                    </p>
+                    <Bars rows={n.to.map((r) => ({ ...r, label: stepName(r.label) }))} limit={4} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold text-plum">Journeys that reached a booking action</h3>
+              <p className="text-xs text-muted">Strategy call click, inquiry form seen, or library sign-up</p>
+              <JourneyLog entries={j.booked.slice(0, 10)} empty="None yet in this range." />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-plum">Latest journeys</h3>
+              <JourneyLog entries={j.recent.slice(0, 10)} />
+            </div>
+          </div>
+
+          <div className="mt-12 max-w-xl">
+            <h3 className="text-sm font-semibold text-plum">Where visits end</h3>
+            <p className="text-xs text-muted">The last page people saw before leaving</p>
+            <div className="mt-4">
+              <Bars rows={j.exits.map((r) => ({ ...r, label: stepName(r.label) }))} limit={8} />
+            </div>
+          </div>
+        </>
+      )}
+    </Card>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="mt-1 text-3xl font-semibold tabular-nums">{value}</dd>
+    </div>
+  );
+}
+
+function Path({ steps }: { steps: string[] }) {
+  return (
+    <p className="text-sm leading-relaxed text-plum">
+      {steps.map((s, i) => (
+        <span key={i}>
+          {i > 0 && <span className="px-1.5 text-muted" aria-hidden="true">›</span>}
+          <span className={s.startsWith("!") ? "font-semibold text-coral-text" : undefined}>{stepName(s)}</span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function JourneyLog({ entries, empty }: { entries: Journey[]; empty?: string }) {
+  if (!entries.length) return empty ? <p className="mt-4 text-sm text-muted">{empty}</p> : null;
+  return (
+    <ul className="mt-4 divide-y divide-cream">
+      {entries.map((e, i) => (
+        <li key={i} className="flex justify-between gap-4 py-3">
+          <Path steps={e.steps} />
+          <span className="shrink-0 text-sm text-muted">{when(e.t)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
