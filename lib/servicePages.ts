@@ -190,7 +190,8 @@ export const servicePages: ServicePage[] = [
       {
         question: "Is a fund-a-need the same as a paddle raise?",
         answer: [
-          "Yes. A fund-a-need, a paddle raise, and a mission moment all describe the same thing: a direct appeal where guests give at set dollar levels and receive nothing in return except the joy of funding your mission.",
+          "Yes. A fund-a-need, a paddle raise, and a special appeal all describe the same thing: a direct appeal where guests give at set dollar levels and receive nothing in return except the joy of funding your mission.",
+          "A mission moment is something different. It is the story your guests hear before the ask, told through a speaker, a video, or a voice from the people you serve, so they understand exactly why their gift matters.",
         ],
       },
       {
@@ -266,9 +267,9 @@ export const servicePages: ServicePage[] = [
     ],
     guides: ["event-goal-builder", "build-the-team", "table-host"],
     testimonial: {
-      author: "Edith Rodriguez",
+      author: "Dan Siefken",
       excerpt:
-        "Emily taught me so much about structuring our program, creating a smooth run of show, and making the most of our time with our guests. Her experience helped us feel prepared and confident, and her ability to connect with the room made the evening unforgettable.",
+        "Emily's work started months before the event. She helped us design our run of show and plan our fundraising activities. Her advice was wise and practical, and she gave it with excellent humor, which is rare these days.",
     },
     faqs: [
       {

@@ -25,7 +25,7 @@ export const faqs: Faq[] = [
   {
     question: "What is a fund-a-need (paddle raise), and why is it important?",
     answer: [
-      "A fund-a-need, also called a paddle raise or mission moment, is a direct appeal where guests make tax-deductible gifts at specific dollar levels without receiving an auction item in return. When run with expert pacing and clear storytelling, plus the same pre-committed giving strategy I use to set the tone before the appeal even begins, the fund-a-need routinely raises the most money of the entire night, often outperforming the live and silent auctions combined.",
+      "A fund-a-need, also called a paddle raise or special appeal, is a direct appeal where guests make tax-deductible gifts at specific dollar levels without receiving an auction item in return. When run with expert pacing and clear storytelling, plus the same pre-committed giving strategy I use to set the tone before the appeal even begins, the fund-a-need routinely raises the most money of the entire night, often outperforming the live and silent auctions combined.",
     ],
   },
   {
