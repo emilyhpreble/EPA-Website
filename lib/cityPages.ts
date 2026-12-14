@@ -22,7 +22,7 @@ export type CityPage = {
   headline: { upright: string; italic: string };
   intro: string[];
   clientsTitle?: string;
-  clients?: { org: string; event: string }[];
+  clients?: string[]; // nonprofit names only, no event names (Emily, 2026-12-14)
   section: { title: string; body: string[] };
   testimonial?: { author: string; excerpt: string };
   faqs: Faq[];
@@ -50,13 +50,13 @@ export const cityPages: CityPage[] = [
     ],
     clientsTitle: "Austin nonprofits I've partnered with",
     clients: [
-      { org: "Pease Park Conservancy", event: "Luminarium" },
-      { org: "Austin Waldorf School", event: "The Storied Trail" },
-      { org: "St. Austin Catholic School", event: "City Lights Gala" },
-      { org: "Bear Creek Elementary PTA", event: "Bear Creek Gala" },
-      { org: "Samaritan Center", event: "Hope for Heroes Benefit" },
-      { org: "Santa Cruz Catholic Church & School", event: "The Legacy Gala" },
-      { org: "The Charlie Center", event: "Navigating Home" },
+      "Pease Park Conservancy",
+      "Austin Waldorf School",
+      "St. Austin Catholic School",
+      "Bear Creek Elementary PTA",
+      "Samaritan Center",
+      "Santa Cruz Catholic Church & School",
+      "The Charlie Center",
     ],
     section: {
       title: "Standing out on a full calendar",
@@ -100,8 +100,8 @@ export const cityPages: CityPage[] = [
     ],
     clientsTitle: "Houston nonprofits I've partnered with",
     clients: [
-      { org: "Family Houston", event: "Laughing Matters Gala" },
-      { org: "Allies in Hope", event: "Hope for Houston Ball" },
+      "Family Houston",
+      "Allies in Hope",
     ],
     section: {
       title: "Planned together, delivered in person",
@@ -145,8 +145,8 @@ export const cityPages: CityPage[] = [
     ],
     clientsTitle: "San Antonio nonprofits I've partnered with",
     clients: [
-      { org: "Orchestra San Antonio", event: "Savor the Music" },
-      { org: "She Is Society", event: "10-Year Gala" },
+      "Orchestra San Antonio",
+      "She Is Society",
     ],
     section: {
       title: "Your first paddle raise starts here",
@@ -184,7 +184,7 @@ export const cityPages: CityPage[] = [
       "I bring all three to North Texas nonprofits across Dallas, Fort Worth, and the communities in between, along with months of planning support before event night.",
     ],
     clientsTitle: "North Texas nonprofits I've partnered with",
-    clients: [{ org: "Top Achievers Foundation", event: "Gala at The Star in Frisco" }],
+    clients: ["Top Achievers Foundation"],
     section: {
       title: "How we work together",
       body: [

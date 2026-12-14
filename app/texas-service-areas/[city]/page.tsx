@@ -105,9 +105,8 @@ export default async function CityPageView({ params }: Props) {
               <h2 className="display-headline text-4xl text-plum">{page.clientsTitle}</h2>
               <ul className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
                 {page.clients.map((c) => (
-                  <li key={c.org} className="border-l-2 border-coral pl-4 text-plum">
-                    <span className="block text-base font-semibold">{c.org}</span>
-                    <span className="block text-base text-plum/80">{c.event}</span>
+                  <li key={c} className="border-l-2 border-coral pl-4 text-base font-semibold text-plum">
+                    {c}
                   </li>
                 ))}
               </ul>
