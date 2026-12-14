@@ -13,7 +13,7 @@ export const faqs: Faq[] = [
   {
     question: "What is a Benefit Auctioneer Specialist (BAS)?",
     answer: [
-      "A Benefit Auctioneer Specialist (BAS) is an advanced designation from the National Auctioneers Association. It requires specialized training in nonprofit event strategy, donor psychology, and fund-a-need structuring.",
+      "A Benefit Auctioneer Specialist (BAS) is an advanced designation from the National Auction Association. It requires specialized training in nonprofit event strategy, donor psychology, and fund-a-need structuring.",
     ],
   },
   {

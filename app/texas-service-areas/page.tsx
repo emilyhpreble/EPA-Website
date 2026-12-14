@@ -93,7 +93,7 @@ export default function TexasServiceAreas() {
             <em className="italic">Across Texas</em>
           </h1>
           <p className="mt-8 text-base leading-relaxed text-cream/90">
-            I&apos;m a Benefit Auctioneer Specialist (BAS), an advanced National Auctioneers Association
+            I&apos;m a Benefit Auctioneer Specialist (BAS), an advanced National Auction Association
             designation for charity auctions. Fully licensed by the State of Texas (License #18523), I
             call benefit auctions statewide. Based in Austin, I work with
             nonprofits across Texas, delivering full-cycle consulting for every client: fund-a-need
