@@ -122,7 +122,7 @@ export const services = [
     slug: "live-auctioneering",
     title: "Live Auctioneering",
     blurb:
-      "Commanding the room with charisma, clarity, and confidence to raise the funds you need and make giving feel like fun.",
+      "Commanding the room with charisma, clarity, and confidence to raise the funds you need and make giving feel good.",
   },
   {
     slug: "paddle-raise",
@@ -140,7 +140,7 @@ export const services = [
     slug: "event-reports",
     title: "Event Reports",
     blurb:
-      "Every bid, underbid, and table from your night, turned into a clear report within two weeks, so you know who to thank first and how to raise more next year.",
+      "Every bid, underbid, and table from your night, turned into a clear report so you can spot revenue opportunities and gain critical stewardship insights.",
   },
   {
     slug: "guides-takeaways",
