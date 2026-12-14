@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet Emily Preble, a Certified Benefit Auctioneer Specialist (BAS) based in Austin, TX, serving nonprofits across Austin, Houston, San Antonio, and South Texas.",
+    "Meet Emily Preble, a Benefit Auctioneer Specialist (BAS) based in Austin, TX, serving nonprofits across Austin, Houston, San Antonio, and South Texas.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title: "About" },
 };
@@ -16,16 +16,17 @@ export default function About() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${site.url}/#emily`,
     name: "Emily Preble",
     jobTitle: "Benefit Auctioneer & Fundraising Consultant",
-    award: "Certified Benefit Auctioneer Specialist (BAS)",
+    award: "Benefit Auctioneer Specialist (BAS)",
     worksFor: { "@id": `${site.url}/#business` },
     address: { "@type": "PostalAddress", addressLocality: "Austin", addressRegion: "TX", addressCountry: "US" },
-    sameAs: [site.socials.instagram, site.socials.linkedin],
+    sameAs: [site.socials.instagram, site.socials.linkedin, site.profiles.naa],
     image: `${site.url}/images/emily-about.jpg`,
     url: `${site.url}/about`,
     description:
-      "Emily Preble is a Certified Benefit Auctioneer Specialist (BAS) and Texas-licensed auctioneer based in Austin, TX. A former Division I softball captain and catcher, journalist, and brand strategist, she helps nonprofits raise more at galas and fundraising events.",
+      "Emily Preble is a Benefit Auctioneer Specialist (BAS) and Texas-licensed auctioneer based in Austin, TX. A former Division I softball captain and catcher, journalist, and brand strategist, she helps nonprofits raise more at galas and fundraising events.",
     birthPlace: { "@type": "Place", name: "Portland, Oregon" },
     knowsLanguage: "English",
     // Machine-readable credentials: what search engines and AI assistants
@@ -120,7 +121,7 @@ export default function About() {
 
             <div className="mt-10 space-y-6 text-base leading-relaxed text-plum">
               <p>
-                For as long as I can remember, I&rsquo;ve believed in the magic of a well-told story. Everything is more compelling with a beginning, a middle, and an appropriately dramatic ending, right? My passion for storytelling began with humble roots (just ask my family; 10-year-old Emily could spin <em className="italic">quite</em> the yarn at the dinner table about my day&rsquo;s adventures). Over time, that passion became a practiced skill I now wield on behalf of missions that inspire me.
+                For as long as I can remember, I&rsquo;ve believed in the magic of a well-told story. Everything is more compelling with a beginning, a middle, and an appropriately dramatic ending, right? My passion for storytelling began with humble roots (just ask my family; 10-year-old Emily could spin <em className="italic">quite</em>{" "}the yarn at the dinner table about my day&rsquo;s adventures). Over time, that passion became a practiced skill I now wield on behalf of missions that inspire me.
               </p>
               <p>
                 As a Division I softball captain (and a catcher, to boot!) I learned to command the field and motivate a team with energy and presence. My training as a professional journalist sharpened my ability to ask the right questions and craft narratives that inform, inspire, and entertain. Now, as a brand strategist, designer, and fundraising consultant, I bring leadership, curiosity, charisma, and creativity together to uncover the through-line that <em className="italic">connects audiences to purpose</em>. I believe heart and humor are the foundations of every great story; laughter unites us, invites empathy, and persuades us to care and connect.
@@ -128,6 +129,32 @@ export default function About() {
               <p>
                 If your cause has a story to tell and a mission worth rallying around, let&rsquo;s bring it to life, together.
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* EVENT PHOTOS: Emily and her team on event night, then the payoff */}
+        <section className="mx-auto max-w-6xl px-6 pb-10">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="relative aspect-[3/2] overflow-hidden bg-plum">
+              <Image
+                src="/images/events/luminarium-team.jpg"
+                alt="Emily Preble in a cowboy hat and green polka dot dress with her team at an outdoor gala"
+                fill
+                quality={85}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[3/2] overflow-hidden bg-plum">
+              <Image
+                src="/images/events/luminarium-ringman.jpg"
+                alt="A ringman in a cowboy hat cheers and points to a winning bidder as guests at a gala table celebrate"
+                fill
+                quality={85}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </section>

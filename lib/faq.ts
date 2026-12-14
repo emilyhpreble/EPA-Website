@@ -11,9 +11,9 @@ export const faqs: Faq[] = [
     ],
   },
   {
-    question: "What is a Certified Benefit Auctioneer Specialist (BAS)?",
+    question: "What is a Benefit Auctioneer Specialist (BAS)?",
     answer: [
-      "A Certified Benefit Auctioneer Specialist (BAS) is an advanced designation from the National Auctioneers Association. It requires specialized training in nonprofit event strategy, donor psychology, and fund-a-need structuring. Fewer than 3% of auctioneers nationwide hold this credential.",
+      "A Benefit Auctioneer Specialist (BAS) is an advanced designation from the National Auctioneers Association. It requires specialized training in nonprofit event strategy, donor psychology, and fund-a-need structuring.",
     ],
   },
   {

@@ -23,7 +23,7 @@ export default function Accessibility() {
 
         <div className="mt-10 space-y-6 text-base leading-relaxed text-plum">
           <p>
-            {site.name} is committed to making our website accessible to everyone, including people
+            {site.name}{" "}is committed to making our website accessible to everyone, including people
             with disabilities. We&apos;re continuing to improve the experience for all site visitors
             and welcome feedback on how we can do better.
           </p>
@@ -57,12 +57,12 @@ export default function Accessibility() {
             If you encounter any barrier while using this site, or have suggestions for how we can
             improve accessibility, please reach out. I&apos;d truly like to know. You can contact me
             through the{" "}
-            <Link href="/contact" className="text-coral underline hover:text-plum">
+            <Link href="/contact" className="text-coral-text underline hover:text-plum">
               Contact page
             </Link>{" "}
             or by emailing{" "}
-            <a href="mailto:emily@emilyprebleauctions.com" className="text-coral underline hover:text-plum">
-              emily@emilyprebleauctions.com
+            <a href={`mailto:${site.email}`} className="text-coral-text underline hover:text-plum">
+              {site.email}
             </a>
             .
           </p>
