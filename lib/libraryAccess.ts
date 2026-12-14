@@ -8,7 +8,18 @@
 // the instant-unlock form was retired, so those old cookies no longer work.
 
 export const ACCESS_COOKIE = "epa_library_access";
-export const ACCESS_MAX_AGE = 60 * 60 * 24 * 90; // 90 days
+// A year, and the proxy renews it on every guide visit, so a client who
+// keeps using the library never has to type the code again on that browser.
+// (Browsers cap cookies at about 400 days.)
+export const ACCESS_MAX_AGE = 60 * 60 * 24 * 365;
+
+export const ACCESS_COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "lax" as const,
+  maxAge: ACCESS_MAX_AGE,
+  path: "/",
+};
 
 export function normalizeCode(code: string): string {
   return code.trim().toLowerCase();

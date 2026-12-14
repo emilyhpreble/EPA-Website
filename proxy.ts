@@ -2,7 +2,7 @@ import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { classifyBot } from "@/lib/analytics/classify";
 import { bump, K } from "@/lib/analytics/record";
 import { DASH_COOKIE, isOwner } from "@/lib/analytics/auth";
-import { ACCESS_COOKIE, hasAccess } from "@/lib/libraryAccess";
+import { ACCESS_COOKIE, ACCESS_COOKIE_OPTIONS, hasAccess } from "@/lib/libraryAccess";
 
 // Next.js 16 renamed the `middleware` file convention to `proxy`.
 //
@@ -48,14 +48,18 @@ export async function proxy(req: NextRequest, event: NextFetchEvent) {
 
   if (!GATED_FILES.includes(pathname)) return NextResponse.next();
 
-  const unlocked = await hasAccess(req.cookies.get(ACCESS_COOKIE)?.value);
+  const accessCookie = req.cookies.get(ACCESS_COOKIE)?.value;
+  const unlocked = await hasAccess(accessCookie);
   if (unlocked) {
     // Only count real page loads, not prefetches.
     if (!bot && !isOwner(req.cookies.get(DASH_COOKIE)?.value) && req.headers.get("sec-fetch-dest") !== "empty") {
       const slug = pathname.replace("/resources/", "").replace(".html", "");
       event.waitUntil(bump({ [`guide:${slug}`]: 1 }));
     }
-    return NextResponse.next();
+    // Renew the year on every visit so active clients never re-enter the code.
+    const res = NextResponse.next();
+    res.cookies.set(ACCESS_COOKIE, accessCookie!, ACCESS_COOKIE_OPTIONS);
+    return res;
   }
 
   const url = req.nextUrl.clone();

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ACCESS_COOKIE, ACCESS_MAX_AGE, accessToken, normalizeCode } from "@/lib/libraryAccess";
+import { ACCESS_COOKIE, ACCESS_COOKIE_OPTIONS, accessToken, normalizeCode } from "@/lib/libraryAccess";
 
 // Checks the client access code Emily shares after a call, and sets the
 // library cookie. See lib/libraryAccess.ts.
@@ -38,12 +38,6 @@ export async function POST(req: NextRequest) {
   }
 
   const res = NextResponse.json({ ok: true });
-  res.cookies.set(ACCESS_COOKIE, await accessToken(expected), {
-    httpOnly: true,
-    secure: true,
-    sameSite: "lax",
-    maxAge: ACCESS_MAX_AGE,
-    path: "/",
-  });
+  res.cookies.set(ACCESS_COOKIE, await accessToken(expected), ACCESS_COOKIE_OPTIONS);
   return res;
 }
