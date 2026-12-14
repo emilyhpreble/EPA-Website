@@ -11,7 +11,7 @@ const QUOTE = reviewExcerpt(
 
 // Event Report teaser. Emily's approved copy, word for word. The full sample
 // report is her proprietary method: this page shows only these two images and
-// the four numbers. All of it comes from one real 2026 Event Report (client name
+// three numbers. All of it comes from one real 2026 Event Report (client name
 // kept private), anonymized: names, item details, and the event are changed; the
 // numbers are real.
 
@@ -29,8 +29,7 @@ export const metadata: Metadata = {
 
 // Louize numbers: white for the money and growth, purple for the rates.
 const STATS = [
-  { value: "$195,600", tone: "text-white", label: "raised live", sub: "from the stage" },
-  { value: "45%", tone: "text-plum", label: "of households", sub: "bid or gave" },
+  { value: "$195K+", tone: "text-white", label: "raised live", sub: "from the stage" },
   { value: "161%", tone: "text-plum", label: "of stated value", sub: "paid by the room" },
   { value: "+40%", tone: "text-white", label: "paddle raise growth", sub: "over last year" },
 ];
@@ -103,11 +102,11 @@ export default function EventReports() {
         <h2 id="sample-results" style={{ ...UPRIGHT, fontFamily: "var(--font-sans)" }} className="px-6 pt-10 text-center text-sm font-semibold text-plum md:pt-12">
           Real results from a 2026 gala
         </h2>
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-12 px-6 pt-8 pb-14 md:grid-cols-4 md:gap-y-0 md:px-12 md:pb-16">
+        <dl className="mx-auto grid max-w-5xl grid-cols-1 gap-y-12 px-6 pt-8 pb-14 sm:grid-cols-3 md:gap-y-0 md:px-12 md:pb-16">
           {STATS.map((s, i) => (
             <div
               key={s.value}
-              className={`flex flex-col-reverse items-center text-center ${i > 0 ? "md:border-l md:border-plum/25" : ""}`}
+              className={`flex flex-col-reverse items-center text-center ${i > 0 ? "sm:border-l sm:border-plum/25" : ""}`}
             >
               <dt className="mt-3 text-base leading-snug text-plum">
                 <span className="block font-semibold">{s.label}</span>
@@ -150,7 +149,7 @@ export default function EventReports() {
         <a href="/images/event-report/live-auction-item-2026.webp" target="_blank" rel="noopener" aria-label="Open the live auction item page full size">
         <Image
           src="/images/event-report/live-auction-item-2026.webp"
-          alt="Live auction item page from a real 2026 gala, names changed. A seating chart shows where six bidders sat, and a table lists each bidder's paddle raise gift. The item sold at 188% of value, and all five bidders who didn't win still gave in the paddle raise."
+          alt="Live auction item page from a real 2026 gala, names changed. A seating chart shows where six bidders sat, and a table lists each bidder's paddle raise gift. The item, a private party with live music, sold at 188% of value, and all five bidders who didn't win still gave in the paddle raise."
           width={1630}
           height={2336}
           loading="lazy"
