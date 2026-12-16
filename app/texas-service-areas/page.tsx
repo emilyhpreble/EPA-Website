@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+import { getCityPage } from "@/lib/cityPages";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
@@ -6,16 +9,13 @@ import { site } from "@/lib/site";
 // Title and description match the live Wix page, which targets city-level
 // searches ("Houston benefit auctioneer" and the like). `absolute` skips the
 // "| Emily Preble Auctions" suffix so the title stays as Google knows it.
-export const metadata: Metadata = {
-  title: { absolute: "Texas Benefit Auctioneer | Austin, Houston, Dallas, San Antonio" },
+export const metadata: Metadata = pageMetadata({
+  path: "/texas-service-areas",
+  title: "Texas Benefit Auctioneer | Austin, Houston, Dallas, San Antonio",
   description:
-    "Benefit Auctioneer Specialist (BAS), TX License #18523, serving nonprofit galas across Austin, Houston, Dallas, San Antonio, and South Texas. Full-cycle fundraising strategy that raises more.",
-  alternates: { canonical: "/texas-service-areas" },
-  openGraph: {
-    url: "/texas-service-areas",
-    title: "Texas Benefit Auctioneer | Austin, Houston, Dallas, San Antonio",
-  },
-};
+    "Benefit Auctioneer Specialist (BAS), TX License #18523, serving nonprofit galas across Austin, Houston, Dallas, San Antonio, and South Texas.",
+  absoluteTitle: true,
+});
 
 const regions: { name: string; body: string[]; quote?: { text: string; org: string } }[] = [
   {
@@ -53,6 +53,11 @@ const regions: { name: string; body: string[]; quote?: { text: string; org: stri
     ],
   },
 ];
+
+function cityLink(name: string) {
+  const page = getCityPage(name.toLowerCase().replace(/ /g, "-"));
+  return page ? `/texas-service-areas/${page.slug}` : null;
+}
 
 export default function TexasServiceAreas() {
   const serviceSchema = {
@@ -112,6 +117,13 @@ export default function TexasServiceAreas() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
+              {cityLink(r.name) && (
+                <p className="mt-4 text-base">
+                  <Link href={cityLink(r.name)!} className="font-semibold text-plum underline decoration-plum/30 underline-offset-4 hover:decoration-coral">
+                    More on working together in {r.name}
+                  </Link>
+                </p>
+              )}
               {r.quote && (
                 <figure className="mt-8 text-plum">
                   <blockquote className="display-headline display-headline-upright text-2xl leading-snug">

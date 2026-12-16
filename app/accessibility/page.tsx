@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
 // Copy matches the live Wix statement (/blank-1, which now redirects here).
 // It describes ongoing efforts rather than claiming formal WCAG conformance.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/accessibility",
   title: "Accessibility Statement",
   description:
     "Emily Preble Auctions' accessibility statement, outlining our commitment to an inclusive website experience for all visitors.",
-  alternates: { canonical: "/accessibility" },
-  openGraph: { url: "/accessibility", title: "Accessibility Statement" },
-};
+});
 
 export default function Accessibility() {
   return (

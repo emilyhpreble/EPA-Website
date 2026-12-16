@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { reviewExcerpt } from "@/lib/reviews";
@@ -20,12 +21,7 @@ const TITLE = "Post-Event Reports for Nonprofit Galas";
 const DESCRIPTION =
   "Every bid, underbid, and table from your gala, turned into a report you can act on within two weeks. See anonymized data from a real 2026 event.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { url: PATH, title: TITLE, description: DESCRIPTION },
-};
+export const metadata: Metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
 // Louize numbers: white for the money and growth, purple for the rates.
 const STATS = [

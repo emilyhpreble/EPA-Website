@@ -1,16 +1,17 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: "About Emily Preble | Austin Benefit Auctioneer, BAS",
   description:
-    "Meet Emily Preble, a Benefit Auctioneer Specialist (BAS) based in Austin, TX, serving nonprofits across Austin, Houston, San Antonio, and South Texas.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: "About" },
-};
+    "Meet Emily Preble, a Benefit Auctioneer Specialist (BAS) based in Austin, TX, partnering with nonprofits across Austin, Houston, San Antonio, and Dallas.",
+  absoluteTitle: true,
+});
 
 export default function About() {
   const personSchema = {
@@ -102,7 +103,7 @@ export default function About() {
                 <em className="italic">Emily.</em>
               </h1>
               <p className="mt-8 text-base leading-relaxed text-plum">
-                A Portland, Oregon native, I&apos;m now proudly situated in sunny, twang-filled city of Austin, Texas. I&apos;m a certified Benefit Auctioneer Specialist (BAS) and licensed auctioneer who firmly believes that with the right energy and the help of a well-timed joke, there&apos;s no limit to what a group of likeminded people can achieve.
+                A Portland, Oregon native, I&apos;m now proudly situated in the sunny, twang-filled city of Austin, Texas. I&apos;m a Benefit Auctioneer Specialist (BAS) and licensed auctioneer who firmly believes that with the right energy and the help of a well-timed joke, there&apos;s no limit to what a group of likeminded people can achieve.
               </p>
               <div className="mt-10">
                 <CalendlyButton variant="coral">Let&apos;s Talk</CalendlyButton>

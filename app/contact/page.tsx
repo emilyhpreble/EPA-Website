@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { HoneybookForm } from "@/components/HoneybookForm";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
+  title: "Book a Benefit Auctioneer in Texas",
   description:
-    "Ready to book a Texas benefit auctioneer for your next fundraising gala in Austin, Houston, San Antonio, or South Texas? Send a message and Emily will get back to you soon.",
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact", title: "Contact" },
-};
+    "Book a Texas benefit auctioneer for your next gala in Austin, Houston, San Antonio, or Dallas. Send a note and Emily will be in touch soon.",
+});
 
 export default function Contact() {
   const breadcrumb = {

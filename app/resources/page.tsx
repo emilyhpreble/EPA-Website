@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { StrategyCallCta } from "@/components/StrategyCallCta";
 import { resourceGuides } from "@/lib/resourceGuides";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Resources",
+export const metadata: Metadata = pageMetadata({
+  path: "/resources",
+  title: "Gala Planning Resource Library",
   description:
-    "Guides for nonprofit fundraising teams, reserved for EPA clients: event committees, pre-committed giving, live auction procurement, underbid data, donor stewardship, and a budget calculator.",
-  alternates: { canonical: `${site.url}/resources` },
-  openGraph: { url: `${site.url}/resources`, title: "Resources" },
-};
+    "Gala planning guides reserved for EPA clients: event committees, pre-committed giving, live auction procurement, underbid data, and donor stewardship.",
+});
 
 export default function Resources() {
   const breadcrumb = {

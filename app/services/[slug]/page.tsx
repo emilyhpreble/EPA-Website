@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { HoneybookForm } from "@/components/HoneybookForm";
 import { JsonLd } from "@/components/JsonLd";
@@ -21,12 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getServicePage((await params).slug);
   if (!page) return {};
   const path = `/services/${page.slug}`;
-  return {
-    title: page.metaTitle,
-    description: page.metaDescription,
-    alternates: { canonical: path },
-    openGraph: { url: path, title: page.metaTitle, description: page.metaDescription },
-  };
+  return pageMetadata({ path, title: page.metaTitle, description: page.metaDescription });
 }
 
 // Globals set every h1-h4 in Louize italic (unlayered, so utilities lose).

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import { faqs } from "@/lib/faq";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "FAQ",
+export const metadata: Metadata = pageMetadata({
+  path: "/faq",
+  title: "Benefit Auctioneer FAQ",
   description:
-    "Answers to common questions about hiring a benefit auctioneer in Texas: cost, the BAS credential, fund-a-need paddle raises, licensing, event technology, and booking.",
-  alternates: { canonical: "/faq" },
-  openGraph: { url: "/faq", title: "FAQ" },
-};
+    "Common questions about hiring a benefit auctioneer in Texas: cost, the BAS credential, paddle raises, licensing, event technology, and booking.",
+});
 
 export default function Faq() {
   const faqSchema = {

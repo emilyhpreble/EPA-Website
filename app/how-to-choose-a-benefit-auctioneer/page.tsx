@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
@@ -63,13 +64,13 @@ const questions: { ask: string; body: string[] }[] = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: PATH,
   title: TITLE,
   description:
-    "Seven questions to ask before you hire a benefit auctioneer for an Austin gala: fundraising training, Texas licensing, planning support, results, stage style, storytelling, and follow-up reports.",
-  alternates: { canonical: PATH },
-  openGraph: { url: PATH, title: TITLE, type: "article" },
-};
+    "Seven questions to ask before you hire a benefit auctioneer for an Austin gala, from Texas licensing and planning support to stage style and follow-up.",
+  type: "article",
+});
 
 export default function HowToChoose() {
   const article = {
