@@ -19,7 +19,7 @@ export const faqs: Faq[] = [
   {
     question: "How much does a benefit auctioneer cost, and can smaller nonprofits afford one?",
     answer: [
-      "Most professional benefit auctioneers range from $1,000 to $8,000 per event depending on event size, location, and pre-event planning support. Nonprofits of all sizes benefit from professional auctioneering, and my free Event Budget Calculator can help you see what fits your goal before you even book. Bringing in an expert early establishes strong fundraising habits that raise far more money than the cost of hiring one.",
+      "Fees vary with the size of your event, its location, and the planning support you'd like before the night. Nonprofits of all sizes benefit from a professional auctioneer, and bringing one in early builds fundraising habits that raise far more than the cost of hiring one. Every partnership is tailored to the event it serves. Let's talk about yours.",
     ],
   },
   {

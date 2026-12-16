@@ -309,7 +309,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Do you work with schools and small nonprofits?",
         answer: [
-          "Absolutely. I work with nonprofits, schools, and women-centered organizations of every size. My free Event Budget Calculator and Revenue Goal Tool are a good place to start if you're still sizing up your event.",
+          "Absolutely. I work with nonprofits, schools, and women-centered organizations of every size. If you're still sizing up your event, a quick call is the best place to start.",
         ],
       },
     ],
