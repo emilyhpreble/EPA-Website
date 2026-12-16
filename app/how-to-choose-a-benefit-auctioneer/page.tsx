@@ -162,7 +162,7 @@ export default function HowToChoose() {
               <Link href="/reviews" className="font-semibold text-coral-text underline underline-offset-4">
                 reviews page
               </Link>
-              , and find pricing and logistics in the{" "}
+              , and find answers on planning and logistics in the{" "}
               <Link href="/faq" className="font-semibold text-coral-text underline underline-offset-4">
                 FAQ
               </Link>
